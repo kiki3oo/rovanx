@@ -26,784 +26,499 @@ export type BundleTranslation = {
   description: LocalizedTextMap;
 };
 
+// Product copy rewritten on 2026-12-18 from the Space Seller technical sheets and Canva label templates.
+// Rules: no medical, size, duration or "testosterone" claims; dosage and warnings follow the supplier label.
+// TODO(ONSSA): add each product's ONSSA authorisation number to regulatoryInformation once Space Seller sends it.
+
+const SUPPLEMENT_REGULATORY: LocalizedTextMap = {
+  ar: "مكمل غذائي وليس دواءً. لا يُستعمل لتشخيص أي مرض أو علاجه أو الوقاية منه. النتائج تختلف من شخص لآخر. المعلومات القانونية الكاملة (رقم ONSSA، المصنّع، رقم الحصة وتاريخ الصلاحية) مكتوبة على العبوة.",
+  fr: "Complément alimentaire, ce n'est pas un médicament. Il n'est pas destiné à diagnostiquer, traiter ou prévenir une maladie. Les effets varient selon les personnes. Les mentions légales complètes (n° ONSSA, fabricant, lot et date limite) figurent sur l'emballage.",
+  en: "Food supplement, not a medicine. It is not intended to diagnose, treat or prevent any disease. Results vary from person to person. Full legal information (ONSSA number, manufacturer, batch and expiry date) is printed on the pack."
+};
+
+const CAPSULE_WARNINGS: LocalizedTextMap = {
+  ar: "يُحفظ بعيداً عن متناول الأطفال. لا تتجاوز الجرعة اليومية الموصى بها. لا يعوّض نظاماً غذائياً متنوعاً ومتوازناً. لا يُنصح به للنساء الحوامل أو المرضعات ولا لمن هم أقل من 18 سنة. استشر طبيبك قبل الاستعمال إذا كنت تتناول دواءً (خاصة أدوية القلب أو الضغط أو السكري أو المميعات) أو عندك مشكل صحي. يُحفظ في مكان جاف وبارد بعيداً عن الضوء.",
+  fr: "Tenir hors de portée des enfants. Ne pas dépasser la dose journalière recommandée. Ne se substitue pas à une alimentation variée et équilibrée. Déconseillé aux femmes enceintes ou allaitantes et aux moins de 18 ans. Demandez l'avis de votre médecin si vous suivez un traitement (notamment cardiaque, tension, diabète ou anticoagulant) ou si vous avez un problème de santé. Conserver dans un endroit sec et frais, à l'abri de la lumière.",
+  en: "Keep out of reach of children. Do not exceed the recommended daily dose. Not a substitute for a varied and balanced diet. Not recommended for pregnant or breastfeeding women or under-18s. Ask your doctor before use if you take any medication (especially for the heart, blood pressure, diabetes or blood thinners) or have a health condition. Store in a cool, dry place away from light."
+};
+
+const DELIVERY_BENEFIT = {
+  ar: "توصيل فابور لجميع المدن، الدفع عند الاستلام، طرد سري بلا اسم المنتج، ومعاينة الطرد قبل الدفع.",
+  fr: "Livraison gratuite partout au Maroc, paiement à la livraison, colis discret sans nom de produit, vérification du colis avant de payer.",
+  en: "Free delivery across Morocco, cash on delivery, discreet parcel with no product name, check the parcel before you pay."
+};
+
+const DELIVERY_HIGHLIGHT: ProductHighlight = {
+  icon: "📦",
+  text: {
+    ar: "توصيل فابور + طرد سري + الدفع عند الاستلام",
+    fr: "Livraison gratuite + colis discret + paiement à la livraison",
+    en: "Free delivery + discreet parcel + cash on delivery"
+  }
+};
+
 export const PRODUCT_TRANSLATIONS: Record<string, ProductTranslation> = {
+  // Supplier product: Super Maca (Space Seller SKU "maca"), 60 capsules.
   "rovanx-vitality-60": {
-    name: {
-      ar: "Vitality Ultra",
-      fr: "Vitality Ultra",
-      en: "Vitality Ultra"
-    },
-    badge: {
-      ar: "60 كبسولة",
-      fr: "60 capsules",
-      en: "60 capsules"
-    },
+    name: { ar: "Vitality Ultra", fr: "Vitality Ultra", en: "Vitality Ultra" },
+    badge: { ar: "60 كبسولة", fr: "60 gélules", en: "60 capsules" },
     tagline: {
-      ar: "صلابة حديدية، زيادة ملحوظة في الحجم والسمك، واستمرارية فائقة لإسعاد زوجتك",
-      fr: "Rigidité maximale, expansion du volume et endurance prolongée.",
-      en: "Steel firmness, volume expansion, and sustained intimate stamina."
+      ar: "رجع ليك النشاط والحيوية والثقة فراسك، بتركيبة الماكا والجينسنغ الأحمر",
+      fr: "Retrouvez énergie, vitalité et confiance grâce à la maca et au ginseng rouge",
+      en: "Get your energy, vitality and confidence back with maca and red ginseng"
     },
     shortDescription: {
-      ar: "التركيبة الطبيعية المطورة الأقوى لتعزيز تدفق الدم وتوسيع الأنسجة الكهفية، منحك انتصاباً صخرياً وضخامة تحس بها الزوجة فوراً، مع تحكم كامل في القذف لتمديد وقت العلاقة وعيش أسعد اللحظات الحميمية.",
-      fr: "Formule naturelle avancée pour stimuler le flux sanguin, maximiser la fermeté érectile et développer le volume tissulaire avec endurance prolongée.",
-      en: "Advanced natural formula to boost penile blood flow, maximize rock-solid firmness, and support tissue expansion with superior endurance."
+      ar: "Vitality Ultra مكمل غذائي بالماكا البيروفية والجينسنغ الأحمر وحبوب اللقاح وفيتامينات B، كيساهم فدعم الطاقة والحيوية الطبيعية ديال الراجل. كبسولة أو جوج فالنهار بعد الماكلة، ومعاها نمط حياة صحي، باش تحس براسك فالفورمة نهار كامل.",
+      fr: "Vitality Ultra est un complément alimentaire à base de maca du Pérou, de ginseng rouge, de pollen et de vitamines B, qui contribue à soutenir l'énergie et la vitalité naturelles de l'homme. 1 à 2 gélules par jour après le repas, avec une bonne hygiène de vie.",
+      en: "Vitality Ultra is a food supplement with Peruvian maca, red ginseng, pollen and B vitamins that helps support a man's natural energy and vitality. 1 to 2 capsules a day after a meal, alongside a healthy lifestyle."
     },
     highlights: [
-      {
-        icon: "🍆",
-        text: {
-          ar: "صلابة حديدية وتمدد الحجم والسمك",
-          fr: "Rigidité maximale & expansion du volume",
-          en: "Rock-solid firmness & volume expansion"
-        }
-      },
-      {
-        icon: "⏱️",
-        text: {
-          ar: "تحكم عالي وتأخير القذف 45 دقيقة",
-          fr: "Contrôle supérieur & endurance 45 min",
-          en: "High control & 45-min endurance"
-        }
-      },
-      {
-        icon: "🌿",
-        text: {
-          ar: "100% طبيعي بدون صداع ولا خفقان",
-          fr: "100% naturel sans effets secondaires",
-          en: "100% natural, no side effects"
-        }
-      },
-      {
-        icon: "📦",
-        text: {
-          ar: "طرد سري + معاينة قبل الدفع",
-          fr: "Colis anonyme + contrôle avant paiement",
-          en: "Discreet package + check before paying"
-        }
-      }
+      { icon: "⚡", text: { ar: "طاقة وحيوية طول النهار", fr: "Énergie et vitalité au quotidien", en: "Everyday energy and vitality" } },
+      { icon: "🌿", text: { ar: "ماكا + جينسنغ أحمر + حبوب اللقاح", fr: "Maca + ginseng rouge + pollen", en: "Maca + red ginseng + pollen" } },
+      { icon: "💊", text: { ar: "60 كبسولة: 1 إلى 2 فالنهار", fr: "60 gélules : 1 à 2 par jour", en: "60 capsules: 1 to 2 a day" } },
+      DELIVERY_HIGHLIGHT
     ],
     benefits: {
       ar: [
-        "انتصاب كامل وصلابة حديدية مع زيادة ملحوظة في السمك والطول (ضخامة تحس بها الزوجة فوراً).",
-        "تحكم فائق وتأخير طبيعي للقذف لإطالة مدة العلاقة لأكثر من 30 إلى 45 دقيقة بدون تعب.",
-        "توسيع الغرف الإسفنجية في أنسجة القضيب لاستيعاب تدفق دموي كثيف يمنح امتلاءً وضخامة دائمة.",
-        "طاقة ورغبة متجددة مع سرعة استرجاع لممارسة العلاقة أكثر من مرة في نفس الليلة.",
-        "تركيبة نباتية أصلية 100% (جينسينغ أحمر + تونغكات علي + ماكا + L-Arginine + زنك) بدون صداع أو خفقان قلب.",
-        "توصيل سريع ومجاني للباك الثنائي والثلاثي في كرتون سري ومحكم 100% مع حق المعاينة قبل الدفع."
+        "الماكا البيروفية والجينسنغ الأحمر: نباتات معروفة تقليدياً بدعم الطاقة والحيوية عند الرجال.",
+        "فيتامينات B كتساهم فتقليل التعب والإرهاق وفالسير العادي ديال الطاقة فالجسم.",
+        "باش تبقى نشيط فالخدمة، فالرياضة وفحياتك الخاصة، وترجع ليك الثقة فراسك.",
+        "تركيبة نباتية: ماكا، جينسنغ أحمر، حبوب اللقاح، زيت بذور اليقطين، القرفة.",
+        "علبة 60 كبسولة كتكفيك من شهر لجوج شهور حسب الجرعة.",
+        DELIVERY_BENEFIT.ar
       ],
       fr: [
-        "Érection complète et fermeté maximale avec gain visible en volume et circonférence ressenti immédiatement par la partenaire.",
-        "Maîtrise supérieure et retard naturel de l'éjaculation pour prolonger l'acte de 30 à 45 minutes sans fatigue.",
-        "Expansion des corps caverneux pour un afflux sanguin optimal assurant une plénitude continue.",
-        "Énergie et désir renouvelés avec récupération rapide pour renouveler le rapport avec vitalité.",
-        "Formule 100% végétale pure (Ginseng rouge, Tongkat Ali, Maca, Zinc) sans maux de tête ni palpitations.",
-        "Livraison rapide et gratuite pour 2 et 3 boîtes sous colis 100% anonyme avec vérification avant paiement."
+        "Maca du Pérou et ginseng rouge : des plantes traditionnellement utilisées pour soutenir l'énergie et la vitalité masculines.",
+        "Les vitamines B contribuent à réduire la fatigue et au métabolisme énergétique normal.",
+        "Pour rester actif au travail, au sport et dans votre vie privée, et retrouver confiance en vous.",
+        "Formule végétale : maca, ginseng rouge, pollen, huile de graines de courge, cannelle.",
+        "Boîte de 60 gélules : 1 à 2 mois selon la dose.",
+        DELIVERY_BENEFIT.fr
       ],
       en: [
-        "Complete rock-solid erection with visible gain in girth and length felt immediately by your partner.",
-        "Superior intimate control and natural climax delay to prolong intimacy by 30 to 45 minutes without fatigue.",
-        "Expansion of corpora cavernosa for dense penile blood retention and permanent fullness.",
-        "Renewed sexual stamina and libido with rapid recovery to perform multiple times per night.",
-        "100% pure plant-based formula (Red Ginseng, Tongkat Ali, Maca, Zinc) with zero headaches or heart flutter.",
-        "Fast, free delivery for 2 & 3 packs in 100% discreet packaging with inspection rights prior to payment."
+        "Peruvian maca and red ginseng: plants traditionally used to support male energy and vitality.",
+        "B vitamins contribute to the reduction of tiredness and fatigue and to normal energy metabolism.",
+        "Stay active at work, in sport and in your private life, and feel confident again.",
+        "Plant-based formula: maca, red ginseng, pollen, pumpkin seed oil, cinnamon.",
+        "Box of 60 capsules: 1 to 2 months depending on the dose.",
+        DELIVERY_BENEFIT.en
       ]
     },
     ingredients: {
-      ar: "مستخلصات الجينسينغ الأحمر الكوري المعتق، التونغكات علي الماليزي، الماكا البيروفية، L-Arginine والتورين، غلوكونات الزنك العضوي، حبوب لقاح النخيل، غذاء الملكات، بروبوليس، فيتامينات B3 و B10 وسترات المغنيسيوم. تركيبة نباتية 100% نقية بدون أي إضافات كيميائية ضارة.",
-      fr: "Extraits de Ginseng rouge coréen fermenté, Tongkat Ali de Malaisie, Maca péruvienne pure, L-Arginine, Taurine, gluconate de zinc organique, pollen de palmier, gelée royale, propolis, vitamines B3 et B10, citrate de magnésium. Formule 100% végétale sans aucun additif chimique.",
-      en: "Extracts of aged Korean red ginseng, Malaysian Tongkat Ali, pure Peruvian maca, L-Arginine, taurine, organic zinc gluconate, date palm pollen, royal jelly, propolis, vitamins B3 and B10, and magnesium citrate. 100% pure botanical formula without harmful additives."
+      ar: "لكل كبسولة: مستخلص جذر الماكا 200 ملغ، مستخلص الجينسنغ الأحمر 100 ملغ، مستخلص حبوب اللقاح 80 ملغ، مركب فيتامينات B 50 ملغ، مسحوق زيت بذور اليقطين 30 ملغ، مستخلص القرفة 20 ملغ، ستيفيا 10 ملغ، سيليكا نباتية 10 ملغ.",
+      fr: "Par gélule : extrait de racine de maca 200 mg, extrait de ginseng rouge 100 mg, extrait de pollen 80 mg, complexe de vitamines B 50 mg, poudre d'huile de graines de courge 30 mg, extrait de cannelle 20 mg, stévia 10 mg, silice végétale 10 mg.",
+      en: "Per capsule: maca root extract 200 mg, red ginseng extract 100 mg, pollen extract 80 mg, vitamin B complex 50 mg, pumpkin seed oil powder 30 mg, cinnamon extract 20 mg, stevia 10 mg, plant silica 10 mg."
     },
     usageInstructions: {
-      ar: "تناول كبسولة إلى كبسولتين يومياً بعد الوجبة مع كأس كبير من الماء. وفي أيام اللقاء، يمكنك تناول كبسولتين قبل العلاقة بساعة واحدة. يُفضل الاستمرار على كورس شهرين إلى 3 أشهر لثبات تمدد الأنسجة الدائم.",
-      fr: "Prendre 1 à 2 gélules par jour après le repas avec un grand verre d'eau. Les jours d'intimité, prendre 2 gélules 1 heure avant l'acte. Une cure de 2 à 3 mois est recommandée pour stabiliser l'expansion tissulaire.",
-      en: "Take 1 to 2 capsules daily after a meal with a large glass of water. On intimate days, take 2 capsules 1 hour beforehand. A 2 to 3 month course is recommended for lasting tissue expansion."
+      ar: "1 إلى 2 كبسولة فاليوم بعد الماكلة مع كاس ديال الما. ما تفوتش الجرعة اليومية.",
+      fr: "1 à 2 gélules par jour après le repas, avec un verre d'eau. Ne pas dépasser cette dose.",
+      en: "1 to 2 capsules a day after a meal, with a glass of water. Do not exceed this dose."
     },
-    warnings: {
-      ar: "يُحفظ بعيداً عن متناول الأطفال. لا تتجاوز الجرعة اليومية الموصى بها. مكمل غذائي طبيعي لا يغني عن تغذية متوازنة. في حال تناول أدوية مزمنة، يُفضل استشارة الطبيب.",
-      fr: "Tenir hors de portée des enfants. Ne pas dépasser la dose journalière recommandée. Ne se substitue pas à une alimentation équilibrée. Consultez un médecin en cas de traitement médical concomitant.",
-      en: "Keep out of reach of children. Do not exceed the recommended daily dose. Dietary supplement does not replace a balanced diet. Consult a physician if taking prescription medication."
-    },
-    regulatoryInformation: {
-      ar: "هذا المكمل الغذائي مركب من خلاصات نباتية طبيعية ومغذيات حيوية 100% وليس دواءً كيميائياً. لا يُستخدم لتشخيص أو علاج الأمراض بشكل منفرد، بل يدعم الأداء والنشاط الفسيولوجي الطبيعي للرجل.",
-      fr: "Ce complément alimentaire est formulé à base d'extraits végétaux 100% naturels et n'est pas un médicament. Il soutient l'endurance et le tonus physiologique naturel de l'homme.",
-      en: "This dietary supplement is formulated with 100% natural botanical extracts and is not a drug. It naturally supports male physiological vigor and performance."
-    }
+    warnings: CAPSULE_WARNINGS,
+    regulatoryInformation: SUPPLEMENT_REGULATORY
   },
+
+  // Supplier product: Vitamax (Space Seller SKU "vitamax"), 30 capsules.
   "rovanx-vitality-30": {
-    name: {
-      ar: "Vitality Boost",
-      fr: "Vitality Boost",
-      en: "Vitality Boost"
-    },
-    badge: {
-      ar: "30 كبسولة",
-      fr: "30 capsules",
-      en: "30 capsules"
-    },
+    name: { ar: "Vitality Boost", fr: "Vitality Boost", en: "Vitality Boost" },
+    badge: { ar: "30 كبسولة", fr: "30 gélules", en: "30 capsules" },
     tagline: {
-      ar: "طاقة متدفقة، صفاء ذهني، وقوة تحمل تدوم طوال اليوم بدون إجهاد",
-      fr: "Énergie propre, clarté mentale et vitalité masculine quotidienne.",
-      en: "Clean energy, mental clarity, and sustained male endurance."
+      ar: "خليط ديال 4 نباتات قوية للرجال: جينسنغ، ماكا، تونغكات علي وحبوب لقاح النخيل",
+      fr: "4 plantes phares pour l'homme : ginseng, maca, tongkat ali et pollen de palmier",
+      en: "4 key plants for men: ginseng, maca, tongkat ali and date palm pollen"
     },
     shortDescription: {
-      ar: "تركيبة طبيعية مركزة تجمع بين الماكا البيروفية والجينسينغ والتريبولوس لمحاربة التعب والإرهاق اليومي، واستعادة الحيوية والنشاط البدني والذهني.",
-      fr: "Complexe tonifiant concentré associant maca péruvienne, ginseng rouge et tribulus pour vaincre la fatigue et stimuler la vitalité globale.",
-      en: "Concentrated herbal complex of Peruvian maca, red ginseng, and tribulus to fight daily fatigue and restore overall vitality and stamina."
+      ar: "Vitality Boost مكمل غذائي كيجمع الجينسنغ والماكا والتونغكات علي وحبوب لقاح النخيل، مع غذاء الملكات والعكبر (البروبوليس) والمغنيسيوم. تركيبة كاملة باش تدعم الطاقة والحيوية ديالك يومياً.",
+      fr: "Vitality Boost est un complément alimentaire qui associe ginseng, maca, tongkat ali et pollen de palmier, avec gelée royale, propolis et magnésium. Une formule complète pour soutenir votre énergie et votre vitalité au quotidien.",
+      en: "Vitality Boost is a food supplement combining ginseng, maca, tongkat ali and date palm pollen, with royal jelly, propolis and magnesium. A complete formula to support your daily energy and vitality."
     },
     highlights: [
-      {
-        icon: "⚡",
-        text: {
-          ar: "طاقة ونشاط متواصل طول اليوم",
-          fr: "Énergie & vitalité toute la journée",
-          en: "Sustained energy throughout the day"
-        }
-      },
-      {
-        icon: "🧠",
-        text: {
-          ar: "تركيز ذهني وقوة تحمل عالية",
-          fr: "Clarté mentale & haute endurance",
-          en: "Mental focus & high stamina"
-        }
-      },
-      {
-        icon: "🌿",
-        text: {
-          ar: "100% طبيعي بدون منبهات كيميائية",
-          fr: "100% naturel sans stimulants chimiques",
-          en: "100% natural, no chemical stimulants"
-        }
-      },
-      {
-        icon: "📦",
-        text: {
-          ar: "طرد سري + معاينة قبل الدفع",
-          fr: "Colis anonyme + contrôle avant paiement",
-          en: "Discreet package + check before paying"
-        }
-      }
+      { icon: "🌿", text: { ar: "4 نباتات فكبسولة وحدة", fr: "4 plantes en une gélule", en: "4 plants in one capsule" } },
+      { icon: "🍯", text: { ar: "غذاء الملكات + بروبوليس", fr: "Gelée royale + propolis", en: "Royal jelly + propolis" } },
+      { icon: "💊", text: { ar: "30 كبسولة: 1 إلى 2 فالنهار", fr: "30 gélules : 1 à 2 par jour", en: "30 capsules: 1 to 2 a day" } },
+      DELIVERY_HIGHLIGHT
     ],
     benefits: {
       ar: [
-        "طاقة نظيفة ومستقرة من الصباح للمساء بدون هبوط مفاجئ أو سخفة بعد الغداء.",
-        "محاربة قاطعة للكسل الصباحي والإرهاق المزمن والشعور بالثقل في الجسم.",
-        "زيادة ملحوظة في التركيز الذهني والإنتاجية وسرعة اتخاذ القرارات في العمل.",
-        "دعم القوة العضلية والقدرة على التحمل واللياقة البدنية والذكورية.",
-        "تركيبة نباتية 100% نقية (ماكا + جينسينغ + تريبولوس + زنك + فيتامين ب) آمنة تماماً وبدون أي آثار جانبية.",
-        "توصيل سريع ومجاني للباك الثنائي والثلاثي في كرتون سري ومحكم 100% مع حق المعاينة قبل الدفع."
+        "جينسنغ، ماكا وتونغكات علي: نباتات معروفة تقليدياً عند الرجال بدعم الطاقة والحيوية.",
+        "حبوب لقاح النخيل وغذاء الملكات: من أشهر المكونات التقليدية فالمغرب والعالم العربي.",
+        "باش تبدا نهارك بالنشاط وتكمل بلا ما تحس بالعيا.",
+        "تركيبة غنية: جينسنغ، ماكا، تونغكات علي، حبوب لقاح النخيل، غذاء الملكات، بروبوليس، مغنيسيوم، زنك، تورين، L-أرجينين.",
+        DELIVERY_BENEFIT.ar
       ],
       fr: [
-        "Énergie propre et constante du matin au soir sans baisse de régime ni coup de pompe.",
-        "Lutte efficace contre la fatigue chronique, la somnolence et la lourdeur corporelle.",
-        "Amélioration nette de la concentration, de la productivité et de la vivacité mentale.",
-        "Soutien musculaire, endurance physique et dynamisme masculin renforcé.",
-        "Formule 100% végétale pure (Maca, Ginseng, Tribulus, Zinc, Vitamines B) parfaitement sûre.",
-        "Livraison rapide et gratuite pour 2 et 3 boîtes sous colis 100% anonyme avec vérification avant paiement."
+        "Ginseng, maca et tongkat ali : des plantes traditionnellement utilisées par les hommes pour soutenir énergie et vitalité.",
+        "Pollen de palmier et gelée royale : des ingrédients traditionnels réputés au Maroc et dans le monde arabe.",
+        "Pour démarrer la journée avec énergie et la finir sans coup de fatigue.",
+        "Formule riche : ginseng, maca, tongkat ali, pollen de palmier, gelée royale, propolis, magnésium, zinc, taurine, L-arginine.",
+        DELIVERY_BENEFIT.fr
       ],
       en: [
-        "Clean, steady energy from morning to evening without mid-afternoon crashes.",
-        "Effectively combats chronic fatigue, morning lethargy, and physical sluggishness.",
-        "Noticeable boost in mental focus, work productivity, and cognitive clarity.",
-        "Supports muscle strength, physical stamina, and male vitality.",
-        "100% pure botanical formula (Maca, Ginseng, Tribulus, Zinc, Vitamin B) completely safe.",
-        "Fast, free delivery for 2 & 3 packs in 100% discreet packaging with inspection rights prior to payment."
+        "Ginseng, maca and tongkat ali: plants traditionally used by men to support energy and vitality.",
+        "Date palm pollen and royal jelly: traditional ingredients well known in Morocco and the Arab world.",
+        "Start your day with energy and finish it without the slump.",
+        "Rich formula: ginseng, maca, tongkat ali, date palm pollen, royal jelly, propolis, magnesium, zinc, taurine, L-arginine.",
+        DELIVERY_BENEFIT.en
       ]
     },
     ingredients: {
-      ar: "مستخلصات الماكا البيروفية النقية، الجينسينغ الأحمر الكوري المعتق، التريبولوس، غلوكونات الزنك العضوي، فيتامينات B6 و B12، ومغنيسيوم بحري نقي. كبسولات نباتية 100% خالية من الكافيين الصناعي والمواد الحافظة.",
-      fr: "Extraits purs de Maca péruvienne, Ginseng rouge coréen, Tribulus terrestris, gluconate de zinc organique, vitamines B6 et B12, magnésium marin. Gélules 100% végétales sans caféine synthétique ni conservateurs.",
-      en: "Extracts of pure Peruvian maca, aged Korean red ginseng, tribulus terrestris, organic zinc gluconate, vitamins B6 and B12, and pure marine magnesium. 100% plant-based capsules without synthetic caffeine."
+      ar: "مستخلص الجينسنغ 16.67%، مستخلص الماكا 16.67%، مستخلص التونغكات علي 16.67%، حبوب لقاح النخيل 16.67%، غذاء الملكات 3.33%، بروبوليس 3.33%، سترات المغنيسيوم 3.33%، غلوكونات الزنك 0.67%، تورين 0.67%، L-أرجينين 0.67%، فيتامين B3، فيتامين B10 (PABA)، عامل مضاد للتكتل: ستيرات المغنيسيوم.",
+      fr: "Extrait de ginseng 16,67 %, extrait de maca 16,67 %, extrait de tongkat ali 16,67 %, pollen de palmier 16,67 %, gelée royale 3,33 %, propolis 3,33 %, citrate de magnésium 3,33 %, gluconate de zinc 0,67 %, taurine 0,67 %, L-arginine 0,67 %, vitamine B3, vitamine B10 (PABA), antiagglomérant : stéarate de magnésium.",
+      en: "Ginseng extract 16.67%, maca extract 16.67%, tongkat ali extract 16.67%, date palm pollen 16.67%, royal jelly 3.33%, propolis 3.33%, magnesium citrate 3.33%, zinc gluconate 0.67%, taurine 0.67%, L-arginine 0.67%, vitamin B3, vitamin B10 (PABA), anti-caking agent: magnesium stearate."
     },
     usageInstructions: {
-      ar: "تناول كبسولة إلى كبسولتين يومياً في الصباح بعد وجبة الإفطار مع كأس كبير من الماء. يُفضل الاستمرار على كورس شهرين إلى 3 أشهر لتثبيت مستويات الطاقة والنشاط الدائم.",
-      fr: "Prendre 1 à 2 gélules par jour le matin après le petit-déjeuner avec un grand verre d'eau. Une cure de 2 à 3 mois est recommandée pour ancrer les niveaux d'énergie.",
-      en: "Take 1 to 2 capsules daily in the morning after breakfast with a large glass of water. A 2 to 3 month course is recommended to sustain baseline energy levels."
+      ar: "1 إلى 2 كبسولة فاليوم بعد الماكلة مع كاس ديال الما. ما تفوتش الجرعة اليومية.",
+      fr: "1 à 2 gélules par jour après le repas, avec un verre d'eau. Ne pas dépasser cette dose.",
+      en: "1 to 2 capsules a day after a meal, with a glass of water. Do not exceed this dose."
     },
     warnings: {
-      ar: "يُحفظ بعيداً عن متناول الأطفال. لا تتجاوز الجرعة اليومية الموصى بها. مكمل غذائي طبيعي لا يغني عن تغذية متوازنة. في حال تناول أدوية مزمنة، يُفضل استشارة الطبيب.",
-      fr: "Tenir hors de portée des enfants. Ne pas dépasser la dose journalière recommandée. Ne se substitue pas à une alimentation équilibrée.",
-      en: "Keep out of reach of children. Do not exceed the recommended daily dose. Dietary supplement does not replace a balanced diet."
+      ar: CAPSULE_WARNINGS.ar + " يحتوي على منتجات النحل (غذاء الملكات، بروبوليس) وحبوب اللقاح: لا يُنصح به في حالة الحساسية منها.",
+      fr: CAPSULE_WARNINGS.fr + " Contient des produits de la ruche (gelée royale, propolis) et du pollen : déconseillé en cas d'allergie.",
+      en: CAPSULE_WARNINGS.en + " Contains bee products (royal jelly, propolis) and pollen: not recommended if you are allergic to them."
     },
-    regulatoryInformation: {
-      ar: "هذا المكمل الغذائي مركب من خلاصات نباتية طبيعية وفيتامينات عضوية 100% وليس دواءً كيميائياً. يدعم طاقة ونشاط الجسم الطبيعي.",
-      fr: "Ce produit est un complément alimentaire naturel à base d'extraits botaniques et nutriments. Non médicamenteux.",
-      en: "This product is a natural dietary supplement formulated with botanical extracts and nutrients. Not a drug."
-    }
+    regulatoryInformation: SUPPLEMENT_REGULATORY
   },
+
+  // Supplier product: Sirop Support Prostate (Space Seller SKU "sirop-prostat"), 125 ml.
   "rovanx-prostate": {
-    name: {
-      ar: "Prosta Guard",
-      fr: "Prosta Guard",
-      en: "Prosta Guard"
-    },
-    badge: {
-      ar: "120 مل",
-      fr: "120 ml",
-      en: "120 ml"
-    },
+    name: { ar: "Prosta Guard", fr: "Prosta Guard", en: "Prosta Guard" },
+    badge: { ar: "شراب 125 مل", fr: "Sirop 125 ml", en: "125 ml syrup" },
     tagline: {
-      ar: "ودّع الاستيقاظ الليلي وصعوبة التبول واسترجع راحة نومك وحيويتك",
-      fr: "Confort urinaire masculin, nuits paisibles et soutien ciblé de la prostate.",
-      en: "Targeted prostate comfort, restful sleep, and healthy urinary flow."
+      ar: "شراب بالنباتات لدعم صحة البروستاتا وراحة المسالك البولية عند الرجال",
+      fr: "Un sirop aux plantes pour le confort urinaire et la prostate de l'homme",
+      en: "A plant-based syrup for men's prostate and urinary comfort"
     },
     shortDescription: {
-      ar: "تركيبة طبيعية سائلة متطورة مخصصة لدعم صحة البروستاتا والتخلص من تكرار التبول وضعف التدفق، لمنحك نوماً هادئاً متواصلاً وتدفقاً مريحاً وسلساً بدون أي مواد كيميائية.",
-      fr: "Solution liquide hautement biodisponible (Saw Palmetto, Pygeum, zinc) pour soulager les envies nocturnes et restaurer un flux urinaire régulier.",
-      en: "Fast-absorbing liquid formula (Saw Palmetto, Pygeum, zinc) to relieve frequent nighttime urination and maintain healthy prostate function."
+      ar: "Prosta Guard مكمل غذائي على شكل شراب، فيه مستخلص البلميط المنشاري (Saw Palmetto) والبيجيوم وبذور اليقطين، مع الزنك والسيلينيوم وفيتامين B6. كيساهم فدعم صحة البروستاتا وراحة المسالك البولية عند الرجال بعد سن الأربعين.",
+      fr: "Prosta Guard est un complément alimentaire en sirop à base de saw palmetto, de pygeum et de graines de courge, avec zinc, sélénium et vitamine B6. Il contribue au confort urinaire et au bien-être de la prostate chez l'homme après 40 ans.",
+      en: "Prosta Guard is a food supplement syrup with saw palmetto, pygeum and pumpkin seed, plus zinc, selenium and vitamin B6. It helps support prostate wellbeing and urinary comfort in men over 40."
     },
     highlights: [
-      {
-        icon: "🌙",
-        text: {
-          ar: "نوم هادئ ومتواصل طوال الليل",
-          fr: "Sommeil continu & nuits paisibles",
-          en: "Peaceful unbroken sleep all night"
-        }
-      },
-      {
-        icon: "⚡",
-        text: {
-          ar: "تدفق بولي طبيعي وسلس وقوي",
-          fr: "Flux urinaire régulier, fluide & puissant",
-          en: "Smooth, strong natural urinary stream"
-        }
-      },
-      {
-        icon: "💧",
-        text: {
-          ar: "صيغة سائلة سريعة الامتصاص",
-          fr: "Formule liquide haute assimilation",
-          en: "Fast-absorbing liquid formula"
-        }
-      },
-      {
-        icon: "📦",
-        text: {
-          ar: "طرد سري + معاينة قبل الدفع",
-          fr: "Colis anonyme + contrôle avant paiement",
-          en: "Discreet package + check before paying"
-        }
-      }
+      { icon: "🌿", text: { ar: "Saw Palmetto + بيجيوم + يقطين", fr: "Saw palmetto + pygeum + courge", en: "Saw palmetto + pygeum + pumpkin" } },
+      { icon: "🌙", text: { ar: "راحة المسالك البولية", fr: "Confort urinaire", en: "Urinary comfort" } },
+      { icon: "🥄", text: { ar: "10 مل مرتين فالنهار", fr: "10 ml deux fois par jour", en: "10 ml twice a day" } },
+      DELIVERY_HIGHLIGHT
     ],
     benefits: {
       ar: [
-        "نوم هادئ ومتواصل طوال الليل مع تقليل الاستيقاظ المتكرر للتبول من الأسبوع الأول.",
-        "تدفق بولي طبيعي وسلس وقوي بدون تقطيع، حصر، أو تقطير مزعج في النهاية.",
-        "إفراغ مريح وتام للمثانة مع إحساس فوري بالخفة والراحة في منطقة الحوض وأسفل البطن.",
-        "صيغة سائلة مركزة (120 مل) سريعة الامتصاص المباشر تعطي مفعولاً أسرع بـ 3 مرات من الكبسولات الجافة.",
-        "تركيبة نباتية أصلية 100% (Saw Palmetto، بيجيوم، زيت القرع، زنك، ليكوبين) آمنة تماماً وبدون أي آثار جانبية.",
-        "توصيل سريع ومجاني للباك الثنائي والثلاثي في كرتون سري ومحكم 100% مع حق فحص ومعاينة الطرد قبل الدفع."
+        "البلميط المنشاري (Saw Palmetto) وبذور اليقطين: نباتات معروفة تقليدياً لدعم راحة المسالك البولية عند الرجال.",
+        "البيجيوم الإفريقي: لحاء شجرة كيتستعمل تقليدياً لصحة البروستاتا.",
+        "الزنك والسيلينيوم وفيتامين B6 كيكمّلو التركيبة.",
+        "شكل شراب ساهل فالاستعمال: 10 مل مرتين فالنهار بعد الماكلة.",
+        DELIVERY_BENEFIT.ar
       ],
       fr: [
-        "Nuits paisibles et sommeil continu dès la première semaine en réduisant les réveils nocturnes fréquents.",
-        "Flux urinaire naturel, fluide et vigoureux sans hésitation, interruption ni gouttes retardataires.",
-        "Vidange vésicale complète et soulagement immédiat de la sensation de pesanteur pelvienne.",
-        "Formule liquide concentrée (120 ml) à biodisponibilité immédiate, 3 fois plus rapide que les comprimés secs.",
-        "Composition 100% végétale noble (Saw Palmetto, Pygeum, pépins de courge, lycopène, zinc) sans effets secondaires.",
-        "Livraison rapide et gratuite pour 2 et 3 flacons sous colis 100% anonyme avec vérification avant paiement."
+        "Saw palmetto et graines de courge : des plantes traditionnellement utilisées pour le confort urinaire de l'homme.",
+        "Pygeum africanum : une écorce utilisée traditionnellement pour la prostate.",
+        "Zinc, sélénium et vitamine B6 complètent la formule.",
+        "Sirop facile à prendre : 10 ml deux fois par jour après les repas.",
+        DELIVERY_BENEFIT.fr
       ],
       en: [
-        "Restful, uninterrupted nighttime sleep starting from week one by reducing frequent bathroom trips.",
-        "Smooth, continuous, and robust urinary stream without straining or bothersome post-void dribbling.",
-        "Full, comfortable bladder emptying and immediate sensation of lightness in the pelvic region.",
-        "Concentrated liquid format (120 ml) offering direct rapid absorption—3 times faster than dry capsules.",
-        "100% authentic botanical formula (Saw Palmetto, Pygeum, pumpkin seed, zinc, lycopene) completely safe.",
-        "Fast, free delivery for 2 & 3 packs in 100% discreet packaging with inspection rights prior to payment."
+        "Saw palmetto and pumpkin seed: plants traditionally used for men's urinary comfort.",
+        "Pygeum africanum: a bark traditionally used for the prostate.",
+        "Zinc, selenium and vitamin B6 complete the formula.",
+        "Easy-to-take syrup: 10 ml twice a day after meals.",
+        DELIVERY_BENEFIT.en
       ]
     },
     ingredients: {
-      ar: "مستخلصات توت البلميط المنشاري النقي (Saw Palmetto)، لحاء الخوخ الأفريقي (Pygeum Africanum)، زيت بذور القرع المعصور على البارد، ليكوبين طبيعي فائق الفعالية، غلوكونات الزنك العضوي عالي الامتصاص. تركيبة نباتية 100% خالية من أي إضافات كيميائية ضارة.",
-      fr: "Extraits de baies de Saw Palmetto, écorce de Pygeum Africanum, huile de graines de courge pressée à froid, lycopène pur, gluconate de zinc organique. Formule 100% végétale sans additifs chimiques.",
-      en: "Extracts of pure Saw Palmetto berries, Pygeum Africanum bark, cold-pressed pumpkin seed oil, premium lycopene, and organic zinc gluconate. 100% botanical formula without synthetic fillers."
+      ar: "مستخلص البلميط المنشاري (45% أحماض دهنية) 160 ملغ، مستخلص البيجيوم الإفريقي (4:1) 120 ملغ، مستخلص بذور اليقطين 150 ملغ، غلوكونات الزنك 10 ملغ، سيلينيوم 40 ميكروغرام، فيتامين B6 1.5 ملغ، محلول السوربيتول، غليسيرين.",
+      fr: "Extrait de saw palmetto (45 % d'acides gras) 160 mg, extrait de Pygeum africanum (4:1) 120 mg, extrait de graines de courge 150 mg, gluconate de zinc 10 mg, sélénium 40 µg, vitamine B6 1,5 mg, solution de sorbitol, glycérine.",
+      en: "Saw palmetto extract (45% fatty acids) 160 mg, Pygeum africanum extract (4:1) 120 mg, pumpkin seed extract 150 mg, zinc gluconate 10 mg, selenium 40 µg, vitamin B6 1.5 mg, sorbitol solution, glycerin."
     },
     usageInstructions: {
-      ar: "تناول 5 مل يومياً باستخدام غطاء القياس المرفق بعد وجبة الإفطار أو الغداء مع كأس كبير من الماء. رُجّ العبوة جيداً قبل الاستعمال. يُفضل المواظبة على كورس شهرين إلى 3 أشهر لثبات النتائج ووقاية مستمرة.",
-      fr: "Prendre 5 ml par jour à l'aide du bouchon doseur après le repas avec un grand verre d'eau. Bien agiter avant emploi. Une cure de 2 à 3 mois est recommandée pour pérenniser le confort urinaire.",
-      en: "Take 5 ml daily using the included measuring cup after breakfast or lunch with a large glass of water. Shake well before use. A 2 to 3 month course is recommended for lasting comfort."
+      ar: "10 مل مرتين فالنهار بعد الماكلة. حرّك القرعة مزيان قبل الاستعمال.",
+      fr: "10 ml deux fois par jour, après les repas. Bien agiter avant emploi.",
+      en: "10 ml twice a day after meals. Shake well before use."
     },
     warnings: {
-      ar: "يُحفظ بعيداً عن متناول الأطفال. لا تتجاوز الجرعة اليومية الموصى بها. مكمل غذائي طبيعي لا يغني عن نظام غذائي متوازن. في حال وجود حالة طبية خاصة أو تناول أدوية مزمنة، يُنصح باستشارة الطبيب.",
-      fr: "Tenir hors de portée des enfants. Ne pas dépasser la dose journalière recommandée. Ne se substitue pas à une alimentation équilibrée. Consultez votre médecin en cas de pathologie spécifique.",
-      en: "Keep out of reach of children. Do not exceed the recommended daily dose. Dietary supplement does not replace a balanced diet."
+      ar: "خاص بالرجال، لا يُنصح به للنساء. لا تستعمله مع أدوية البروستاتا بلا رأي الطبيب. لا تتجاوز الجرعة اليومية الموصى بها. لا يعوّض نظاماً غذائياً متنوعاً ومتوازناً. إلى كنتي كتعاني من مشاكل فالبول (دم، حريق، صعوبة كبيرة) شوف الطبيب. يحتوي على السوربيتول: الإفراط فيه يقدر يكون مليّن. يُحفظ بعيداً عن متناول الأطفال وبعيداً عن الضوء والحرارة والرطوبة.",
+      fr: "Réservé à l'homme, déconseillé aux femmes. Ne pas utiliser avec des médicaments pour la prostate sans avis médical. Ne pas dépasser la dose journalière recommandée. Ne se substitue pas à une alimentation variée et équilibrée. En cas de troubles urinaires (sang, brûlures, difficulté importante), consultez un médecin. Contient du sorbitol : une consommation excessive peut avoir un effet laxatif. Tenir hors de portée des enfants, à l'abri de la lumière, de la chaleur et de l'humidité.",
+      en: "For men only, not recommended for women. Do not use with prostate medication without medical advice. Do not exceed the recommended daily dose. Not a substitute for a varied and balanced diet. If you have urinary symptoms (blood, burning, major difficulty), see a doctor. Contains sorbitol: excessive consumption may have a laxative effect. Keep out of reach of children, away from light, heat and humidity."
     },
-    regulatoryInformation: {
-      ar: "هذا المكمل الغذائي مركب من خلاصات نباتية طبيعية 100% وليس دواءً كيميائياً. لا يُستخدم لتشخيص أو منع الأمراض بشكل منفرد، بل يدعم التوازن الفسيولوجي الطبيعي للبروستاتا والمسالك البولية.",
-      fr: "Complément alimentaire élaboré à base d'extraits naturels. Non médicamenteux, il soutient l'équilibre physiologique de la prostate et du système urinaire.",
-      en: "Dietary supplement formulated with 100% natural herbal extracts. Not a pharmaceutical drug. Supports normal prostate and urinary function."
-    }
+    regulatoryInformation: SUPPLEMENT_REGULATORY
   },
+
+  // Supplier product: Tongkat Ali (Space Seller SKU "tongkat-ali"), 30 capsules.
   "rovanx-maca-max": {
-    name: {
-      ar: "Royal Force",
-      fr: "Royal Force",
-      en: "Royal Force"
-    },
-    badge: {
-      ar: "30 كبسولة",
-      fr: "30 capsules",
-      en: "30 capsules"
-    },
+    name: { ar: "Royal Force", fr: "Royal Force", en: "Royal Force" },
+    badge: { ar: "30 كبسولة", fr: "30 gélules", en: "30 capsules" },
     tagline: {
-      ar: "صلابة فولاذية مستمرة، طاقة فحولية متجددة، وتحكم مطلق في العلاقة الحميمية",
-      fr: "Maca noire pure et tribulus pour une puissance virile et une fermeté inébranlable.",
-      en: "Pure Peruvian black maca and tribulus for raw virility and rock-solid power."
+      ar: "التونغكات علي الماليزي والجينسنغ: الثنائي الملكي ديال الرجال",
+      fr: "Tongkat ali de Malaisie et ginseng : le duo royal de l'homme",
+      en: "Malaysian tongkat ali and ginseng: the royal duo for men"
     },
     shortDescription: {
-      ar: "تركيبة ملكية نادرة بالماكا السوداء البيروفية والتريبولوس والجينسينغ والزنك العضوي، صُممت لمنحك صلابة حديدية لا تنكسر وطاقة فحولية متجددة.",
-      fr: "Formule royale à haute concentration en maca noire péruvienne pour stimuler la puissance virile, la fermeté et la confiance masculine.",
-      en: "Royal high-potency formula with rare Peruvian black maca and tribulus to enhance male stamina, hardness, and confidence."
+      ar: "Royal Force مكمل غذائي مركّز: 400 ملغ ديال التونغكات علي و200 ملغ ديال الجينسنغ فالجرعة، مع الفلفل الأسود. التونغكات علي نبتة كيستعملوها الرجال فجنوب شرق آسيا من قرون لدعم الطاقة والحيوية.",
+      fr: "Royal Force est un complément alimentaire concentré : 400 mg de tongkat ali et 200 mg de ginseng par prise, avec du poivre noir. Le tongkat ali est utilisé depuis des siècles par les hommes d'Asie du Sud-Est pour soutenir énergie et vitalité.",
+      en: "Royal Force is a concentrated food supplement: 400 mg tongkat ali and 200 mg ginseng per serving, with black pepper. Tongkat ali has been used for centuries by men in Southeast Asia to support energy and vitality."
     },
     highlights: [
-      {
-        icon: "👑",
-        text: {
-          ar: "ماكا سوداء بيروفية نادرة ومركزة",
-          fr: "Maca noire péruvienne pure & concentrée",
-          en: "Pure concentrated Peruvian black maca"
-        }
-      },
-      {
-        icon: "⚡",
-        text: {
-          ar: "صلابة فولاذية وانتصاب حديدي مستمر",
-          fr: "Rigidité d'acier & endurance inébranlable",
-          en: "Steel rigidity & sustained stamina"
-        }
-      },
-      {
-        icon: "🌿",
-        text: {
-          ar: "100% طبيعي بدون أي خفقان أو صداع",
-          fr: "100% naturel sans palpitations ni céphalées",
-          en: "100% natural, zero side effects"
-        }
-      },
-      {
-        icon: "📦",
-        text: {
-          ar: "طرد سري + معاينة قبل الدفع",
-          fr: "Colis anonyme + contrôle avant paiement",
-          en: "Discreet package + check before paying"
-        }
-      }
+      { icon: "👑", text: { ar: "400 ملغ تونغكات علي", fr: "400 mg de tongkat ali", en: "400 mg tongkat ali" } },
+      { icon: "🌿", text: { ar: "+ جينسنغ + فلفل أسود", fr: "+ ginseng + poivre noir", en: "+ ginseng + black pepper" } },
+      { icon: "💊", text: { ar: "30 كبسولة: 2 فالنهار", fr: "30 gélules : 2 par jour", en: "30 capsules: 2 a day" } },
+      DELIVERY_HIGHLIGHT
     ],
     benefits: {
       ar: [
-        "صلابة قوية وانتصاب ثابت ومستمر طوال فترة اللقاء بدون أي ارتخاء مفاجئ أو تراجع.",
-        "قدرة عالية على التحكم وتأخير القذف للاستمتاع بعلاقة طويلة وإشباع رغبة الزوجة بالكامل.",
-        "طاقة فحولية متفجرة ورغبة متجددة تخلصك من التعب والفتور وضغوط العمل اليومية.",
-        "تركيبة طبيعية 100% غنية بالماكا السوداء البيروفية والتريبولوس والجينسينغ والزنك الحيوي بدون آثار جانبية.",
-        "تجدد سريع للنشاط لإمكانية تكرار اللقاء الحميمي بكل حيوية وثقة بدون إجهاد.",
-        "توصيل سريع ومجاني للباك الثنائي والثلاثي في تغليف سري ومحكم 100% مع حق فحص ومعاينة الطرد قبل الدفع."
+        "التونغكات علي (Eurycoma longifolia): نبتة معروفة تقليدياً عند الرجال بدعم الطاقة والحيوية والرغبة.",
+        "الجينسنغ: من أشهر النباتات التقليدية ضد العيا.",
+        "الفلفل الأسود كيتزاد تقليدياً مع المستخلصات النباتية.",
+        "تركيبة بسيطة ومركّزة: 3 مكونات فقط، بلا حوايج زايدة.",
+        DELIVERY_BENEFIT.ar
       ],
       fr: [
-        "Fermeté inébranlable et maintien érectile continu pendant toute la durée du rapport.",
-        "Maîtrise remarquable et retard d'éjaculation pour combler pleinement le désir de votre partenaire.",
-        "Énergie virile explosive et désir renouvelé balayant le stress et l'épuisement quotidien.",
-        "Formule 100% naturelle riche en maca noire, tribulus, ginseng et zinc organique sans effets secondaires.",
-        "Récupération physique accélérée permettant de répéter les rapports avec aisance et confiance.",
-        "Livraison rapide et gratuite pour 2 et 3 boîtes sous colis 100% anonyme avec vérification avant paiement."
+        "Tongkat ali (Eurycoma longifolia) : une plante traditionnellement utilisée par les hommes pour l'énergie, la vitalité et le désir.",
+        "Ginseng : l'une des plantes traditionnelles les plus connues contre la fatigue.",
+        "Le poivre noir est traditionnellement associé aux extraits de plantes.",
+        "Formule simple et concentrée : 3 ingrédients seulement.",
+        DELIVERY_BENEFIT.fr
       ],
       en: [
-        "Unshakable firmness and sustained erectile rigidity throughout the entire intimate encounter.",
-        "Exceptional control and natural climax delay to completely fulfill your partner's pleasure.",
-        "Explosive virile stamina and rekindled drive overcoming workday stress and fatigue.",
-        "100% natural blend of Peruvian black maca, tribulus, ginseng, and organic zinc with zero side effects.",
-        "Accelerated physical recovery to perform multiple times with confidence and vigor.",
-        "Fast, free delivery for 2 & 3 packs in 100% discreet packaging with inspection rights prior to payment."
+        "Tongkat ali (Eurycoma longifolia): a plant traditionally used by men for energy, vitality and desire.",
+        "Ginseng: one of the best-known traditional plants against tiredness.",
+        "Black pepper is traditionally combined with plant extracts.",
+        "Simple, concentrated formula: just 3 ingredients.",
+        DELIVERY_BENEFIT.en
       ]
     },
     ingredients: {
-      ar: "مستخلص الماكا السوداء البيروفية النقية المركزة (Lepidium meyenii)، مستخلص نبتة التريبولوس (Tribulus Terrestris) عالي الصابونين، مستخلص الجينسينغ الأحمر الكوري المعتق (Panax Ginseng)، غلوكونات الزنك العضوي عالي الامتصاص، فيتامينات B6 و B12 الحيوية. كبسولات نباتية 100% خالية من المواد الكيميائية الضارة.",
-      fr: "Extrait pur de Maca noire péruvienne concentrée, extrait de Tribulus Terrestris titré en saponines, extrait de Panax Ginseng coréen mature, gluconate de zinc organique, vitamines B6 et B12. Gélules 100% végétales sans substances chimiques.",
-      en: "Extract of concentrated pure Peruvian black maca, tribulus terrestris standardized in saponins, aged Korean red ginseng extract, bioavailable zinc gluconate, and vitamins B6 & B12. 100% botanical capsules."
+      ar: "للجرعة اليومية (2 كبسولة): مستخلص التونغكات علي 400 ملغ، مستخلص الجينسنغ 200 ملغ، الفلفل الأسود 5 ملغ.",
+      fr: "Par dose journalière (2 gélules) : extrait de tongkat ali 400 mg, extrait de ginseng 200 mg, poivre noir 5 mg.",
+      en: "Per daily dose (2 capsules): tongkat ali extract 400 mg, ginseng extract 200 mg, black pepper 5 mg."
     },
     usageInstructions: {
-      ar: "تناول كبسولة واحدة يومياً بعد وجبة الإفطار أو الغداء مع كأس كبير من الماء. في أيام اللقاء الحميمي، يمكن تناول كبسولة إضافية قبل ساعتين. يُنصح بالالتزام بكورس شهرين إلى 3 أشهر لترسيخ النتائج واستدامة القوة والفحولة.",
-      fr: "Prendre 1 gélule par jour après le repas avec un grand verre d'eau. Les jours de rapport, une gélule supplémentaire peut être prise 2 heures avant. Une cure de 2 à 3 mois est conseillée pour pérenniser les résultats.",
-      en: "Take 1 capsule daily after a meal with a large glass of water. On intimate days, an additional capsule may be taken 2 hours before. A 2 to 3 month course is advised for lasting vigor."
+      ar: "2 كبسولة فاليوم بعد الماكلة مع كاس ديال الما. العلبة (30 كبسولة) كتكفي 15 يوم.",
+      fr: "2 gélules par jour après le repas, avec un verre d'eau. La boîte (30 gélules) dure 15 jours.",
+      en: "2 capsules a day after a meal, with a glass of water. One box (30 capsules) lasts 15 days."
     },
-    warnings: {
-      ar: "يُحفظ بعيداً عن متناول الأطفال وفي مكان جاف وبارد. لا تتجاوز الجرعة اليومية الموصى بها. مكمل غذائي طبيعي 100% ولا يغني عن نمط حياة وتغذية متوازنة. في حالة وجود أمراض قلبية حادة أو تناول أدوية خاصة، يُفضل استشارة الطبيب.",
-      fr: "Tenir hors de portée des enfants. Ne pas dépasser la dose recommandée. Ne se substitue pas à une alimentation équilibrée.",
-      en: "Keep out of reach of children. Do not exceed the recommended dose. Dietary supplement does not replace a balanced diet."
-    },
-    regulatoryInformation: {
-      ar: "هذا المنتج مكمل غذائي طبيعي 100% مركب من أعشاب ومغذيات حيوية نقية وليس دواءً صيدلانياً كيميائياً. يدعم الأداء الفحولي والنشاط الجنسي الطبيعي للرجل.",
-      fr: "Complément alimentaire naturel à base de plantes et nutriments. Non médicamenteux, il soutient la vitalité masculine naturelle.",
-      en: "Natural dietary supplement based on botanical extracts. Not a pharmaceutical drug."
-    }
+    warnings: CAPSULE_WARNINGS,
+    regulatoryInformation: SUPPLEMENT_REGULATORY
   },
+
+  // Supplier product: Ginseng (Space Seller SKU "ginseng30"), 30 capsules.
   "rovanx-ginseng": {
-    name: {
-      ar: "Testo Drive",
-      fr: "Testo Drive",
-      en: "Testo Drive"
-    },
-    badge: {
-      ar: "30 كبسولة",
-      fr: "30 capsules",
-      en: "30 capsules"
-    },
+    name: { ar: "Testo Drive", fr: "Testo Drive", en: "Testo Drive" },
+    badge: { ar: "30 كبسولة", fr: "30 gélules", en: "30 capsules" },
     tagline: {
-      ar: "تحفيز التستوستيرون الطبيعي، قوة عضلية وذهنية خارقة، ومقاومة تامة للإجهاد",
-      fr: "Stimulation de la testostérone naturelle, force musculaire et résistance au stress.",
-      en: "Natural testosterone support, physical stamina, and stress resilience."
+      ar: "جوج أنواع ديال الجينسنغ + الروديولا: طاقة وتركيز ومقاومة للضغط",
+      fr: "Deux ginsengs + rhodiola : énergie, concentration et résistance au stress",
+      en: "Two ginsengs + rhodiola: energy, focus and stress resilience"
     },
     shortDescription: {
-      ar: "جينسينغ أحمر كوري معتق 6 سنوات مع عشبة الروديولا المتكيفة والزنك لرفع التستوستيرون الطبيعي، القضاء على التوتر، ومضاعفة القوة والتحمل.",
-      fr: "Ginseng rouge coréen 6 ans d'âge, rhodiola adaptogène et zinc pour optimiser la testostérone libre et dynamiser la résistance physique.",
-      en: "6-year mature Korean red ginseng, adaptogenic rhodiola, and zinc to boost free testosterone and support physical power."
+      ar: "Testo Drive مكمل غذائي كيجمع الجينسنغ الأحمر الكوري والجينسنغ السيبيري والروديولا. نباتات معروفة تقليدياً بمساعدة الجسم يتأقلم مع الضغط والعيا، باش تبقى مركّز ونشيط فالخدمة وفالرياضة.",
+      fr: "Testo Drive est un complément alimentaire qui associe ginseng rouge coréen, ginseng de Sibérie et rhodiola. Des plantes traditionnellement utilisées pour aider l'organisme à faire face au stress et à la fatigue, pour rester concentré et actif.",
+      en: "Testo Drive is a food supplement combining Korean red ginseng, Siberian ginseng and rhodiola. Plants traditionally used to help the body cope with stress and tiredness, so you stay focused and active."
     },
     highlights: [
-      {
-        icon: "⚡",
-        text: {
-          ar: "تحفيز التستوستيرون والفحولة",
-          fr: "Stimulation de la testostérone & virilité",
-          en: "Testosterone stimulation & virility"
-        }
-      },
-      {
-        icon: "🛡️",
-        text: {
-          ar: "جينسينغ كوري معتق 6 سنوات",
-          fr: "Ginseng rouge coréen 6 ans d'âge",
-          en: "6-year mature Korean red ginseng"
-        }
-      },
-      {
-        icon: "🧠",
-        text: {
-          ar: "مقاومة الإجهاد وصفاء ذهني",
-          fr: "Anti-stress & résistance mentale",
-          en: "Stress relief & mental resilience"
-        }
-      },
-      {
-        icon: "📦",
-        text: {
-          ar: "طرد سري + معاينة قبل الدفع",
-          fr: "Colis anonyme + contrôle avant paiement",
-          en: "Discreet package + check before paying"
-        }
-      }
+      { icon: "⚡", text: { ar: "طاقة وتركيز", fr: "Énergie et concentration", en: "Energy and focus" } },
+      { icon: "🧘", text: { ar: "مقاومة الضغط والعيا", fr: "Face au stress et à la fatigue", en: "Stress and fatigue support" } },
+      { icon: "🌿", text: { ar: "جينسنغ كوري + سيبيري + روديولا", fr: "Ginseng coréen + Sibérie + rhodiola", en: "Korean + Siberian ginseng + rhodiola" } },
+      DELIVERY_HIGHLIGHT
     ],
     benefits: {
       ar: [
-        "تحفيز قوي لإفراز هرمون التستوستيرون الحر الطبيعي بدون أي هرمونات صناعية.",
-        "طاقة عضلية وبدنية متفجرة ومقاومة فائقة للإجهاد وضغوطات العمل اليومية.",
-        "تخفيض هرمون التوتر (الكورتيزول) بفضل عشبة الروديولا المتكيفة لصفاء ذهني وهدوء تام.",
-        "استعادة الرغبة الحميمية المتوهجة والفحولة والثقة الذكورية الكاملة.",
-        "تركيبة نباتية أصلية 100% (جينسينغ أحمر كوري 6 سنوات + روديولا + زنك + فيتامينات ب) آمنة تماماً.",
-        "توصيل سريع ومجاني للباك الثنائي والثلاثي في كرتون سري ومحكم 100% مع حق المعاينة قبل الدفع."
+        "الجينسنغ الأحمر الكوري: من أشهر النباتات التقليدية لدعم الطاقة والحيوية.",
+        "الجينسنغ السيبيري والروديولا: نباتات \"متكيّفة\" كتستعمل تقليدياً باش الجسم يقاوم الضغط والعيا.",
+        "باش تبقى مركّز فالخدمة ونشيط فالرياضة.",
+        "تركيبة نباتية: 3 مستخلصات بلا منبّهات صناعية.",
+        DELIVERY_BENEFIT.ar
       ],
       fr: [
-        "Stimulation naturelle de la production de testostérone libre sans hormones de synthèse.",
-        "Regain d'énergie musculaire et résistance exceptionnelle face aux surcharges de travail.",
-        "Réduction du cortisol (hormone de stress) grâce à la rhodiola pour un calme et une clarté absolue.",
-        "Réveil puissant du désir intime, de la vitalité masculine et de l'assurance personnelle.",
-        "Formule 100% végétale pure (Ginseng rouge 6 ans, Rhodiola, Zinc, Vitamines B) hautement sécurisée.",
-        "Livraison rapide et gratuite pour 2 et 3 boîtes sous colis 100% anonyme avec vérification avant paiement."
+        "Ginseng rouge coréen : l'une des plantes traditionnelles les plus connues pour l'énergie et la vitalité.",
+        "Ginseng de Sibérie et rhodiola : des plantes « adaptogènes » utilisées traditionnellement face au stress et à la fatigue.",
+        "Pour rester concentré au travail et actif au sport.",
+        "Formule végétale : 3 extraits, sans stimulant de synthèse.",
+        DELIVERY_BENEFIT.fr
       ],
       en: [
-        "Powerful stimulation of natural free testosterone synthesis without synthetic hormones.",
-        "Surge in muscular stamina and exceptional resilience against daily workday burnout.",
-        "Lowers cortisol stress levels via adaptogenic rhodiola for sharp mental calm.",
-        "Restores passionate libido, male vitality, and rock-solid inner confidence.",
-        "100% authentic botanical formula (6-year Korean red ginseng, rhodiola, zinc, B vitamins) completely safe.",
-        "Fast, free delivery for 2 & 3 packs in 100% discreet packaging with inspection rights prior to payment."
+        "Korean red ginseng: one of the best-known traditional plants for energy and vitality.",
+        "Siberian ginseng and rhodiola: \"adaptogenic\" plants traditionally used against stress and tiredness.",
+        "Stay focused at work and active in sport.",
+        "Plant-based formula: 3 extracts, no synthetic stimulants.",
+        DELIVERY_BENEFIT.en
       ]
     },
     ingredients: {
-      ar: "مستخلص الجينسينغ الأحمر الكوري المعتق 6 سنوات (Panax Ginseng)، مستخلص عشبة الروديولا الوردية النقية (Rhodiola Rosea)، غلوكونات الزنك العضوي عالي الامتصاص، فيتامينات B1 و B2 و B6. كبسولات نباتية 100% بدون أي إضافات كيميائية ضارة.",
-      fr: "Extrait sec de Panax Ginseng rouge coréen 6 ans d'âge, extrait pur de Rhodiola Rosea adaptogène, gluconate de zinc organique, vitamines B1, B2 et B6. Gélules 100% végétales sans additifs chimiques.",
-      en: "Extract of 6-year aged Korean red Panax Ginseng, pure adaptogenic Rhodiola Rosea extract, organic zinc gluconate, and vitamins B1, B2, and B6. 100% plant-based capsules."
+      ar: "مستخلص الجينسنغ الأحمر الكوري 250 ملغ، مستخلص الجينسنغ السيبيري 150 ملغ، مستخلص الروديولا 100 ملغ.",
+      fr: "Extrait de ginseng rouge coréen 250 mg, extrait de ginseng de Sibérie 150 mg, extrait de rhodiola 100 mg.",
+      en: "Korean red ginseng extract 250 mg, Siberian ginseng extract 150 mg, rhodiola extract 100 mg."
     },
     usageInstructions: {
-      ar: "تناول كبسولة واحدة يومياً في الصباح بعد وجبة الإفطار مع كأس كبير من الماء. وفي فترات التمارين الشاقة أو الإجهاد الشديد يمكن تناول كبسولتين. يُفضل الالتزام بكورس شهرين إلى 3 أشهر لتثبيت مستويات التستوستيرون الطبيعي.",
-      fr: "Prendre 1 gélule par jour le matin après le petit-déjeuner avec un grand verre d'eau. En période d'effort intense, 2 gélules peuvent être prises. Une cure de 2 à 3 mois est recommandée pour optimiser la testostérone.",
-      en: "Take 1 capsule daily in the morning after breakfast with a large glass of water. During intense workouts or high stress, 2 capsules may be taken. A 2 to 3 month course is recommended."
+      ar: "كبسولة وحدة فالصباح وكبسولة وحدة فالعشية بعد الماكلة، مع كاس ديال الما (2 فالنهار). العلبة ديال 30 كبسولة كتكفي 15 يوم.",
+      fr: "1 gélule le matin et 1 gélule le soir après le repas, avec un verre d'eau (2 par jour). Une boîte de 30 gélules dure 15 jours.",
+      en: "1 capsule in the morning and 1 in the evening after a meal, with a glass of water (2 a day). A 30-capsule box lasts 15 days."
     },
     warnings: {
-      ar: "يُحفظ بعيداً عن متناول الأطفال. لا تتجاوز الجرعة اليومية الموصى بها. مكمل غذائي طبيعي لا يغني عن تغذية متوازنة. في حال تناول أدوية مزمنة، يُفضل استشارة الطبيب.",
-      fr: "Tenir hors de portée des enfants. Ne pas dépasser la dose journalière recommandée. Ne se substitue pas à une alimentation équilibrée.",
-      en: "Keep out of reach of children. Do not exceed the recommended dose. Dietary supplement does not replace a balanced diet."
+      ar: CAPSULE_WARNINGS.ar + " لا يُنصح به لمن عندو ضغط الدم المرتفع غير المعالج أو مشاكل النوم.",
+      fr: CAPSULE_WARNINGS.fr + " Déconseillé en cas d'hypertension non traitée ou de troubles du sommeil.",
+      en: CAPSULE_WARNINGS.en + " Not recommended with untreated high blood pressure or sleep problems."
     },
-    regulatoryInformation: {
-      ar: "هذا المكمل الغذائي مركب من خلاصات نباتية طبيعية ومغذيات حيوية 100% وليس دواءً كيميائياً. يدعم التوازن الهرموني والطاقة الحيوية للرجل.",
-      fr: "Complément alimentaire naturel soutenant l'équilibre hormonal physiologique et la vigueur masculine. Non médicamenteux.",
-      en: "Natural dietary supplement supporting hormonal balance and male vigor. Not a pharmaceutical drug."
-    }
+    regulatoryInformation: SUPPLEMENT_REGULATORY
   },
+
+  // Supplier product: men's massage oil (hidden in the Space Seller catalog). Cosmetic, not a supplement.
+  // TODO: replace ingredients with the INCI list from the supplier label once received.
   "rovanx-control-oil": {
-    name: {
-      ar: "Control Flow",
-      fr: "Control Flow",
-      en: "Control Flow"
-    },
-    badge: {
-      ar: "60 مل",
-      fr: "60 ml",
-      en: "60 ml"
-    },
+    name: { ar: "Control Flow", fr: "Control Flow", en: "Control Flow" },
+    badge: { ar: "زيت تدليك 60 مل", fr: "Huile de massage 60 ml", en: "60 ml massage oil" },
     tagline: {
-      ar: "سيروم القرنفل الطبيعي لتأخير القذف 30 إلى 45 دقيقة وتحكم تام فالعلاقة",
-      fr: "Sérum botanique naturel au clou de girofle pour prolonger le plaisir et maîtriser le timing.",
-      en: "Natural botanical clove serum to delay ejaculation and master intimate control."
+      ar: "زيت تدليك خاص بالرجال، للعناية والإحساس بالدفء والراحة",
+      fr: "Une huile de massage pour homme, pour le soin et une sensation de chaleur",
+      en: "A men's massage oil for care and a warming, comfortable feel"
     },
     shortDescription: {
-      ar: "تركيبة زيوت طبيعية مركزة بخلاصة القرنفل والجنسنج لتأخير القذف من 30 إلى 45 دقيقة وتحكم كامل في التوقيت بدون أي تخدير أو فقدان للإحساس.",
-      fr: "Huile naturelle enrichie au clou de girofle et ginseng pour retarder l'éjaculation de 30 à 45 min sans aucun effet anesthésiant ni perte de sensation.",
-      en: "Pure essential clove and ginseng oil formula to delay climax by 30-45 minutes with full sensitivity and zero numbness."
+      ar: "Control Flow زيت تدليك للاستعمال الخارجي، بزيوت نباتية كتعطي إحساس بالدفء والراحة. منتج تجميلي ماشي دواء. استعملو بقطرات قليلة وجرّبو على بلاصة صغيرة قبل أول استعمال.",
+      fr: "Control Flow est une huile de massage à usage externe, à base d'huiles végétales qui procurent une sensation de chaleur et de confort. Produit cosmétique, ce n'est pas un médicament. Quelques gouttes suffisent ; faites un test sur une petite zone avant la première utilisation.",
+      en: "Control Flow is a massage oil for external use, with plant oils that give a warming, comfortable feel. A cosmetic product, not a medicine. A few drops are enough; patch-test a small area before first use."
     },
     highlights: [
-      {
-        icon: "⏱️",
-        text: {
-          ar: "تأخير القذف 30-45 دقيقة",
-          fr: "Retard d'éjaculation de 30 à 45 min",
-          en: "Delay climax by 30 to 45 minutes"
-        }
-      },
-      {
-        icon: "🌿",
-        text: {
-          ar: "تركيبة طبيعية 100% بدون تخدير",
-          fr: "100% naturel sans anesthésie ni engourdissement",
-          en: "100% natural, zero numbness"
-        }
-      },
-      {
-        icon: "🎯",
-        text: {
-          ar: "تحكم كامل لإسعاد شريكة الحياة",
-          fr: "Contrôle absolu pour le plaisir du couple",
-          en: "Total intimate control for mutual pleasure"
-        }
-      },
-      {
-        icon: "📦",
-        text: {
-          ar: "طرد سري + معاينة قبل الدفع",
-          fr: "Colis anonyme + contrôle avant paiement",
-          en: "Discreet package + check before paying"
-        }
-      }
+      { icon: "💧", text: { ar: "زيت تدليك 60 مل", fr: "Huile de massage 60 ml", en: "60 ml massage oil" } },
+      { icon: "🌿", text: { ar: "زيوت نباتية", fr: "Huiles végétales", en: "Plant oils" } },
+      { icon: "🔒", text: { ar: "للاستعمال الخارجي فقط", fr: "Usage externe uniquement", en: "External use only" } },
+      DELIVERY_HIGHLIGHT
     ],
     benefits: {
       ar: [
-        "تأخير فعال للقذف والتحكم الكامل باش متجيبش البليزير ديالك دغيا وتطول فالعلاقة.",
-        "علاقة حميمية طويلة وممتعة باش تستمتع نتا والزوجة ديالك وتوصلو بجوج للنشوة الكاملة.",
-        "تركيبة نقية بخلاصة القرنفل والجنسنج بدون أي تخدير أو برود في الإحساس.",
-        "سهل الاستعمال وسريع المفعول في 15 إلى 20 دقيقة قبل اللقاء.",
-        "توصيل سريع ومجاني للباك الثنائي والثلاثي في كرتون سري ومحكم 100% مع حق المعاينة قبل الدفع."
+        "إحساس بالدفء والراحة مع تدليك خفيف.",
+        "قطرات قليلة كتكفي: القرعة كتدوم.",
+        "قرعة 60 مل بقطّارة.",
+        DELIVERY_BENEFIT.ar
       ],
       fr: [
-        "Retard efficace de l'éjaculation et contrôle total pour prolonger la durée du rapport.",
-        "Harmonie intime prolongée permettant d'amener votre partenaire à l'orgasme complet.",
-        "Synergie botanique pure (clou de girofle, ginseng) sans anesthésie ni perte de sensibilité.",
-        "Application facile et action rapide en 15 à 20 minutes avant le rapport.",
-        "Livraison rapide et gratuite pour 2 et 3 flacons sous colis 100% anonyme avec vérification avant paiement."
+        "Sensation de chaleur et de confort avec un massage doux.",
+        "Quelques gouttes suffisent : le flacon dure longtemps.",
+        "Flacon de 60 ml avec compte-gouttes.",
+        DELIVERY_BENEFIT.fr
       ],
       en: [
-        "Effective climax delay and total control to extend intimacy duration.",
-        "Extended intimate harmony to ensure your partner achieves complete climax.",
-        "Pure botanical synergy (clove oil, ginseng) with zero numbing or loss of sensation.",
-        "Easy application with fast-acting benefits in 15 to 20 minutes prior to intimacy.",
-        "Fast, free delivery for 2 & 3 packs in 100% discreet packaging with inspection rights prior to payment."
+        "A warming, comfortable feel with a gentle massage.",
+        "A few drops are enough: the bottle lasts.",
+        "60 ml bottle with dropper.",
+        DELIVERY_BENEFIT.en
       ]
     },
     ingredients: {
-      ar: "خلاصة زيت القرنفل النقي، مستخلص الجينسينغ، زيت اللوز الحلو المعصور على البارد، زيوت نباتية مرطبة، وفيتامين E النقي. خالي تماماً من المواد الكيميائية والعطور الصناعية.",
-      fr: "Huile de clou de girofle pure, extrait de Panax Ginseng, huile d'amande douce pressée à froid, extraits végétaux émollients, acétate de vitamine E. Sans parfum synthétique ni agents anesthésiants.",
-      en: "Pure clove essential oil, Panax Ginseng extract, cold-pressed sweet almond oil, soothing botanical oils, vitamin E acetate. Free of synthetic fragrances and chemical numbing agents."
+      ar: "زيوت ومستخلصات نباتية. اللائحة الكاملة ديال المكونات مكتوبة على العبوة.",
+      fr: "Huiles et extraits végétaux. La liste complète des ingrédients figure sur l'emballage.",
+      en: "Plant oils and extracts. The full ingredient list is printed on the pack."
     },
     usageInstructions: {
-      ar: "ضع 3 إلى 5 قطرات على المنطقة الحميمية قبل 15 إلى 20 دقيقة من اللقاء. دلك بلطف حتى يتم الامتصاص بالكامل. للاستعمال الخارجي فقط.",
-      fr: "Appliquer 3 à 5 gouttes sur la zone intime 15 à 20 minutes avant le rapport. Masser délicatement jusqu'à pénétration complète. Usage externe uniquement.",
-      en: "Apply 3 to 5 drops to the intimate area 15 to 20 minutes before intimacy. Gently massage until fully absorbed. For external use only."
+      ar: "حط 3 حتى 5 قطرات ودلّك بشوية حتى يتشرب. للاستعمال الخارجي فقط.",
+      fr: "Appliquer 3 à 5 gouttes et masser doucement jusqu'à absorption. Usage externe uniquement.",
+      en: "Apply 3 to 5 drops and massage gently until absorbed. External use only."
     },
     warnings: {
-      ar: "للاستعمال الخارجي فقط. يُنصح بإجراء اختبار تحسسي على جزء صغير من الجلد قبل أول استعمال. يُحفظ بعيداً عن متناول الأطفال.",
-      fr: "Usage externe exclusivement. Effectuer un test cutané avant la première utilisation. Ne pas appliquer sur peau lésée. Tenir hors de portée des enfants.",
-      en: "For external use only. Perform a skin patch test before first use. Do not apply on broken skin. Keep out of reach of children."
+      ar: "للاستعمال الخارجي فقط. جرّب على بلاصة صغيرة ديال الجلد 24 ساعة قبل أول استعمال. ما تحطوش على جلد مجروح أو محمّر، وبعّدو على العينين. حبس الاستعمال إلى وقع حكة أو حريق. ما تستعملوش مع الواقي الذكري (الزيت يقدر يضعف اللاتكس). يُحفظ بعيداً عن متناول الأطفال.",
+      fr: "Usage externe uniquement. Faire un test sur une petite zone de peau 24 h avant la première utilisation. Ne pas appliquer sur une peau lésée ou irritée, éviter le contact avec les yeux. Arrêter en cas de démangeaison ou de brûlure. Ne pas utiliser avec un préservatif en latex (l'huile peut l'abîmer). Tenir hors de portée des enfants.",
+      en: "External use only. Patch-test a small area of skin 24 h before first use. Do not apply to broken or irritated skin; avoid contact with eyes. Stop if itching or burning occurs. Do not use with latex condoms (oil can damage latex). Keep out of reach of children."
     },
     regulatoryInformation: {
-      ar: "منتج تجميلي طبيعي مخصص للعناية والراحة الحميمية للرجال. يُرجى اتباع إرشادات الاستعمال الموضحة على العبوة.",
-      fr: "Produit cosmétique d'hygiène et de bien-être intime masculin. Respecter les conseils d'utilisation figurant sur l'emballage.",
-      en: "Natural cosmetic care product for male intimate comfort. Follow the directions on the label."
+      ar: "منتج تجميلي للاستعمال الخارجي، ماشي دواء. المعلومات القانونية الكاملة (المصنّع، رقم الحصة وتاريخ الصلاحية) مكتوبة على العبوة.",
+      fr: "Produit cosmétique à usage externe, ce n'est pas un médicament. Les mentions légales complètes (fabricant, lot et date limite) figurent sur l'emballage.",
+      en: "Cosmetic product for external use, not a medicine. Full legal information (manufacturer, batch and expiry date) is printed on the pack."
     }
   },
+
+  // Supplier product: Vital Boost Protein (Space Seller SKU "pro-testo250g"), 250 g powder.
   "rovanx-vital-protein": {
-    name: {
-      ar: "Vital Protein",
-      fr: "Vital Protein",
-      en: "Vital Protein"
-    },
-    badge: {
-      ar: "250 غرام",
-      fr: "250 g",
-      en: "250 g"
-    },
+    name: { ar: "Vital Protein", fr: "Vital Protein", en: "Vital Protein" },
+    badge: { ar: "250 غ", fr: "250 g", en: "250 g" },
     tagline: {
-      ar: "مركب غذائي بالواي بروتين والماكا و L-Arginine لضخ دموي كثيف وحجم أكبر",
-      fr: "Complexe Whey, Maca et L-Arginine pour le flux sanguin, la vitalité et la plénitude.",
-      en: "Whey protein, Maca, and L-Arginine complex for blood flow, volume, and recovery."
+      ar: "بروتين مصل اللبن مع الماكا والجينسنغ الأحمر: طاقة وقوة للرجال",
+      fr: "Whey, maca et ginseng rouge : énergie et force pour l'homme",
+      en: "Whey, maca and red ginseng: energy and strength for men"
     },
     shortDescription: {
-      ar: "مركب بروتيني عالي الامتصاص يجمع بين بروتين مصل اللبن النقي، الماكا و L-Arginine لتحفيز تدفق الدم الشرياني ودعم الحجم والصلابة والنشاط اليومي.",
-      fr: "Poudre nutritive haute performance associant Whey, Maca et L-Arginine pour optimiser la circulation sanguine et la récupération masculine.",
-      en: "High-performance nutrient blend of Whey, Maca, and L-Arginine to support healthy blood flow, tissue fullness, and muscular stamina."
+      ar: "Vital Protein مكمل غذائي على شكل مسحوق، كيجمع بروتين مصل اللبن (Whey) مع الماكا والجينسنغ الأحمر وL-أرجينين والزنك وفيتامين B12. البروتين كيساهم فالحفاظ على الكتلة العضلية ونموها، وفيتامين B12 كيساهم فتقليل التعب.",
+      fr: "Vital Protein est un complément alimentaire en poudre qui associe protéine de lactosérum (whey), maca, ginseng rouge, L-arginine, zinc et vitamine B12. Les protéines contribuent au maintien et à l'augmentation de la masse musculaire ; la vitamine B12 contribue à réduire la fatigue.",
+      en: "Vital Protein is a powdered food supplement combining whey protein with maca, red ginseng, L-arginine, zinc and vitamin B12. Protein contributes to the growth and maintenance of muscle mass; vitamin B12 contributes to the reduction of tiredness and fatigue."
     },
     highlights: [
-      {
-        icon: "💪",
-        text: {
-          ar: "بناء عضلي واسترجاع سريع",
-          fr: "Développement musculaire & récupération",
-          en: "Muscle building & rapid recovery"
-        }
-      },
-      {
-        icon: "⚡",
-        text: {
-          ar: "طاقة وحيوية للتمارين المكثفة",
-          fr: "Énergie pure pour entraînements intenses",
-          en: "Pure energy for intense workouts"
-        }
-      },
-      {
-        icon: "🌿",
-        text: {
-          ar: "بروتين نقي وسهل الهضم",
-          fr: "Protéine pure haute digestibilité",
-          en: "Pure, easily digestible protein"
-        }
-      },
-      {
-        icon: "📦",
-        text: {
-          ar: "طرد سري + معاينة قبل الدفع",
-          fr: "Colis anonyme + contrôle avant paiement",
-          en: "Discreet package + check before paying"
-        }
-      }
+      { icon: "💪", text: { ar: "بروتين Whey", fr: "Protéine whey", en: "Whey protein" } },
+      { icon: "🌿", text: { ar: "+ ماكا + جينسنغ أحمر", fr: "+ maca + ginseng rouge", en: "+ maca + red ginseng" } },
+      { icon: "🥤", text: { ar: "مسحوق 250 غ", fr: "Poudre 250 g", en: "250 g powder" } },
+      DELIVERY_HIGHLIGHT
     ],
     benefits: {
       ar: [
-        "ضخ قوي للدم لدعم زيادة حجم وسمك القضيب وصلابة قوية كتحس بيها الزوجة ديالك.",
-        "طاقة وقوة بدنية فائقة باش تمتع الزوجة ديالك فالعلاقة الحميمية ديالكم وتعيشو متعة حقيقية.",
-        "بناء الألياف العضلية وتسريع التعافي بعد التمارين الرياضية المكثفة.",
-        "تركيبة غنية بالبروتين والماكا والجينسينغ والزنك الحيوي.",
-        "توصيل سريع ومجاني للباك الثنائي والثلاثي في كرتون سري ومحكم 100% مع حق المعاينة قبل الدفع."
+        "البروتين كيساهم فالحفاظ على الكتلة العضلية ونموها.",
+        "الماكا والجينسنغ الأحمر: نباتات معروفة تقليدياً بدعم الطاقة والحيوية عند الرجال.",
+        "الزنك وفيتامين B12 كيكمّلو التركيبة.",
+        "ساهل: كتخلطو مع الما أو الحليب فالصباح أو قبل الرياضة.",
+        DELIVERY_BENEFIT.ar
       ],
       fr: [
-        "Afflux sanguin optimisé pour soutenir la fermeté érectile et l'expansion volumétrique.",
-        "Vigueur physique et endurance maximale pour un épanouissement intime partagé.",
-        "Renforcement de la fibre musculaire et récupération accélérée après l'effort.",
-        "Formule enrichie en Whey protéine pure, Maca, Ginseng et zinc organique.",
-        "Livraison rapide et gratuite pour 2 et 3 pots sous colis 100% anonyme avec vérification avant paiement."
+        "Les protéines contribuent au maintien et à l'augmentation de la masse musculaire.",
+        "Maca et ginseng rouge : des plantes traditionnellement utilisées pour l'énergie et la vitalité masculines.",
+        "Zinc et vitamine B12 complètent la formule.",
+        "Pratique : à mélanger à de l'eau ou du lait, le matin ou avant le sport.",
+        DELIVERY_BENEFIT.fr
       ],
       en: [
-        "Optimized blood flow to support erectile firmness and volumetric expansion.",
-        "Physical stamina and energy for intense performance and intimate fulfillment.",
-        "Strengthens muscle fibers and speeds up recovery after demanding workouts.",
-        "Formula enriched with pure Whey protein, Maca, Ginseng, and organic zinc.",
-        "Fast, free delivery for 2 & 3 packs in 100% discreet packaging with inspection rights prior to payment."
+        "Protein contributes to the growth and maintenance of muscle mass.",
+        "Maca and red ginseng: plants traditionally used for male energy and vitality.",
+        "Zinc and vitamin B12 complete the formula.",
+        "Easy: mix with water or milk, in the morning or before training.",
+        DELIVERY_BENEFIT.en
       ]
     },
     ingredients: {
-      ar: "بروتينات مصل اللبن النقية (Whey Protein)، مستخلص الماكا البيروفية، مستخلص الجينسينغ، L-Arginine، غلوكونات الزنك، فيتامين B12، ونكهة طبيعية. خالي من الإضافات الضارة.",
-      fr: "Protéines de lactosérum pures (Whey Protein), extrait de Maca, extrait de Panax Ginseng, L-Arginine, gluconate de zinc, vitamine B12, arôme naturel.",
-      en: "Pure whey protein isolate, Maca extract, Panax Ginseng extract, L-Arginine, zinc gluconate, vitamin B12, natural flavoring."
+      ar: "بروتين مصل اللبن (Whey)، مستخلص الماكا 10:1، مستخلص الجينسنغ الأحمر 4%، L-أرجينين، بيسغليسينات الزنك، فيتامين B12، صمغ عربي، نكهة طبيعية، مُحلّي طبيعي: ستيفيا. يحتوي على الحليب.",
+      fr: "Protéine de lactosérum (whey), extrait de maca 10:1, extrait de ginseng rouge 4 %, L-arginine, bisglycinate de zinc, vitamine B12, gomme arabique, arôme naturel, édulcorant naturel : stévia. Contient du lait.",
+      en: "Whey protein, maca extract 10:1, red ginseng extract 4%, L-arginine, zinc bisglycinate, vitamin B12, gum arabic, natural flavouring, natural sweetener: stevia. Contains milk."
     },
+    // The supplier template gives two doses (3-5 g and 5-10 g). Confirm with Space Seller.
     usageInstructions: {
-      ar: "اخلط مكيالاً واحداً (حوالي 10 غرام) في 200 مل من الماء أو الحليب أو العصير. تناوله مرة يومياً صباحاً أو قبل التمارين الرياضية. اخلطه جيداً في الشيكر.",
-      fr: "Mélanger 1 cuillère doseuse (environ 10g) dans 200 ml d'eau fraîche ou de lait. Consommer une fois par jour le matin ou avant l'effort.",
-      en: "Mix 1 scoop (approx. 10g) in 200 ml of cool water or milk. Consume once daily in the morning or before workouts."
+      ar: "ملعقة واحدة فاليوم فـ 200 مل ديال الما أو الحليب، فالصباح أو قبل الرياضة. تبّع الجرعة المكتوبة على العبوة.",
+      fr: "Une cuillère par jour dans 200 ml d'eau ou de lait, le matin ou avant le sport. Respectez la dose indiquée sur l'emballage.",
+      en: "One scoop a day in 200 ml of water or milk, in the morning or before training. Follow the dose printed on the pack."
     },
     warnings: {
-      ar: "يُحفظ بعيداً عن متناول الأطفال. لا تتجاوز الجرعة اليومية الموصى بها. مكمل غذائي طبيعي لا يغني عن تغذية متوازنة. يُحفظ في مكان جاف وبارد.",
-      fr: "Tenir hors de portée des enfants. Ne pas dépasser la dose recommandée. Ne se substitue pas à une alimentation équilibrée.",
-      en: "Keep out of reach of children. Do not exceed the recommended dose. Store in a cool, dry place."
+      ar: CAPSULE_WARNINGS.ar + " يحتوي على الحليب: لا يُنصح به في حالة الحساسية من الحليب.",
+      fr: CAPSULE_WARNINGS.fr + " Contient du lait : déconseillé en cas d'allergie au lait.",
+      en: CAPSULE_WARNINGS.en + " Contains milk: not suitable if you are allergic to milk."
     },
-    regulatoryInformation: {
-      ar: "هذا المكمل الغذائي ليس دواءً كيميائياً، بل مكمل غذائي لدعم التغذية الرياضية والطاقة الحيوية للرجال.",
-      fr: "Ce produit est un complément alimentaire destiné aux sportifs et à la vitalité masculine. Non médicamenteux.",
-      en: "Dietary supplement intended for sports nutrition and male vigor. Not a pharmaceutical drug."
-    }
+    regulatoryInformation: SUPPLEMENT_REGULATORY
   }
 };
 
 export const BUNDLE_TRANSLATIONS: Record<string, BundleTranslation> = {
   "rovanx-pack-puissance": {
-    name: {
-      ar: "Pack Puissance & Contrôle",
-      fr: "Pack Puissance & Contrôle",
-      en: "Power & Control Pack"
-    },
-    badge: {
-      ar: "⭐ الأكثر طلباً وتوفيراً (Best-Seller)",
-      fr: "⭐ Meilleure Vente (Best-Seller)",
-      en: "⭐ Best-Seller Pack"
-    },
+    name: { ar: "Pack Puissance & Contrôle", fr: "Pack Puissance & Contrôle", en: "Power & Control Pack" },
+    badge: { ar: "⭐ الأكثر طلباً", fr: "⭐ Meilleure vente", en: "⭐ Best-seller" },
     description: {
-      ar: "الحل المزدوج المتكامل: كبسولات Vitality Ultra للصلابة وتمدد الحجم والسمك + زيت Control Flow لتأخير القذف 30-45 دقيقة وتحكم تام فالعلاقة لإسعاد الزوجة.",
-      fr: "La double action complète : Vitality Ultra pour une fermeté maximale et gain de volume + huile Control Flow pour retarder l'éjaculation de 30 à 45 min sans anesthésie.",
-      en: "Complete dual action: Vitality Ultra for maximum firmness and volume expansion + Control Flow oil to delay ejaculation by 30-45 min with full control."
+      ar: "الباك الكامل: كبسولات Vitality Ultra (ماكا + جينسنغ أحمر) للطاقة والحيوية + زيت التدليك Control Flow للعناية والراحة.",
+      fr: "Le pack complet : gélules Vitality Ultra (maca + ginseng rouge) pour l'énergie et la vitalité + huile de massage Control Flow pour le soin et le confort.",
+      en: "The complete pack: Vitality Ultra capsules (maca + red ginseng) for energy and vitality + Control Flow massage oil for care and comfort."
     }
   },
   "rovanx-men-pack": {
-    name: {
-      ar: "Men Pack",
-      fr: "Men Pack",
-      en: "Men Pack"
-    },
-    badge: {
-      ar: "👑 الثنائي الفحولي الملكي",
-      fr: "👑 Duo Virilité Royale",
-      en: "👑 Royal Virility Duo"
-    },
+    name: { ar: "Men Pack", fr: "Men Pack", en: "Men Pack" },
+    badge: { ar: "👑 الثنائي الملكي", fr: "👑 Duo royal", en: "👑 Royal duo" },
     description: {
-      ar: "الثنائي الفحولي: Vitality Ultra + Royal Force لانتصاب حديدي وطاقة مضاعفة طوال اللقاء.",
-      fr: "Le duo de virilité : Vitality Ultra + Royal Force pour une érection inébranlable et une endurance décuplée.",
-      en: "The virility duo: Vitality Ultra + Royal Force for continuous steel erection and enhanced stamina."
+      ar: "الثنائي: Vitality Ultra (ماكا + جينسنغ أحمر) + Royal Force (تونغكات علي + جينسنغ) لدعم الطاقة والحيوية.",
+      fr: "Le duo : Vitality Ultra (maca + ginseng rouge) + Royal Force (tongkat ali + ginseng) pour soutenir énergie et vitalité.",
+      en: "The duo: Vitality Ultra (maca + red ginseng) + Royal Force (tongkat ali + ginseng) to support energy and vitality."
     }
   },
   "rovanx-men-plus-pack": {
-    name: {
-      ar: "Men Plus Pack",
-      fr: "Men Plus Pack",
-      en: "Men Plus Pack"
-    },
-    badge: {
-      ar: "👑 الباك الملكي 3 في 1 (توفير 200 DH)",
-      fr: "👑 Pack Royal 3-en-1 (-200 DH)",
-      en: "👑 Royal 3-in-1 Pack (Save 200 DH)"
-    },
+    name: { ar: "Men Plus Pack", fr: "Men Plus Pack", en: "Men Plus Pack" },
+    badge: { ar: "👑 الباك الملكي 3 في 1 (توفير 200 DH)", fr: "👑 Pack royal 3-en-1 (-200 DH)", en: "👑 Royal 3-in-1 pack (save 200 DH)" },
     description: {
-      ar: "الباك الملكي 3 في 1: صلابة مستمرة، تحفيز التستوستيرون، ومقاومة تامة للتعب والإجهاد.",
-      fr: "Le pack royal ultime 3-en-1 : fermeté durable, stimulation de la testostérone et endurance sans faille.",
-      en: "The ultimate 3-in-1 royal pack: sustained firmness, natural testosterone optimization, and fatigue resilience."
+      ar: "الباك الملكي 3 في 1: الماكا، التونغكات علي والجينسنغ لدعم الطاقة والحيوية والتركيز طول النهار.",
+      fr: "Le pack royal 3-en-1 : maca, tongkat ali et ginseng pour soutenir énergie, vitalité et concentration au quotidien.",
+      en: "The royal 3-in-1 pack: maca, tongkat ali and ginseng to support energy, vitality and focus every day."
     }
   },
   "rovanx-prostate-energie-pack": {
-    name: {
-      ar: "Pack Santé Prostate & Énergie",
-      fr: "Pack Santé Prostate & Énergie",
-      en: "Prostate Health & Energy Pack"
-    },
-    badge: {
-      ar: "🛡️ باقة البروستاتا والراحة الليلية",
-      fr: "🛡️ Pack Confort Prostate & Nuit",
-      en: "🛡️ Prostate & Night Comfort Pack"
-    },
+    name: { ar: "Pack Santé Prostate & Énergie", fr: "Pack Santé Prostate & Énergie", en: "Prostate Health & Energy Pack" },
+    badge: { ar: "🛡️ باك البروستاتا والطاقة", fr: "🛡️ Pack prostate & énergie", en: "🛡️ Prostate & energy pack" },
     description: {
-      ar: "باقة البروستاتا والراحة الليلية: Prosta Guard للتخلص من صعوبة التبول + Testo Drive لنشاط متجدد طوال النهار.",
-      fr: "Pack confort nocturne et vitalité : Prosta Guard pour le bien-être prostatique et Testo Drive pour l'énergie quotidienne.",
-      en: "Nighttime comfort and energy: Prosta Guard for healthy prostate and Testo Drive for daytime vitality."
+      ar: "Prosta Guard لدعم صحة البروستاتا وراحة المسالك البولية + Testo Drive (جينسنغ + روديولا) للطاقة طول النهار.",
+      fr: "Prosta Guard pour le bien-être de la prostate et le confort urinaire + Testo Drive (ginseng + rhodiola) pour l'énergie au quotidien.",
+      en: "Prosta Guard for prostate wellbeing and urinary comfort + Testo Drive (ginseng + rhodiola) for everyday energy."
     }
   }
 };

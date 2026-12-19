@@ -22,28 +22,28 @@ export function HomeSolutions() {
   const solutions = [
     {
       id: "erection-vitality",
-      badgeAr: "⚡ حل الصلابة والانتصاب الحديدي",
-      badgeFr: "⚡ Solution Érection & Rigidité",
-      titleAr: "الصلابة وتدفق الدم الشرياني",
-      titleFr: "Rigidité & Érection d'Acier",
-      subtitleAr: "للتغلب على ضعف أو ارتخاء الانتصاب واسترجاع الفحولة الكاملة في كل لقاء.",
-      subtitleFr: "Pour surmonter les pannes d'érection et retrouver une fermeté inébranlable.",
-      targetAr: "يعالج: ضعف الانتصاب، الارتخاء المفاجئ، التعب السريع.",
-      targetFr: "Cible : Manque de fermeté, relâchement précoce, baisse de libido.",
+      badgeAr: "⚡ الطاقة والحيوية",
+      badgeFr: "⚡ Énergie & vitalité",
+      titleAr: "رجّع النشاط ديالك",
+      titleFr: "Retrouvez votre élan",
+      subtitleAr: "للرجال اللي كيحسو بالعيا والضغط وبغاو يرجعو للفورمة ديالهم.",
+      subtitleFr: "Pour les hommes fatigués ou stressés qui veulent retrouver la forme.",
+      targetAr: "العيا، الضغط، قلة النشاط.",
+      targetFr: "Fatigue, stress, manque d'élan.",
       pointsAr: [
-        "توسيع الأوعية الدموية وتدفق قوي للدم في أنسجة القضيب",
-        "صلابة مستمرة من البداية حتى نهاية اللقاء بدون انقطاع",
-        "تحفيز إنتاج التستوستيرون الطبيعي وطاقة مضاعفة"
+        "ماكا وجينسنغ أحمر: نباتات تقليدية للطاقة والحيوية",
+        "تونغكات علي: نبتة الرجال التقليدية فآسيا",
+        "فيتامينات B كتساهم فتقليل العيا"
       ],
       pointsFr: [
-        "Stimulation du flux sanguin vers les corps caverneux",
-        "Maintien d'une fermeté maximale tout au long du rapport",
-        "Booste la testostérone naturelle et l'endurance physique"
+        "Maca et ginseng rouge : plantes traditionnelles de l'énergie",
+        "Tongkat ali : la plante traditionnelle des hommes en Asie",
+        "Les vitamines B contribuent à réduire la fatigue"
       ],
       recommendedAr: "الحل المقترح: Vitality Ultra / Men Plus Pack",
       recommendedFr: "Recommandé : Vitality Ultra / Men Plus Pack",
-      ctaTextAr: "اكتشف حل الصلابة والباكات",
-      ctaTextFr: "Découvrir la Solution Érection",
+      ctaTextAr: "شوف المنتوجات والباكات",
+      ctaTextFr: "Voir les produits et packs",
       ctaLink: "/bundles",
       accentBorder: "border-amber-500/40 hover:border-amber-400",
       accentBg: "from-amber-950/20 via-white/[0.03] to-black/40",
@@ -53,27 +53,27 @@ export function HomeSolutions() {
     },
     {
       id: "delay-control",
-      badgeAr: "⏱️ تحكم كامل وتأخير 30-45 دقيقة",
-      badgeFr: "⏱️ Maîtrise & Retard 30-45 min",
-      titleAr: "تأخير القذف والتحكم التام",
-      titleFr: "Contrôle & Retard d'Éjaculation",
-      subtitleAr: "للسيطرة الكاملة على توقيت القذف وإطالة مدة اللقاء لإسعاد الشريكة.",
-      subtitleFr: "Pour maîtriser le timing de l'éjaculation et prolonger l'acte avec assurance.",
-      targetAr: "يعالج: القذف السريع، فقدان السيطرة، التوتر والقلق الجنسي.",
-      targetFr: "Cible : Éjaculation précoce, manque de contrôle, anxiété de performance.",
+      badgeAr: "💧 الباك الكامل",
+      badgeFr: "💧 Le pack complet",
+      titleAr: "مكمل + زيت تدليك",
+      titleFr: "Complément + huile de massage",
+      subtitleAr: "Vitality Ultra للطاقة من الداخل، وControl Flow للعناية والراحة من الخارج.",
+      subtitleFr: "Vitality Ultra pour l'énergie de l'intérieur, Control Flow pour le soin et le confort.",
+      targetAr: "اللي بغا روتين كامل ديال العناية بالراس.",
+      targetFr: "Pour qui veut un rituel de soin complet.",
       pointsAr: [
-        "تأخير القذف من 30 إلى 45 دقيقة بدون تخدير أو فقدان المتعة",
-        "عمل مزدوج: كبسولات للصلابة + سيروم طبيعي للتحكم الخارجي",
-        "ثقة تامة وراحة نفسية مع إسعاد الزوجة في كل مرة"
+        "60 كبسولة ماكا وجينسنغ أحمر وفيتامينات B",
+        "زيت تدليك 60 مل بزيوت نباتية، كيعطي إحساس بالدفء",
+        "توفير 100 درهم، طرد سري والدفع عند الاستلام"
       ],
       pointsFr: [
-        "Retard de l'éjaculation de 30 à 45 min sans perte de sensations",
-        "Double action : capsules pour la vigueur + sérum de contrôle",
-        "Confiance totale et satisfaction mutuelle du couple"
+        "60 gélules maca, ginseng rouge et vitamines B",
+        "Huile de massage 60 ml aux huiles végétales, effet chaleur",
+        "100 DH d'économie, colis discret, paiement à la livraison"
       ],
       recommendedAr: "الحل المقترح: Pack Puissance & Contrôle (Best-Seller ⭐)",
       recommendedFr: "Recommandé : Pack Puissance & Contrôle (Best-Seller ⭐)",
-      ctaTextAr: "اكتشف باك القوة والتحكم",
+      ctaTextAr: "شوف الباك",
       ctaTextFr: "Voir le Pack Puissance & Contrôle",
       ctaLink: "/bundles",
       accentBorder: "border-emerald-500/40 hover:border-emerald-400",
@@ -84,27 +84,27 @@ export function HomeSolutions() {
     },
     {
       id: "prostate-comfort",
-      badgeAr: "🛡️ راحة البروستات ونوم هادئ بدون تقطاع",
-      badgeFr: "🛡️ Santé Prostate & Nuit Sereine",
+      badgeAr: "🛡️ البروستاتا وراحة المسالك البولية",
+      badgeFr: "🛡️ Prostate & confort urinaire",
       titleAr: "راحة البروستات والمسالك البولية",
       titleFr: "Confort Urinaire & Prostate",
-      subtitleAr: "للتخلص من التقطير وحريق البول والاستيقاظ المتكرر طوال الليل.",
-      subtitleFr: "Pour soulager les mictions fréquentes, le goutte-à-goutte et dormir d'une traite.",
-      targetAr: "يعالج: تقطير البول، ضعف التدفق، الاستيقاظ في الليل، احتقان البروستات.",
-      targetFr: "Cible : Jet urinaire faible, mictions nocturnes, sensation de vessie pleine.",
+      subtitleAr: "للرجال بعد الأربعين اللي بغاو يعتانيو بالبروستاتا ديالهم بشكل طبيعي.",
+      subtitleFr: "Pour les hommes de plus de 40 ans qui veulent prendre soin de leur prostate.",
+      targetAr: "راحة المسالك البولية بعد الأربعين. فحالة دم، حريق أو صعوبة كبيرة: شوف الطبيب.",
+      targetFr: "Confort urinaire après 40 ans. En cas de sang, brûlures ou forte gêne : consultez un médecin.",
       pointsAr: [
-        "تخفيف احتقان وتضخم البروستات بتركيبة طبيعية مركزة 120 مل",
-        "تدفق بولي سلس وقوي وإفراغ مريح وتام للمثانة",
-        "نوم عميق ومتواصل بدون الحاجة للذهاب للمرحاض كل ساعة"
+        "Saw Palmetto وبيجيوم وبذور اليقطين: نباتات تقليدية للبروستاتا",
+        "زنك، سيلينيوم وفيتامين B6",
+        "شراب 125 مل: 10 مل مرتين فالنهار"
       ],
       pointsFr: [
-        "Désengorgement de la prostate par extraits végétaux concentrés (120ml)",
-        "Flux urinaire puissant, régulier et vidange complète",
-        "Sommeil profond et réparateur sans réveils nocturnes répétés"
+        "Saw palmetto, pygeum et graines de courge : plantes traditionnelles de la prostate",
+        "Zinc, sélénium et vitamine B6",
+        "Sirop 125 ml : 10 ml deux fois par jour"
       ],
       recommendedAr: "الحل المقترح: Prosta Guard / Pack Prostate",
       recommendedFr: "Recommandé : Prosta Guard / Pack Prostate",
-      ctaTextAr: "اكتشف حل البروستات الطبيعي",
+      ctaTextAr: "شوف Prosta Guard",
       ctaTextFr: "Découvrir la Solution Prostate",
       ctaLink: "/product/rovanx-prostate",
       accentBorder: "border-cyan-500/40 hover:border-cyan-400",
@@ -123,7 +123,7 @@ export function HomeSolutions() {
           <div className="inline-flex items-center gap-2 rounded-full border border-bronze-500/30 bg-bronze-500/10 px-4 py-1.5 text-xs font-black text-bronze-300">
             <Sparkles size={14} className="text-bronze-400" />
             <span>
-              {isArabic ? "حلول علاجية دقيقة وموجهة" : "Solutions Thérapeutiques Ciblées"}
+              {isArabic ? "منتوجات للرجال" : "Produits pour hommes"}
             </span>
           </div>
 
@@ -133,8 +133,8 @@ export function HomeSolutions() {
 
           <p className="mx-auto mt-3 max-w-2xl text-base text-white/70 sm:text-lg leading-relaxed">
             {isArabic
-              ? "تركيبات طبيعية 100% مرخصة ومصممة علمياً لمعالجة المشكل من جذوره، مع ضمان السرية التامة والدفع بعد فحص الطرد."
-              : "Des formules 100% naturelles formulées pour cibler la cause profonde, avec discrétion absolue et paiement à la livraison après vérification."}
+              ? "مكملات غذائية بنباتات معروفة، تركيبة واضحة، طرد سري والدفع بعد ما تشوف الطرد."
+              : "Des compléments aux plantes reconnues, une composition claire, un colis discret et le paiement après vérification."}
           </p>
         </div>
 
@@ -174,7 +174,7 @@ export function HomeSolutions() {
                   {/* Target Issue pill */}
                   <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.04] p-3 text-xs text-white/80">
                     <span className="font-bold text-bronze-400">
-                      {isArabic ? "التشخيص: " : "Diagnostic : "}
+                      {isArabic ? "لمن: " : "Pour qui : "}
                     </span>
                     <span>{isArabic ? item.targetAr : item.targetFr}</span>
                   </div>
@@ -260,10 +260,10 @@ export function HomeSolutions() {
             </span>
             <div>
               <h4 className="text-xs font-black text-white">
-                {isArabic ? "طبيعي ومرخص" : "100% Naturel & Certifié"}
+                {isArabic ? "تركيبة واضحة" : "Composition claire"}
               </h4>
               <p className="text-[11px] text-white/60">
-                {isArabic ? "مكونات نقية خالية من الكيماويات" : "Formules pures sans additifs"}
+                {isArabic ? "المكونات والكميات على العبوة" : "Ingrédients et doses sur l'étiquette"}
               </p>
             </div>
           </div>

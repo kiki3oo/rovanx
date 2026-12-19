@@ -90,7 +90,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     headline: post.titleFr,
     alternativeHeadline: post.titleAr,
     description: post.excerptFr,
-    keywords: post.seoKeywords?.join(", ") || "vitalité masculine maroc, érection, endurance",
+    keywords: post.seoKeywords?.join(", ") || "vitalité masculine maroc, énergie, prostate",
     author: { "@type": "Organization", name: "ROVANX Laboratoires" },
     publisher: {
       "@type": "Organization",

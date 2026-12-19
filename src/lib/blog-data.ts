@@ -19,161 +19,57 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    id: "post-ejaculation-control",
-    slug: "traitement-naturel-ejaculation-precoce-conseils-maroc",
-    titleFr: "Retarder l'Éjaculation Naturellement au Maroc : Guide & Solutions Durables (30-45 min)",
-    titleAr: "علاج سرعة القذف طبيعياً في المغرب: أسرار التحكم وتمديد العلاقة 30-45 دقيقة بدون تخدير",
-    excerptFr: "Découvrez pourquoi les anesthésiants chimiques aggravent le problème et comment une double action naturelle (capsules + sérum de contrôle) restaure une maîtrise totale du timing sans perte de plaisir.",
-    excerptAr: "دليل طبي وعملي للرجال بالمغرب: أسباب سرعة القذف، مخاطر بخاخات التخدير الكيميائية، وكيف تمنحك التركيبة المزدوجة تحكماً تاماً وثقة مطلقة لإسعاد الزوجة مع سرية التوصيل 100%.",
-    categoryFr: "Contrôle & Endurance",
-    categoryAr: "التحكم وتأخير القذف",
-    author: "Équipe Médicale ROVANX",
-    readTime: "6 min",
-    publishedAt: "2026-10-05",
-    recommendedProductSlug: "rovanx-pack-puissance",
-    seoKeywords: [
-      "علاج سرعة القذف في المغرب",
-      "تأخير القذف طبيعيا",
-      "حل مشكل سرعة القذف للرجال",
-      "زيت تأخير القذف بالمغرب",
-      "Pack Puissance et Controle ROVANX"
-    ],
+    id: "post-prostate-health",
+    slug: "sante-prostate-conseils-nutrition-bien-etre-homme",
+    titleFr: "Prostate après 40 ans : les bons réflexes au quotidien",
+    titleAr: "البروستاتا بعد الأربعين: العادات الصحيحة كل نهار",
+    excerptFr: "Ce qui change avec l'âge, les signes qui doivent vous amener chez le médecin, et les habitudes simples qui aident au confort urinaire.",
+    excerptAr: "شنو كيتبدل مع العمر، العلامات اللي خاصها تمشي بيك عند الطبيب، والعادات البسيطة اللي كتعاون على راحة المسالك البولية.",
+    categoryFr: "Santé Prostate",
+    categoryAr: "صحة البروستاتا",
+    author: "Équipe ROVANX",
+    readTime: "4 min",
+    publishedAt: "2026-12-18",
+    recommendedProductSlug: "rovanx-prostate",
+    seoKeywords: ["صحة البروستاتا", "البروستاتا بعد الأربعين", "راحة المسالك البولية", "Prosta Guard", "saw palmetto المغرب"],
     contentFr: [
-      {
-        heading: "1. Comprendre la cause réelle de l'éjaculation précoce",
-        paragraph: "L'éjaculation rapide n'est pas une fatalité. Chez plus de 80% des hommes au Maroc, elle résulte d'une hypersensibilité des récepteurs nerveux superficiels combinée à une anxiété de performance et un flux sanguin artériel insuffisant. Lorsque l'érection manque de fermeté interne, le cerveau précipite le réflexe d'éjaculation."
-      },
-      {
-        heading: "2. Le piège des anesthésiants et crèmes chimiques",
-        paragraph: "Les sprays ou gels à base de lidocaïne anesthésient le membre et suppriment toute sensation naturelle. Résultat : une perte totale d'érection en plein rapport, un engourdissement chez la partenaire et aucun traitement de fond du réflexe nerveux.",
-        bulletPoints: [
-          "Perte de sensations et risque de relâchement immédiat de l'érection.",
-          "Irritation et insensibilité transmise à la partenaire.",
-          "Effet éphémère qui ne règle jamais la cause profonde."
-        ]
-      },
-      {
-        heading: "3. La solution synergique : La double action interne & externe",
-        paragraph: "Pour tenir 30 à 45 minutes avec un contrôle absolu, l'approche scientifique recommandée associe deux actions complémentaires :",
-        bulletPoints: [
-          "Action interne (Vitality Ultra) : tonifie les vaisseaux et assure une rigidité inébranlable.",
-          "Action externe (Control Flow) : sérum botanique aux huiles essentielles de giroflier qui régule la sensibilité sans aucun effet engourdissant."
-        ]
-      },
-      {
-        heading: "4. Techniques de respiration et relaxation du plancher pelvien",
-        paragraph: "En complément de la cure, synchronisez votre respiration : des inspirations lentes et profondes par le nez permettent de faire chuter le rythme cardiaque et de désamorcer l'excitation réflexe à l'approche du point de non-retour."
-      },
-      {
-        heading: "5. Discrétion totale & Vérification du colis au Maroc",
-        paragraph: "Chez ROVANX, chaque commande du Pack Puissance & Contrôle est expédiée dans un carton kraft neutre et scellé, sans logo ni mention de produit. Le livreur vous contacte au préalable par téléphone et vous avez le droit absolu de vérifier l'intégrité du colis avant de régler en espèces (Paiement COD sécurisé)."
-      }
+      { heading: "1. Ce qui change avec l'âge", paragraph: "La prostate entoure le canal urinaire sous la vessie. Avec l'âge, elle grossit souvent un peu chez beaucoup d'hommes, ce qui peut gêner l'écoulement de l'urine et faire lever la nuit." },
+      { heading: "2. Quand voir un médecin, sans attendre", paragraph: "Consultez si vous avez du sang dans les urines, des brûlures, de la fièvre, une douleur, une forte difficulté à uriner, ou si vous vous levez souvent la nuit. Après 40-45 ans, un contrôle régulier de la prostate est recommandé, même sans symptôme. Un complément alimentaire ne remplace jamais cet examen." },
+      { heading: "3. Les habitudes qui aident", paragraph: "Quelques gestes simples pour le confort urinaire :", bulletPoints: ["Boire régulièrement dans la journée, moins le soir.", "Limiter café, thé fort et alcool, surtout en fin de journée.", "Bouger : marche, sport, et éviter de rester assis des heures.", "Ne pas se retenir trop longtemps d'uriner."] },
+      { heading: "4. Les plantes traditionnelles de la prostate", paragraph: "Le saw palmetto, le pygeum africanum et les graines de courge sont des plantes utilisées traditionnellement pour le confort urinaire de l'homme. Prosta Guard les réunit dans un sirop (125 ml) avec zinc, sélénium et vitamine B6, à raison de 10 ml deux fois par jour. Il ne se prend pas avec un médicament pour la prostate sans avis médical." }
     ],
     contentAr: [
-      {
-        heading: "1. الأسباب الحقيقية لسرعة القذف عند الرجل",
-        paragraph: "سرعة القذف ليست عيباً دائماً بل مشكلة فيزيولوجية قابلة للعلاج الجذري. في أكثر من 80% من الحالات، ترجع إلى فرط حساسية النهايات العصبية مع ضعف نسبي في تدفق الدم الشرياني. عندما لا يكون الانتصاب صلباً من الداخل، يتعجل الدماغ عملية القذف كاستجابة لا إرادية."
-      },
-      {
-        heading: "2. فخ المخدرات الموضعية والبخاخات الكيميائية",
-        paragraph: "استعمال مراهم وبخاخات التخدير الكيميائية يعد أكبر خطأ: فهي تخدر العضو بالكامل وتلغي أي متعة حسية، وتنتقل للزوجة مما يفسد العلاقة تماماً، وغالباً ما تتسبب في ارتخاء مفاجئ وانسحاب الإحساس.",
-        bulletPoints: [
-          "تخدير الأعصاب وفقدان الإحساس الحميمي الطبيعي بالكامل.",
-          "ارتخاء مفاجئ للانتصاب أثناء العلاقة بسبب انعدام التحفيز.",
-          "لا تعالج المشكل من أصله بل تزيده تعقيداً على المدى الطويل."
-        ]
-      },
-      {
-        heading: "3. الحل المزدوج المتكامل: علاج من الداخل وتحكم من الخارج",
-        paragraph: "للوصول إلى تحكم كامل يتراوح بين 30 و45 دقيقة مع متعة متبادلة، أثبتت الدراسات نجاح الجمع بين دعامتين أساسيتين:",
-        bulletPoints: [
-          "الدعم الداخلي (كبسولات Vitality Ultra): تدفق دم قوي وصلابة حديدية مستمرة تمنحك الثقة الكاملة.",
-          "التحكم الخارجي (سيروم Control Flow الطبيعي): مستخلصات نباتية وزيت القرنفل المركز تضبط حساسية المستقبلات بدون أي تخدير أو برود."
-        ]
-      },
-      {
-        heading: "4. تمارين التنفس وضبط إيقاع اللقاء",
-        paragraph: "أثناء الممارسة، ركز على التنفس البطني العميق والبطيء. هذا يهدئ الجهاز العصبي السمبثاوي ويخفض ضربات القلب، مما يمنحك سيطرة إرادية تامة على توقيت القذف متى أردت."
-      },
-      {
-        heading: "5. سرية تامة 100% وحق فحص الطرد قبل الأداء بالمغرب",
-        paragraph: "نحن ندرك حساسية هذا الموضوع: جميع طلبيات باك القوة والتحكم (Pack Puissance & Contrôle) تصلك في كرتونة محايدة بدون أي اسم أو رسم من الخارج. الموزع يتصل بك مسبقاً لتحديد المكان، ولك كامل الحق في فتح وفحص الطرد قبل دفع أي درهم."
-      }
+      { heading: "1. شنو كيتبدل مع العمر", paragraph: "البروستاتا غدة دايرة بمجرى البول تحت المثانة. مع العمر، عند بزاف ديال الرجال كتكبر شوية، وهادشي يقدر يصعّب خروج البول ويفيّقك فالليل." },
+      { heading: "2. فوقاش خاصك تمشي عند الطبيب بلا تعطال", paragraph: "إلا كان دم فالبول، حريق، سخانة، وجع، صعوبة كبيرة فالبول، ولا كتفيق بزاف فالليل، شوف الطبيب. ومن بعد 40-45 سنة، فحص البروستاتا بانتظام مهم حتى بلا أعراض. المكمل الغذائي عمرو ما كيعوض هاد الفحص." },
+      { heading: "3. العادات اللي كتعاون", paragraph: "شي حوايج بسيطة لراحة المسالك البولية:", bulletPoints: ["شرب الما على طول النهار، وقلّل فالليل.", "نقّص من القهوة والأتاي القوي، خصوصاً فالعشية.", "تحرك: المشي والرياضة، وما تبقاش جالس ساعات.", "ما تحبسش البول مدة طويلة."] },
+      { heading: "4. النباتات التقليدية ديال البروستاتا", paragraph: "البلميط المنشاري (Saw Palmetto)، البيجيوم الإفريقي وبذور اليقطين نباتات كتستعمل تقليدياً لراحة المسالك البولية عند الرجال. Prosta Guard كيجمعهم فشراب (125 مل) مع الزنك والسيلينيوم وفيتامين B6: 10 مل مرتين فالنهار. ما كيتاخدش مع دوا البروستاتا بلا رأي الطبيب." }
     ]
   },
   {
-    id: "post-erection-vitality",
-    slug: "ameliorer-erection-naturellement-vitalite-masculine-maroc",
-    titleFr: "Retrouver une Érection d'Acier Naturellement au Maroc : Le Guide Sans Risque",
-    titleAr: "تقوية الانتصاب والصلابة بشكل دائم: الفرق بين المكملات الطبيعية والأدوية الكيميائية المؤقتة",
-    excerptFr: "Pourquoi les pilules chimiques d'un soir créent une dépendance dangereuse et comment une cure adaptogène puissante restaure le flux sanguin artériel et la fermeté pour de bon.",
-    excerptAr: "دليل علمي يكشف فيزيولوجيا الانتصاب، أضرار الحبوب الزرقاء على القلب والصداع، وكيف تبني المكونات الطبيعية كورس علاجياً يمنحك صلابة وامتلاء يدوم بدون أي أعراض جانبية.",
-    categoryFr: "Érection & Vigueur",
-    categoryAr: "الصلابة والانتصاب",
-    author: "Équipe Médicale ROVANX",
+    id: "post-traditional-plants",
+    slug: "maca-ginseng-tongkat-ali-plantes-traditionnelles-homme",
+    titleFr: "Maca, ginseng, tongkat ali : ce que sont vraiment ces plantes",
+    titleAr: "الماكا، الجينسنغ والتونغكات علي: شنو هوما هاد النباتات بصح؟",
+    excerptFr: "D'où viennent ces plantes, comment elles sont utilisées traditionnellement, et ce qu'il faut savoir avant d'en prendre.",
+    excerptAr: "منين جات هاد النباتات، كيفاش كتستعمل تقليدياً، وشنو خاصك تعرف قبل ما تاخدها.",
+    categoryFr: "Plantes & Nutrition",
+    categoryAr: "النباتات والتغذية",
+    author: "Équipe ROVANX",
     readTime: "5 min",
-    publishedAt: "2026-10-02",
+    publishedAt: "2026-12-18",
     recommendedProductSlug: "rovanx-vitality-60",
-    seoKeywords: [
-      "علاج ضعف الانتصاب طبيعيا بالمغرب",
-      "تقوية الانتصاب للرجال",
-      "كبسولات الانتصاب بدون اضرار",
-      "مكمل غذائي للانتصاب والصلابة",
-      "Vitality Ultra ROVANX Maroc"
-    ],
+    seoKeywords: ["الماكا المغرب", "الجينسنغ الأحمر", "التونغكات علي", "مكملات غذائية للرجال", "نباتات الطاقة"],
     contentFr: [
-      {
-        heading: "1. La mécanique de l'érection : Une question de flux sanguin",
-        paragraph: "L'érection dépend directement de la dilatation des artères péniennes et de la production d'oxyde nitrique (NO). Lorsque le stress, la fatigue ou l'âge diminuent cette vascularisation, le sang ne remplit plus suffisamment les corps caverneux, provoquant un manque de fermeté ou un ramollissement en cours d'acte."
-      },
-      {
-        heading: "2. Le danger des comprimés chimiques d'un soir",
-        paragraph: "Les molécules chimiques synthétiques forcent brutalement la vasodilatation, provoquant souvent maux de tête violents, palpitations cardiaques et rougeurs, sans jamais réparer la fonction érectile naturelle. À la longue, le corps s'y habitue et la confiance en soi s'effondre.",
-        bulletPoints: [
-          "Effets secondaires fréquents : tachycardie, céphalées, bouffées vasomotrices.",
-          "Dépendance psychologique : la peur de ne pas y arriver sans pilule.",
-          "Absence totale d'effet curatif durable sur les vaisseaux."
-        ]
-      },
-      {
-        heading: "3. La cure adaptogène : Régénérer les tissus en 30 à 60 jours",
-        paragraph: "À l'inverse, une cure basée sur des extraits hautement dosés de Maca rouge, de Panax Ginseng et de Zinc chélaté nourrit l'endothélium vasculaire. Au fil des semaines, les artères retrouvent leur élasticité naturelle, assurant une rigidité maximale, une augmentation du volume tissulaire et une capacité de répétition sans épuisement."
-      },
-      {
-        heading: "4. L'importance de la régularité pour des résultats stables",
-        paragraph: "Les résultats d'une formule naturelle comme Vitality Ultra s'installent dès les 10 premiers jours et se consolident sur une cure de 1 à 2 mois, offrant une virilité retrouvée 24h/24 sans avoir à planifier la prise juste avant le rapport."
-      },
-      {
-        heading: "5. Commandez en toute confiance avec livraison COD gratuite",
-        paragraph: "Livraison express sous 24 à 48h dans toutes les villes du Maroc (Casablanca, Rabat, Marrakech, Fès, Tanger, Agadir...). Paiement uniquement après réception et vérification physique de votre boîte scellée."
-      }
+      { heading: "1. La maca", paragraph: "Racine cultivée dans les Andes du Pérou, consommée là-bas comme aliment depuis des siècles. Elle est utilisée traditionnellement pour l'énergie et la vitalité. On la trouve dans Vitality Ultra (200 mg par gélule) et Vitality Boost." },
+      { heading: "2. Le ginseng", paragraph: "Le ginseng rouge coréen (Panax ginseng) est l'une des plantes les plus connues de la tradition asiatique contre la fatigue. Le ginseng de Sibérie est une plante différente, utilisée pour aider le corps à s'adapter à l'effort. Testo Drive associe les deux avec la rhodiola." },
+      { heading: "3. Le tongkat ali", paragraph: "Racine d'un arbre de Malaisie et d'Indonésie (Eurycoma longifolia), utilisée depuis des siècles par les hommes de la région pour l'énergie, la vitalité et le désir. Royal Force en apporte 400 mg par dose journalière." },
+      { heading: "4. Ce qu'il faut savoir avant d'en prendre", paragraph: "Ce sont des compléments alimentaires, pas des médicaments : les effets varient d'une personne à l'autre et demandent de la régularité. Respectez la dose de l'étiquette.", bulletPoints: ["Demandez l'avis d'un médecin si vous prenez un traitement (cœur, tension, diabète, anticoagulant).", "Évitez-les en cas de grossesse, d'allaitement et avant 18 ans.", "Un trouble persistant (fatigue, désir, érection, sommeil) mérite une consultation : il peut avoir une cause médicale à soigner."] }
     ],
     contentAr: [
-      {
-        heading: "1. كيف يحدث الانتصاب فيزيولوجياً في جسم الرجل؟",
-        paragraph: "يعتمد الانتصاب كلياً على اتساع الشرايين وتدفق الدم الكثيف داخل الأنسجة الكهفية للقضيب، بتوسط مادة أكسيد النيتريك (NO). عند التعرض لضغوط العمل، الإرهاق، أو التقدم في السن، تتقلص هذه الشرايين مما يؤدي لارتخاء مفاجئ أو عدم اكتمال الصلابة المطلوبة لإمتاع الزوجة."
-      },
-      {
-        heading: "2. مخاطر الحبوب الكيميائية الزرقاء على القلب والدماغ",
-        paragraph: "الأدوية الكيميائية المؤقتة تفرض توسعاً قسرياً ومفاجئاً في الشرايين، مما يتسبب في صداع حاد، خفقان في القلب، وتشوش في الرؤية. والأخطر أنها لا تعالج المشكل، بل تجعل الرجل أسيراً لها نفسياً ويفقد الثقة في قدرته الطبيعية.",
-        bulletPoints: [
-          "أعراض جانبية شائعة: صداع نابض، هبوط أو ارتفاع في الضغط، وخفقان القلب.",
-          "إدمان نفسي وخوف مستمر من الفشل بدون الحبة الكيميائية.",
-          "لا تحسن صحة الأوعية الدموية ولا تقدم علاجاً دائماً."
-        ]
-      },
-      {
-        heading: "3. قوة التركيبات الطبيعية: علاج جذري في 30 إلى 60 يوماً",
-        paragraph: "على العكس تماماً، المكملات الطبيعية المركزة المعتمدة على خلاصات الماكا البيروفية، الجينسنغ الكوري والزنك المركز (مثل Vitality Ultra و Men Plus Pack) تعمل على تغذية الشرايين واستعادة مرونتها الطبيعية. النتيجة هي صلابة قوية ومستمرة، امتلاء واضح في الحجم والسمك، واستعداد فوري في أي وقت دون تخطيط مسبق."
-      },
-      {
-        heading: "4. التراكم الإيجابي وسرعة الاستجابة",
-        paragraph: "يبدأ تدفق الدم القوي بالظهور من الأسبوع الأول، ومع استمرار الكورس لمدة شهر إلى شهرين تستعيد الأنسجة قدرتها الفحولية الشابة لسنوات قادمة."
-      },
-      {
-        heading: "5. اطلب بثقة تامة مع التوصيل المجاني والدفع عند الاستلام",
-        paragraph: "شحن مجاني وسريع 24-48 ساعة لجميع مدن المغرب. طرد مغلف بإحكام وبسرية تامة، مع إمكانية فتح وفحص المنتج قبل دفع أي درهم للموزع."
-      }
+      { heading: "1. الماكا", paragraph: "جذر كيتزرع فجبال الأنديز فالبيرو، كياكلوه تما من قرون. كيستعمل تقليدياً للطاقة والحيوية. كاين فـ Vitality Ultra (200 ملغ فالكبسولة) وفـ Vitality Boost." },
+      { heading: "2. الجينسنغ", paragraph: "الجينسنغ الأحمر الكوري (Panax ginseng) من أشهر النباتات فالطب التقليدي الآسيوي ضد العيا. الجينسنغ السيبيري نبتة أخرى، كتستعمل باش الجسم يتأقلم مع المجهود. Testo Drive كيجمع الجوج مع الروديولا." },
+      { heading: "3. التونغكات علي", paragraph: "جذر شجرة من ماليزيا وإندونيسيا (Eurycoma longifolia)، كيستعملوه الرجال تما من قرون للطاقة والحيوية والرغبة. Royal Force فيه 400 ملغ فالجرعة اليومية." },
+      { heading: "4. شنو خاصك تعرف قبل ما تاخدهم", paragraph: "هادو مكملات غذائية، ماشي أدوية: النتيجة كتختلف من واحد لآخر وكتحتاج الانتظام. احترم الجرعة المكتوبة على العبوة.", bulletPoints: ["شاور الطبيب إلا كتاخد دواء (القلب، الضغط، السكر، مميعات الدم).", "ما تاخدهمش فالحمل والرضاعة وقبل 18 سنة.", "إلا كان عندك مشكل كيدوم (عيا، رغبة، انتصاب، نعاس) شوف الطبيب: يقدر يكون عندو سبب صحي خاصو العلاج."] }
     ]
   },
   {
@@ -206,11 +102,11 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraph: "Après avoir rempli le formulaire de commande, vous recevez un appel discret de notre équipe sous quelques heures. Cet appel rapide (moins d'une minute) sert uniquement à valider votre adresse exacte et convenir du créneau de livraison qui vous convient, sans poser la moindre question indiscrète."
       },
       {
-        heading: "3. Droit légal de vérifier le colis avant paiement",
+        heading: "3. Vérifier le colis avant de payer",
         paragraph: "Chez ROVANX, vous bénéficiez de la garantie 'Vérifiez avant de payer' : lorsque le livreur arrive à votre domicile ou à votre travail, vous êtes totalement autorisé à inspecter le colis et vérifier la présence de vos produits d'origine avant de lui remettre le règlement en espèces."
       },
       {
-        heading: "4. Livraison rapide 24h à 48h partout au Royaume",
+        heading: "4. Livraison partout au Maroc",
         paragraph: "Nos transporteurs partenaires desservent l'ensemble des villes et localités du Maroc sans exception. Le livreur vous appelle 30 à 45 minutes avant son passage pour s'assurer de votre présence."
       },
       {
@@ -232,7 +128,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraph: "مع ROVANX، أنت في أمان تام بفضل ميزة 'افحص طردك أولاً': عند وصول الموزع، يمكنك فتح الكرتونة الخارجية والتأكد من مطابقة العلب وسلامة المنتجات، وبعد ذلك تقوم بتسليم المبلغ نقداً (الدفع عند الاستلام 100%)."
       },
       {
-        heading: "4. توصيل مجاني وسريع في 24 إلى 48 ساعة",
+        heading: "4. توصيل لجميع مدن المغرب",
         paragraph: "نحن نشحن لجميع مدن وقرى المملكة المغربية بدون استثناء (الدار البيضاء، الرباط، مراكش، طنجة، فاس، مكناس، أكادير، وجدة، العيون...). والموزع يتصل بك مسبقاً قبل وصوله بنصف ساعة لتنسيق المكان الذي يناسبك (المنزل أو مقر العمل)."
       },
       {
@@ -242,164 +138,12 @@ export const BLOG_POSTS: BlogPost[] = [
     ]
   },
   {
-    id: "post-prostate-health",
-    slug: "sante-prostate-conseils-nutrition-bien-etre-homme",
-    titleFr: "Confort de la Prostate & Sommeil Serein Après 40 Ans : Solutions Naturelles au Maroc",
-    titleAr: "صحة البروستاتا والراحة البولية بعد سن 40: كيف تتخلص من التقطار والاستيقاظ المتكرر ليلاً؟",
-    excerptFr: "Comprendre le grossissement naturel de la prostate, soulager le goutte-à-goutte nocturne et restaurer un flux urinaire puissant et sans douleur grâce aux extraits botaniques titrés.",
-    excerptAr: "دليل عملي للرجال حول تضخم البروستات الحميد: أسبابه، الأغذية الواقية، وأفضل خلاصات البلميط المنشاري وبذور القرع لنوم هادئ وتدفق بولي سلس بدون انقطاع.",
-    categoryFr: "Santé Prostate",
-    categoryAr: "صحة البروستاتا",
-    author: "Équipe Médicale ROVANX",
-    readTime: "5 min",
-    publishedAt: "2026-09-15",
-    recommendedProductSlug: "rovanx-prostate",
-    seoKeywords: [
-      "علاج تضخم البروستات في المغرب",
-      "صعوبة التبول عند الرجال",
-      "سيروم البروستاتا Prosta Guard",
-      "علاج تقطير البول للرجال",
-      "مكمل البروستاتا الطبيعي المغرب"
-    ],
-    contentFr: [
-      {
-        heading: "1. Pourquoi la prostate grossit-elle avec l'âge ?",
-        paragraph: "Située sous la vessie et entourant l'urètre, la prostate subit naturellement l'influence de la dihydrotestostérone (DHT) à partir de 40-45 ans. Lorsque son volume augmente, elle comprime le canal urinaire, provoquant une sensation de vidange incomplète et des réveils nocturnes incessants."
-      },
-      {
-        heading: "2. Les signaux d'inconfort à traiter sans tarder",
-        paragraph: "Un jet d'urine faible ou saccadé, des gouttes retardataires après la miction, des brûlures légères et l'obligation de se lever 3 à 5 fois chaque nuit sont des signes typiques d'un engorgement prostatique qu'il ne faut pas laisser s'aggraver."
-      },
-      {
-        heading: "3. Le pouvoir des actifs végétaux : Saw Palmetto & Huile de Courge",
-        paragraph: "Les études urologiques confirment l'efficacité d'extraits botaniques concentrés :",
-        bulletPoints: [
-          "Palmier nain (Saw Palmetto) : inhibe l'enzyme 5-alpha-réductase responsable de l'hypertrophie.",
-          "Huile de pépins de courge & Pygeum : réduisent l'inflammation du plancher pelvien et fluidifient l'écoulement.",
-          "Zinc & Sélénium : protègent les tissus prostatiques contre l'oxydation cellulaire."
-        ]
-      },
-      {
-        heading: "4. Retrouver un sommeil réparateur d'une traite",
-        paragraph: "En utilisant une formule liquide hautement biodisponible comme Prosta Guard (120 ml), la décongestion s'opère rapidement : la vessie se vide totalement le soir et les réveils nocturnes disparaissent, garantissant un réveil plein d'énergie."
-      },
-      {
-        heading: "5. Commandez votre flacon Prosta Guard en toute discrétion",
-        paragraph: "Profitez de notre offre spéciale avec livraison rapide et discrète partout au Maroc. Colis anonyme avec vérification avant paiement à la livraison."
-      }
-    ],
-    contentAr: [
-      {
-        heading: "1. لماذا تكبر غدة البروستاتا بعد سن الأربعين؟",
-        paragraph: "البروستاتا غدة تحيط بمجرى البول مباشرة أسفل المثانة. مع التقدم في العمر، يؤدي تحول هرمون التستوستيرون إلى مركب DHT إلى زيادة تدريجية في حجمها، مما يضغط على مجرى البول ويعيق تدفقه الطبيعي."
-      },
-      {
-        heading: "2. الأعراض المزعجة التي تستوجب العلاج السريع",
-        paragraph: "الاستيقاظ المتكرر في الليل (من 3 إلى 5 مرات)، ضعف تدفق البول، الإحساس بعدم إفراغ المثانة، والتقطار المزعج بعد الانتهاء، كلها علامات احتقان تتطلب تدخلاً طبيعياً لحماية صحتك ونومك."
-      },
-      {
-        heading: "3. معجزة النباتات الطبية: البلميط المنشاري وزيت بذور القرع",
-        paragraph: "أثبتت الأبحاث العلمية في طب المسالك البولية أن خلاصات الأعشاب المركزة تقدم حلاً جذرياً وآمناً:",
-        bulletPoints: [
-          "البلميط المنشاري (Saw Palmetto): يمنع تضخم أنسجة البروستاتا ويخفف الضغط على المثانة.",
-          "زيت بذور القرع والبيجيوم الإفريقي: يقللان الاحتقان والالتهاب ويسهلان تدفق البول بسلاسة.",
-          "الزنك النقي: يحمي خلايا البروستاتا ويحافظ على سلامتها الوظيفية."
-        ]
-      },
-      {
-        heading: "4. استرجاع النوم الهادئ وإفراغ كامل للمثانة",
-        paragraph: "بفضل تركيبة Prosta Guard السائلة (120 مل) سريعة الامتصاص، تبدأ علامات الراحة من الأسبوع الأول: تدفق بولي قوي، اختفاء التقطير المزعج، ونوم عميق طوال الليل بدون انقطاع."
-      },
-      {
-        heading: "5. توصيل سري مباشر وفحص الطرد عند الاستلام",
-        paragraph: "اطلب محلول Prosta Guard أو الباك المتكامل الآن، واستفد من التوصيل السريع والمجاني لكافة المدن المغربية، مع سرية تامة وحق معاينة المنتج قبل الدفع."
-      }
-    ]
-  },
-  {
-    id: "post-testosterone-boost",
-    slug: "booster-testosterone-naturellement-alimentation-plantes-maroc",
-    titleFr: "Booster sa Testostérone Naturellement au Maroc : 7 Habitudes Scientifiques & Plantes Clés",
-    titleAr: "كيف ترفع هرمون التستوستيرون طبيعياً؟ 7 خطوات علمية لزيادة الطاقة، الرغبة وقوة العضلات",
-    excerptFr: "Comment stimuler votre production naturelle de testostérone sans dopage ni effets secondaires grâce au sommeil profond, à la musculation et aux plantes adaptogènes comme le Ginseng et le Tribulus.",
-    excerptAr: "دليل علمي يكشف أسرار رفع هرمون الذكورة (التستوستيرون) بدون أي حقن أو مواد هرمونية صناعية، للتغلب على الخمول وضعف الرغبة وتراكم الدهون في البطن.",
-    categoryFr: "Testostérone & Énergie",
-    categoryAr: "هرمون التستوستيرون",
-    author: "Équipe Médicale ROVANX",
-    readTime: "5 min",
-    publishedAt: "2026-09-28",
-    recommendedProductSlug: "rovanx-ginseng",
-    seoKeywords: [
-      "زيادة هرمون التستوستيرون طبيعيا بالمغرب",
-      "رفع هرمون الذكورة للرجال",
-      "مكمل التستوستيرون الطبيعي",
-      "علاج نقص الرغبة والخمول للرجال",
-      "Testo Drive ROVANX"
-    ],
-    contentFr: [
-      {
-        heading: "1. Le rôle vital de la testostérone chez l'homme",
-        paragraph: "La testostérone est l'hormone maîtresse de la virilité : elle régit la masse musculaire, la combustion des graisses abdominales, la densité osseuse, la libido et la vivacité mentale. Dès l'âge de 30 ans, sa production naturelle diminue d'environ 1% par an."
-      },
-      {
-        heading: "2. Les symptômes d'un taux de testostérone en baisse",
-        paragraph: "Une fatigue matinale persistante, une perte d'enthousiasme, une libido en berne et une fonte musculaire au profit de la graisse du ventre sont les témoins directs d'un déficit hormonal qu'il convient de corriger naturellement."
-      },
-      {
-        heading: "3. Les 4 leviers du mode de vie pour relancer la production",
-        paragraph: "Votre corps est capable de relancer sa propre production si vous lui offrez les bons signaux :",
-        bulletPoints: [
-          "Sommeil profond de 7 à 8h : 70% de la testostérone journalière est synthétisée durant la phase paradoxale.",
-          "Musculation lourde & sprints courts : stimulent immédiatement la sécrétion hormonale.",
-          "Élimination des sucres raffinés : les pics d'insuline effondrent la testostérone libre.",
-          "Gestion du cortisol : le stress chronique bloque la conversion hormonale."
-        ]
-      },
-      {
-        heading: "4. Les plantes adaptogènes qui font la différence",
-        paragraph: "Le Panax Ginseng rouge de Corée et le Tribulus Terrestris titré apportent des saponines actives qui soutiennent l'axe hypothalamo-hypophysaire, incitant les testicules à produire plus de testostérone bioactive sans aucun effet secondaire."
-      },
-      {
-        heading: "5. Commandez votre cure Testo Drive en toute sérénité",
-        paragraph: "Disponible en cure individuelle ou dans le Men Plus Pack avec livraison rapide 24/48h, emballage discret garanti et paiement à la livraison au Maroc."
-      }
-    ],
-    contentAr: [
-      {
-        heading: "1. أهمية هرمون التستوستيرون في حياة وقوة الرجل",
-        paragraph: "التستوستيرون هو هرمون الذكورة والنشاط الأساسي: يتحكم في بناء العضلات، حرق دهون البطن، قوة الانتصاب، الرغبة الجنسية، والحماس اليومي. ابتداءً من سن الثلاثين، تنخفض مستويات هذا الهرمون طبيعياً بحوالي 1% كل عام."
-      },
-      {
-        heading: "2. علامات انخفاض التستوستيرون التي يجب الانتباه لها",
-        paragraph: "الخمول الصباحي المستمر، تراكم الدهون حول الخصر، تراجع الرغبة والنشاط الجنسي، وتقلب المزاج، كلها مؤشرات مباشرة على حاجة جسمك لدعم هرموني طبيعي سريع."
-      },
-      {
-        heading: "3. ركائز يومية لإعادة تشغيل إنتاج الهرمون الطبيعي",
-        paragraph: "جسمك يمتلك القدرة على مضاعفة إفراز التستوستيرون إذا وفرت له المحفزات الصحيحة:",
-        bulletPoints: [
-          "النوم العميق في غرفة مظلمة: يتم إنتاج 70% من التستوستيرون اليومي أثناء ساعات النوم العميق.",
-          "تمارين المقاومة ورفع الأثقال: تحفز إفراز هرمون النمو والتستوستيرون في العضلات.",
-          "تقليل السكريات والمقليات: ارتفاع الأنسولين يخفض التستوستيرون الحر فوراً.",
-          "السيطرة على التوتر: هرمون الكورتيزول الناتج عن الضغط النفسي يدمر هرمون الذكورة."
-        ]
-      },
-      {
-        heading: "4. قوة الأعشاب المحفزة: الجينسنغ الأحمر والتريبولوس",
-        paragraph: "أثبتت الدراسات أن الجينسنغ الكوري المركز (المتوفر في Testo Drive و Men Plus Pack) ينشط الدورة الدموية ويحفز الغدة النخامية لإرسال إشارات إنتاج التستوستيرون الطبيعي بدون أي هرمونات صناعية ضارة."
-      },
-      {
-        heading: "5. اطلب كورس التستوستيرون بسرية وضمان الدفع بعد المعاينة",
-        paragraph: "احصل على كورس التستوستيرون والحيوية الآن مع شحن مجاني وسريع 24-48 ساعة، طرد سري مغلف، وإمكانية فحص محتويات الطرد قبل الأداء للموزع."
-      }
-    ]
-  },
-  {
     id: "post-vitality-habits",
     slug: "5-habitudes-vitalite-masculine-energie-naturelle",
     titleFr: "Vitalité Masculine : 5 Habitudes Quotidiennes pour Booster Votre Énergie Naturellement",
     titleAr: "حيوية وطاقة الرجل: 5 عادات يومية لزيادة النشاط والتغلب على الإرهاق",
-    excerptFr: "Découvrez les 5 habitudes simples et scientifiquement documentées pour surmonter les baisses d'énergie, soutenir l'endurance et retrouver votre pleine vitalité au quotidien.",
-    excerptAr: "اكتشف 5 عادات يومية مثبتة علمياً لمقاومة التعب والإرهاق، تعزيز النشاط البدني والذهني، والحفاظ على أقصى درجات الحيوية طوال اليوم مع كورس Vitality Ultra.",
+    excerptFr: "Découvrez les 5 habitudes simples et simples pour surmonter les baisses d'énergie, soutenir l'endurance et retrouver votre pleine vitalité au quotidien.",
+    excerptAr: "اكتشف 5 عادات يومية بسيطة لمقاومة التعب والإرهاق، تعزيز النشاط البدني والذهني، والحفاظ على أقصى درجات الحيوية طوال اليوم مع كورس Vitality Ultra.",
     categoryFr: "Vitalité & Énergie",
     categoryAr: "الحيوية والنشاط",
     author: "Équipe ROVANX",
@@ -445,7 +189,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         heading: "3. الاستفادة من النباتات المكيفة (الماكا والجينسنغ)",
-        paragraph: "النباتات المكيفة تساعد الجسم على مقاومة الضغط والإجهاد البدني والذهني بدون أي أعراض جانبية، وتعتبر أساس تركيبة Vitality Ultra."
+        paragraph: "النباتات المكيفة تساعد الجسم على مقاومة الضغط والإجهاد البدني والذهني ، والماكا والجينسنغ الأحمر كاينين فـ Vitality Ultra. هي مكملات غذائية، والنتيجة كتختلف من واحد لآخر."
       },
       {
         heading: "4. ممارسة نشاط بدني منتظم",
@@ -457,4 +201,5 @@ export const BLOG_POSTS: BlogPost[] = [
       }
     ]
   }
+
 ];

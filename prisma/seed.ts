@@ -118,7 +118,7 @@ async function main() {
       ["rovanx-vitality-60", "rovanx-control-oil"],
       449,
       548,
-      "الحل المزدوج المتكامل: كبسولات Vitality Ultra للصلابة وتمدد الحجم والسمك + زيت Control Flow لتأخير القذف 30-45 دقيقة وتحكم تام فالعلاقة لإسعاد الزوجة."
+      "الباك الكامل: كبسولات Vitality Ultra (ماكا + جينسنغ أحمر) للطاقة والحيوية + زيت التدليك Control Flow للعناية والراحة."
     ],
     [
       "Men Pack",
@@ -126,7 +126,7 @@ async function main() {
       ["rovanx-vitality-60", "rovanx-maca-max"],
       469,
       598,
-      "الثنائي الفحولي: Vitality Ultra + Royal Force لانتصاب حديدي وطاقة مضاعفة طوال اللقاء."
+      "الثنائي: Vitality Ultra (ماكا + جينسنغ أحمر) + Royal Force (تونغكات علي + جينسنغ) لدعم الطاقة والحيوية."
     ],
     [
       "Men Plus Pack",
@@ -134,7 +134,7 @@ async function main() {
       ["rovanx-vitality-60", "rovanx-maca-max", "rovanx-ginseng"],
       629,
       827,
-      "الباك الملكي 3 في 1: صلابة مستمرة، تحفيز التستوستيرون، ومقاومة تامة للتعب والإجهاد."
+      "الباك الملكي 3 في 1: الماكا، التونغكات علي والجينسنغ لدعم الطاقة والحيوية والتركيز طول النهار."
     ],
     [
       "ROVANX Daily Balance Pack",

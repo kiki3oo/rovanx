@@ -11,39 +11,39 @@ const UPSELL_COPY: Record<
 > = {
   "rovanx-control-oil": {
     defaultUpsellPrice: 149,
-    headlineAr: "عرض VIP حصري: أضف زيت التحكم Control Flow بـ 149 درهم فقط (عوض 249 درهم)",
-    headlineFr: "Offre VIP Exclusive : Ajoutez le sérum Control Flow pour 149 DH seulement (au lieu de 249 DH)",
+    headlineAr: "عرض VIP حصري: أضف زيت التدليك Control Flow بـ 149 درهم فقط (عوض 249 درهم)",
+    headlineFr: "Offre VIP Exclusive : Ajoutez l'huile de massage Control Flow pour 149 DH seulement (au lieu de 249 DH)",
     descAr:
-      "ضاعف النتيجة 100%: الكبسولات تمنحك الصلابة من الداخل، وزيت Control Flow يمنحك تحكماً تاماً في التوقيت وتأخيراً من 30 إلى 45 دقيقة بدون أي تخدير أو فقدان للإحساس.",
+      "كمّل الروتين ديالك: زيت تدليك بزيوت نباتية كيعطي إحساس بالدفء والراحة. للاستعمال الخارجي، فنفس الطرد السري.",
     descFr:
-      "Doublez vos résultats : pendant que vos capsules agissent de l'intérieur sur la fermeté, le sérum naturel Control Flow vous offre une maîtrise totale (30 à 45 min) sans aucun effet anesthésiant."
+      "Complétez votre rituel : une huile de massage aux huiles végétales pour une sensation de chaleur et de confort. Usage externe, dans le même colis discret."
   },
   "rovanx-vitality-60": {
     defaultUpsellPrice: 199,
     headlineAr: "عرض VIP حصري: أضف كبسولات Vitality Ultra (60 كبسولة) بـ 199 درهم فقط (عوض 299 درهم)",
     headlineFr: "Offre VIP Exclusive : Ajoutez Vitality Ultra (60 gélules) pour 199 DH seulement (au lieu de 299 DH)",
     descAr:
-      "احصل على الكورس المزدوج الكامل: تدفق دم قوي وصلابة صخرية مستمرة من الداخل مع Vitality Ultra بتخفيض فوري 100 درهم وفي نفس الطرد السري.",
+      "زيد Vitality Ultra (ماكا + جينسنغ أحمر + فيتامينات B) لدعم الطاقة والحيوية، بتخفيض 100 درهم وفنفس الطرد السري.",
     descFr:
-      "Complétez votre cure avec Vitality Ultra (60 gélules) pour un flux sanguin puissant et une rigidité durable avec 100 DH de réduction immédiate dans le même colis discret."
+      "Ajoutez Vitality Ultra (maca + ginseng rouge + vitamines B) pour soutenir énergie et vitalité, avec 100 DH de réduction dans le même colis discret."
   },
   "rovanx-maca-max": {
     defaultUpsellPrice: 179,
     headlineAr: "عرض VIP حصري: أضف Royal Force بـ 179 درهم فقط (عوض 299 درهم)",
     headlineFr: "Offre VIP Exclusive : Ajoutez Royal Force pour 179 DH seulement (au lieu de 299 DH)",
     descAr:
-      "عزز كورس الصلابة بطاقة الماكا السوداء الملكية والجينسينغ الكوري لقوة مضاعفة، رغبة متقدة، وعدم الشعور بأي إرهاق بعد العلاقة.",
+      "زيد Royal Force: 400 ملغ تونغكات علي و200 ملغ جينسنغ فالجرعة، نبتة الرجال التقليدية فآسيا.",
     descFr:
-      "Boostez votre cure avec la Maca Noire royale et le Ginseng coréen de Royal Force pour une endurance décuplée et zéro fatigue après l'effort."
+      "Ajoutez Royal Force : 400 mg de tongkat ali et 200 mg de ginseng par dose, la plante traditionnelle des hommes en Asie."
   },
   "rovanx-ginseng": {
     defaultUpsellPrice: 169,
     headlineAr: "عرض VIP حصري: أضف Testo Drive بـ 169 درهم فقط (عوض 249 درهم)",
     headlineFr: "Offre VIP Exclusive : Ajoutez Testo Drive pour 169 DH seulement (au lieu de 249 DH)",
     descAr:
-      "كورس متكامل للحيوية والتستوستيرون: يعيد Testo Drive تنشيط الدورة الدموية للحوض ورفع هرمون الذكورة الطبيعي ومقاومة الإجهاد اليومي.",
+      "زيد Testo Drive: جينسنغ أحمر كوري، جينسنغ سيبيري وروديولا، للطاقة والتركيز ومقاومة العيا.",
     descFr:
-      "Synergie complète : Testo Drive stimule la testostérone naturelle, la circulation pelvienne et élimine le stress et la fatigue chronique."
+      "Ajoutez Testo Drive : ginseng rouge coréen, ginseng de Sibérie et rhodiola, pour l'énergie, la concentration et face à la fatigue."
   }
 };
 

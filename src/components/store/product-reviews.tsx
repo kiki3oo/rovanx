@@ -40,7 +40,7 @@ export function ProductReviews({
       date: isArabic ? "اليوم" : "Aujourd'hui",
       title: title || (isArabic ? "تقييم ممتاز" : "Excellent produit"),
       comment: comment,
-      verifiedBuyer: true
+      verifiedBuyer: false
     };
 
     setReviews([newRev, ...reviews]);
@@ -54,6 +54,8 @@ export function ProductReviews({
       setComment("");
     }, 4000);
   }
+
+  if (reviews.length === 0) return null;
 
   return (
     <section id="reviews-section" className="section border-t border-white/10 bg-[#0e1015] text-white">
@@ -93,7 +95,7 @@ export function ProductReviews({
               <StarRating rating={5} size={20} />
             </div>
             <p className="mt-2 text-sm font-bold text-emerald-400">
-              {isArabic ? "98% من المشترين ينصحون بهذا المنتج" : "98% des clients recommandent ce produit"}
+              {isArabic ? `${GLOBAL_REVIEW_STATS.satisfactionPercentage}% من المشترين عطاو 4 أو 5 نجوم` : `${GLOBAL_REVIEW_STATS.satisfactionPercentage}% des clients donnent 4 ou 5 étoiles`}
             </p>
             <p className="mt-1 text-xs text-white/50">
               {isArabic ? `بناءً على ${GLOBAL_REVIEW_STATS.totalReviews} طلب تم تسليمه` : `Basé sur ${GLOBAL_REVIEW_STATS.totalReviews} commandes vérifiées`}

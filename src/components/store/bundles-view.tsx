@@ -80,120 +80,108 @@ const BUNDLE_MULTILINGUAL: Record<
     nameAr: "Pack Puissance & Contrôle",
     nameFr: "Pack Puissance & Contrôle",
     nameEn: "Power & Control Pack",
-    badgeAr: "⭐ الأكثر طلباً وتوفيراً (Best-Seller)",
-    badgeFr: "⭐ Meilleure Vente (Best-Seller)",
-    badgeEn: "⭐ Best-Seller Pack",
+    badgeAr: "⭐ الأكثر طلباً",
+    badgeFr: "⭐ Meilleure vente",
+    badgeEn: "⭐ Best-seller",
     badgeColor: "bg-gradient-to-r from-amber-500/25 via-amber-400/20 to-amber-500/25 text-amber-300 border border-amber-400/80 font-black shadow-sm shadow-amber-500/10",
-    descAr:
-      "الحل المزدوج المتكامل: كبسولات Vitality Ultra للصلابة وتمدد الحجم والسمك + زيت Control Flow لتأخير القذف 30-45 دقيقة وتحكم تام فالعلاقة لإسعاد الزوجة.",
-    descFr:
-      "La double action complète : Vitality Ultra pour une fermeté maximale et gain de volume + huile Control Flow pour retarder l'éjaculation de 30 à 45 min sans anesthésie.",
-    descEn:
-      "Complete dual action: Vitality Ultra for steel firmness and volume expansion + Control Flow oil to delay ejaculation by 30-45 min with full control.",
+    descAr: "الباك الكامل: كبسولات Vitality Ultra (ماكا + جينسنغ أحمر) للطاقة والحيوية + زيت التدليك Control Flow للعناية والراحة.",
+    descFr: "Le pack complet : gélules Vitality Ultra (maca + ginseng rouge) pour l'énergie et la vitalité + huile de massage Control Flow pour le soin et le confort.",
+    descEn: "The complete pack: Vitality Ultra capsules (maca + red ginseng) for energy and vitality + Control Flow massage oil for care and comfort.",
     highlightsAr: [
-      "صلابة حديدية وتمدد الحجم والسمك من الداخل (Vitality Ultra)",
-      "تأخير القذف من 30 إلى 45 دقيقة وتحكم كامل من الخارج (Control Flow)",
-      "إمتاع وإسعاد الزوجة في كل لقاء مع توفير فوري 100 درهم"
+      "Vitality Ultra: ماكا، جينسنغ أحمر وفيتامينات B (60 كبسولة)",
+      "Control Flow: زيت تدليك بزيوت نباتية (60 مل)",
+      "توفير 100 درهم على الثمن ديال المنتوجات بوحدهم"
     ],
     highlightsFr: [
-      "Fermeté d'acier et expansion du volume tissulaire (Vitality Ultra)",
-      "Contrôle et retard de l'éjaculation de 30 à 45 min (Control Flow)",
-      "Satisfaction mutuelle du couple avec 100 DH d'économie immédiate"
+      "Vitality Ultra : maca, ginseng rouge et vitamines B (60 gélules)",
+      "Control Flow : huile de massage aux huiles végétales (60 ml)",
+      "100 DH d'économie par rapport aux produits achetés séparément"
     ],
     highlightsEn: [
-      "Steel firmness and tissue volume expansion (Vitality Ultra)",
-      "Delay and control for 30 to 45 min (Control Flow)",
-      "Mutual partner satisfaction with 100 DH instant savings"
+      "Vitality Ultra: maca, red ginseng and B vitamins (60 capsules)",
+      "Control Flow: plant-oil massage oil (60 ml)",
+      "Save 100 DH compared with buying separately"
     ]
   },
   "rovanx-men-pack": {
     nameAr: "Men Pack",
     nameFr: "Men Pack",
     nameEn: "Men Pack",
-    badgeAr: "👑 الثنائي الفحولي الملكي",
-    badgeFr: "👑 Duo Virilité Royale",
-    badgeEn: "👑 Royal Virility Duo",
+    badgeAr: "👑 الثنائي الملكي",
+    badgeFr: "👑 Duo royal",
+    badgeEn: "👑 Royal duo",
     badgeColor: "bg-gradient-to-r from-amber-500/15 to-bronze-500/20 text-amber-300 border border-amber-500/30",
-    descAr:
-      "الثنائي الفحولي: Vitality Ultra + Royal Force لانتصاب حديدي وطاقة مضاعفة طوال اللقاء.",
-    descFr:
-      "Le duo de virilité : Vitality Ultra + Royal Force pour une érection inébranlable et une endurance décuplée.",
-    descEn:
-      "The virility duo: Vitality Ultra + Royal Force for continuous steel erection and enhanced stamina.",
+    descAr: "الثنائي: Vitality Ultra (ماكا + جينسنغ أحمر) + Royal Force (تونغكات علي + جينسنغ) لدعم الطاقة والحيوية.",
+    descFr: "Le duo : Vitality Ultra (maca + ginseng rouge) + Royal Force (tongkat ali + ginseng) pour soutenir énergie et vitalité.",
+    descEn: "The duo: Vitality Ultra (maca + red ginseng) + Royal Force (tongkat ali + ginseng) to support energy and vitality.",
     highlightsAr: [
-      "مضاعفة التدفق الدموي وتوسيع الأنسجة الكهفية (Vitality Ultra)",
-      "ماكا سوداء بيروفية نادرة لانتصاب صخري دائم (Royal Force)",
-      "طاقة فحولية متجددة بدون أي هبوط مع توفير 130 درهم"
+      "Vitality Ultra: ماكا وجينسنغ أحمر وفيتامينات B",
+      "Royal Force: 400 ملغ تونغكات علي و200 ملغ جينسنغ فالجرعة",
+      "توفير 130 درهم"
     ],
     highlightsFr: [
-      "Afflux sanguin maximal et expansion caverneuse (Vitality Ultra)",
-      "Maca noire péruvienne pure pour une érection pérenne (Royal Force)",
-      "Énergie masculine renouvelée sans fatigue avec 130 DH d'économie"
+      "Vitality Ultra : maca, ginseng rouge et vitamines B",
+      "Royal Force : 400 mg de tongkat ali et 200 mg de ginseng par dose",
+      "130 DH d'économie"
     ],
     highlightsEn: [
-      "Maximum blood flow and cavernous expansion (Vitality Ultra)",
-      "Rare Peruvian Black Maca for sustained erection (Royal Force)",
-      "Renewed masculine stamina with 130 DH savings"
+      "Vitality Ultra: maca, red ginseng and B vitamins",
+      "Royal Force: 400 mg tongkat ali and 200 mg ginseng per dose",
+      "Save 130 DH"
     ]
   },
   "rovanx-men-plus-pack": {
     nameAr: "Men Plus Pack",
     nameFr: "Men Plus Pack",
     nameEn: "Men Plus Pack",
-    badgeAr: "🏆 الكورس الشامل VIP (3 في 1)",
-    badgeFr: "🏆 Cure Complète VIP (3-en-1)",
-    badgeEn: "🏆 Complete VIP Cure (3-in-1)",
+    badgeAr: "🏆 الباك الكامل (3 في 1)",
+    badgeFr: "🏆 Pack complet (3-en-1)",
+    badgeEn: "🏆 Complete pack (3-in-1)",
     badgeColor: "bg-gradient-to-r from-emerald-500/15 to-teal-500/20 text-emerald-300 border border-emerald-500/30",
-    descAr:
-      "الباك الملكي 3 في 1: صلابة مستمرة، تحفيز التستوستيرون، ومقاومة تامة للتعب والإجهاد.",
-    descFr:
-      "La cure royale 3-en-1 : érection ferme, stimulation de la testostérone et résistance au stress.",
-    descEn:
-      "The royal 3-in-1 cure: firm erection, testosterone stimulation, and resistance to stress.",
+    descAr: "الباك الملكي 3 في 1: الماكا، التونغكات علي والجينسنغ لدعم الطاقة والحيوية والتركيز طول النهار.",
+    descFr: "Le pack royal 3-en-1 : maca, tongkat ali et ginseng pour soutenir énergie, vitalité et concentration au quotidien.",
+    descEn: "The royal 3-in-1 pack: maca, tongkat ali and ginseng to support energy, vitality and focus every day.",
     highlightsAr: [
-      "علاج 360 درجة متكامل: صلابة + هرمونات + طاقة عضلية",
-      "تحفيز التستوستيرون الطبيعي بجينسينغ كوري معتق 6 سنوات (Testo Drive)",
-      "كورس كامل لمدة شهرين لتثبيت النتائج الدائمة مع توفير 200 درهم"
+      "Vitality Ultra + Royal Force + Testo Drive",
+      "ماكا، تونغكات علي، 3 أنواع ديال الجينسنغ وروديولا",
+      "توفير 200 درهم"
     ],
     highlightsFr: [
-      "Action globale 360° : fermeté + testostérone + endurance musculaire",
-      "Ginseng rouge coréen 6 ans et zinc hautement assimilable (Testo Drive)",
-      "Cure complète de 2 mois pour des résultats durables avec 200 DH d'économie"
+      "Vitality Ultra + Royal Force + Testo Drive",
+      "Maca, tongkat ali, trois ginsengs et rhodiola",
+      "200 DH d'économie"
     ],
     highlightsEn: [
-      "Full 360° action: firmness + testosterone + muscular endurance",
-      "6-year Korean Red Ginseng and organic zinc (Testo Drive)",
-      "Full 2-month course for lasting results with 200 DH savings"
+      "Vitality Ultra + Royal Force + Testo Drive",
+      "Maca, tongkat ali, three ginsengs and rhodiola",
+      "Save 200 DH"
     ]
   },
   "rovanx-prostate-energie-pack": {
     nameAr: "Pack Santé Prostate & Énergie",
     nameFr: "Pack Santé Prostate & Énergie",
     nameEn: "Prostate & Vitality Pack",
-    badgeAr: "🌿 صحة البروستاتا والراحة الليلية",
-    badgeFr: "🌿 Santé Prostate & Confort Nocturne",
-    badgeEn: "🌿 Prostate Health & Night Comfort",
+    badgeAr: "🌿 البروستاتا والطاقة",
+    badgeFr: "🌿 Prostate & énergie",
+    badgeEn: "🌿 Prostate & energy",
     badgeColor: "bg-gradient-to-r from-blue-500/15 to-cyan-500/20 text-cyan-300 border border-blue-500/30",
-    descAr:
-      "باك صحة البروستاتا والراحة الليلية: Prosta Guard (120 مل) للراحة البولية والنوم الهادئ + Testo Drive لدعم الحيوية والدورة الدموية للحوض.",
-    descFr:
-      "Pack santé prostate et confort : Prosta Guard (120 ml) pour un flux urinaire fluide et sommeil paisible + Testo Drive pour l'énergie pelvienne.",
-    descEn:
-      "Prostate health and comfort pack: Prosta Guard (120 ml) for smooth urinary flow and restful sleep + Testo Drive for vitality.",
+    descAr: "Prosta Guard (شراب 125 مل) لدعم صحة البروستاتا وراحة المسالك البولية + Testo Drive (جينسنغ + روديولا) للطاقة طول النهار.",
+    descFr: "Prosta Guard (sirop 125 ml) pour le bien-être de la prostate et le confort urinaire + Testo Drive (ginseng + rhodiola) pour l'énergie au quotidien.",
+    descEn: "Prosta Guard (125 ml syrup) for prostate wellbeing and urinary comfort + Testo Drive (ginseng + rhodiola) for everyday energy.",
     highlightsAr: [
-      "إفراغ مريح وكامل للمثانة ونوم هادئ بدون استيقاظ ليلي (Prosta Guard)",
-      "تدفق بولي سلس وقوي مع راحة تامة في منطقة الحوض",
-      "تنشيط الدورة الدموية ومقاومة الإجهاد والتعب (Testo Drive)"
+      "Prosta Guard: Saw Palmetto، بيجيوم، يقطين، زنك وسيلينيوم",
+      "Testo Drive: جينسنغ أحمر كوري، جينسنغ سيبيري وروديولا",
+      "روتين يومي بسيط للرجال بعد الأربعين"
     ],
     highlightsFr: [
-      "Vidange vésicale complète et nuits paisibles sans réveils (Prosta Guard)",
-      "Jet urinaire puissant et fluide avec soulagement pelvien durable",
-      "Vitalité masculine et lutte contre la fatigue (Testo Drive)"
+      "Prosta Guard : saw palmetto, pygeum, courge, zinc et sélénium",
+      "Testo Drive : ginseng rouge coréen, ginseng de Sibérie et rhodiola",
+      "Un rituel simple pour l'homme après 40 ans"
     ],
     highlightsEn: [
-      "Complete bladder emptying and restful sleep without night waking (Prosta Guard)",
-      "Strong smooth urinary flow and lasting pelvic comfort",
-      "Masculine vitality and stress relief (Testo Drive)"
+      "Prosta Guard: saw palmetto, pygeum, pumpkin, zinc and selenium",
+      "Testo Drive: Korean red ginseng, Siberian ginseng and rhodiola",
+      "A simple daily routine for men over 40"
     ]
   }
 };
@@ -263,10 +251,10 @@ export function BundlesView({ bundles }: { bundles: RawBundle[] }) {
 
           <p className="mx-auto mt-4 max-w-2xl text-base text-white/75 sm:text-lg leading-relaxed">
             {isArabic
-              ? "علاجات متكاملة مصممة علمياً للرجال: صلابة، تحكم، هرمونات وتوفير يصل إلى 200 درهم مع شحن مجاني 0 DH وتغليف سري 100% ودفع عند الاستلام."
+              ? "باقات كتجمع منتوجات كيكمّلو بعضهم، مع توفير حتى 200 درهم، طرد سري والدفع عند الاستلام."
               : isEnglish
-                ? "Scientifically formulated solutions for men: firmness, control, testosterone, and up to 200 DH savings with free discreet shipping and cash on delivery."
-                : "Formules complètes conçues scientifiquement pour les hommes : fermeté, contrôle, testostérone et jusqu'à 200 DH d'économie. Livraison discrète 100% gratuite et paiement à la livraison."}
+                ? "Packs that combine complementary products, with up to 200 DH savings, discreet delivery and cash on delivery."
+                : "Des packs qui associent des produits complémentaires, avec jusqu'à 200 DH d'économie, colis discret et paiement à la livraison."}
           </p>
 
           {/* 3 Reassurance Pillars */}
@@ -455,14 +443,14 @@ export function BundlesView({ bundles }: { bundles: RawBundle[] }) {
       <section className="section border-t border-white/10 bg-[#12141a] py-14">
         <div className="container max-w-4xl text-center">
           <span className="badge border-emerald-500/30 bg-emerald-500/10 text-xs font-bold text-emerald-300">
-            {isArabic ? "ضمان الرضا والخصوصية 100%" : isEnglish ? "100% Privacy & Satisfaction" : "Garantie 100% Discrétion & Satisfaction"}
+            {isArabic ? "السرية وراحة البال" : isEnglish ? "Privacy & peace of mind" : "Discrétion & sérénité"}
           </span>
           <h2 className="mt-3 text-2xl font-black text-white sm:text-3xl">
             {isArabic
-              ? "لماذا يثق آلاف الرجال في المغرب بـ ROVANX؟"
+              ? "علاش تختار ROVANX؟"
               : isEnglish
-                ? "Why thousands of men in Morocco trust ROVANX"
-                : "Pourquoi des milliers d'hommes font confiance à ROVANX ?"}
+                ? "Why choose ROVANX?"
+                : "Pourquoi choisir ROVANX ?"}
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-3 text-start">
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 shadow-lg">
@@ -474,9 +462,9 @@ export function BundlesView({ bundles }: { bundles: RawBundle[] }) {
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-white/70">
                 {isArabic
-                  ? "طرد كرتوني مغلق بإحكام وبدون أي اسم أو تفاصيل للمنتج. معلوماتك الشخصية محمية ولا يتم مشاركتها أبداً."
+                  ? "طرد كرتوني مسدود بلا اسم المنتج. معلوماتك كتستعمل غير باش نوصلو ليك الطلبية، وما كنبيعوهاش أبداً."
                   : isEnglish
-                    ? "Sealed neutral packaging without any product mention. Your personal data is confidential and protected."
+                    ? "Sealed plain parcel with no product name. Your data is only used to deliver your order and is never sold."
                     : "Emballage scellé et anonyme sans aucune mention extérieure. Vos informations personnelles restent strictement confidentielles."}
               </p>
             </div>
@@ -489,10 +477,10 @@ export function BundlesView({ bundles }: { bundles: RawBundle[] }) {
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-white/70">
                 {isArabic
-                  ? "من حقك القانوني فحص علبتك والتأكد من سلامة الطرد مع موزع الأمانة قبل تسليم أي درهم."
+                  ? "كتشوف الطرد مع الموزع قبل ما تخلّص أي درهم، وتقدر ترفضو بلا ما تخلّص."
                   : isEnglish
-                    ? "Inspect your package with the courier before paying. Zero risk."
-                    : "Vous pouvez vérifier l'état de votre colis avec le livreur avant de régler. Zéro risque."}
+                    ? "Check your parcel with the courier before paying, or refuse it and pay nothing."
+                    : "Vérifiez votre colis avec le livreur avant de payer, ou refusez-le sans rien payer."}
               </p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 shadow-lg">
@@ -500,14 +488,14 @@ export function BundlesView({ bundles }: { bundles: RawBundle[] }) {
                 🌿
               </div>
               <h3 className="mt-3 text-base font-black text-white">
-                {isArabic ? "مكونات طبيعية نقية" : isEnglish ? "100% Pure Natural Formula" : "Formules 100% Naturelles"}
+                {isArabic ? "مكونات واضحة" : isEnglish ? "Clear ingredients" : "Composition claire"}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-white/70">
                 {isArabic
-                  ? "تركيبات عشبية نباتية 100% بدون أي مواد كيميائية ضارة، لا تسبب صداعاً ولا خفقاناً ولا أي آثار جانبية."
+                  ? "التركيبة والكميات مكتوبة على كل منتج، وكل منتج فيه التحذيرات ديالو. اقرا العبوة قبل الاستعمال."
                   : isEnglish
-                    ? "Plant-based extracts without synthetic chemicals. No headaches, no palpitations, no side effects."
-                    : "Extraits botaniques purs sans additifs chimiques nocifs. Pas de maux de tête ni de palpitations."}
+                    ? "Every product lists its composition, amounts and precautions. Read the label before use."
+                    : "Chaque produit indique sa composition, ses quantités et ses précautions. Lisez l'étiquette avant utilisation."}
               </p>
             </div>
           </div>

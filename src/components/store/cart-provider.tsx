@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { calculateTierDiscount } from "@/lib/pricing-tiers";
+import { trackEvent } from "@/lib/tracking";
 
 export type CartProduct = {
   id: string;
@@ -94,6 +95,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
               ? { ...line, quantity: Math.min(line.quantity + quantity, 20) }
               : line
           );
+        });
+        trackEvent("AddToCart", {
+          value: product.price * quantity,
+          items: [{ id: product.id, name: product.name, price: product.price, quantity }]
         });
         if (openDrawer) {
           setIsOpen(true);

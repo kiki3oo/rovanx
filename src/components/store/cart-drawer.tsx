@@ -1,5 +1,6 @@
 "use client";
 
+import { trackInitiateCheckoutOnce } from "@/lib/tracking";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -463,6 +464,7 @@ export function CartDrawer() {
                 {/* Express COD Form Inside Drawer */}
                 {showExpressForm ? (
                   <form
+                    onFocusCapture={() => trackInitiateCheckoutOnce()}
                     id="drawer-cod-form"
                     onSubmit={handleExpressOrder}
                     className="space-y-3 rounded-2xl border-2 border-amber-400/50 bg-black/45 p-4 shadow-xl"

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackInitiateCheckoutOnce } from "@/lib/tracking";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CheckCircle2, LockKeyhole, PhoneCall, ShieldCheck, Truck } from "lucide-react";
@@ -110,7 +111,7 @@ export default function CheckoutPage() {
         </div>
         {lines.length ? (
           <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
-            <form action={submit} className="grid gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-white backdrop-blur-md shadow-2xl sm:p-8">
+            <form onFocusCapture={() => trackInitiateCheckoutOnce()} action={submit} className="grid gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-white backdrop-blur-md shadow-2xl sm:p-8">
               <div className="grid gap-3 rounded-xl border border-bronze-500/30 bg-bronze-500/10 p-4 text-sm text-bronze-300 sm:grid-cols-3">
                 {[
                   [LockKeyhole, t("protectedData")],

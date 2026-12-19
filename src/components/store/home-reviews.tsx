@@ -37,6 +37,8 @@ export function HomeReviews() {
     setIsExpanded(false);
   }
 
+  if (REVIEWS_DATA.length === 0) return null;
+
   return (
     <section className="section relative overflow-hidden border-t border-white/10 bg-[#12141a] text-white">
       {/* Background glow effects */}
@@ -61,7 +63,7 @@ export function HomeReviews() {
 
           <p className="mx-auto mt-3 max-w-2xl text-base text-white/70 sm:text-lg">
             {isArabic
-              ? "أكثر من 2,400 رجل بالمغرب استرجعوا طاقتهم ونشاطهم اليومي. تجارب حقيقية ونتائج ملموسة."
+              ? "آراء زبنائنا اللي طلبو من ROVANX."
               : "Des retours d'expérience authentiques sur l'énergie, l'endurance et le bien-être au quotidien."}
           </p>
 
@@ -83,7 +85,7 @@ export function HomeReviews() {
             </div>
 
             <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-md">
-              <span className="text-3xl font-black text-white">+2,400</span>
+              <span className="text-3xl font-black text-white">{GLOBAL_REVIEW_STATS.totalReviews}</span>
               <span className="mt-1 text-xs font-bold text-bronze-300">{isArabic ? "عميل بالمغرب" : "Clients au Maroc"}</span>
               <span className="text-[11px] text-white/50">{isArabic ? "في كل المدن" : "Partout au Royaume"}</span>
             </div>
@@ -199,7 +201,7 @@ export function HomeReviews() {
         {/* Bottom Banner CTA */}
         <div className="mt-12 rounded-2xl border border-bronze-500/30 bg-gradient-to-r from-[#1f0509] via-[#2d0810] to-[#1a0407] p-6 text-center shadow-2xl backdrop-blur-xl sm:p-8">
           <h3 className="text-2xl font-black text-white sm:text-3xl">
-            {isArabic ? "انضم لأكثر من 2,400 رجل اختاروا حيوية ROVANX" : "Rejoignez plus de 2,400 hommes satisfaits au Maroc"}
+            {isArabic ? "جرّب ROVANX: الدفع عند الاستلام وطرد سري" : "Essayez ROVANX : paiement à la livraison et colis discret"}
           </h3>
           <p className="mx-auto mt-2 max-w-xl text-sm text-white/70 sm:text-base">
             {isArabic

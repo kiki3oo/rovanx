@@ -1,5 +1,6 @@
 "use client";
 
+import { trackInitiateCheckoutOnce } from "@/lib/tracking";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, CheckCircle2, Loader2, Lock, PhoneCall, ShieldCheck, Sparkles, Truck } from "lucide-react";
@@ -260,7 +261,7 @@ export function BundleCodForm({
       </div>
 
       {/* 2. Customer Form */}
-      <form onSubmit={handleSubmit} className="grid gap-4">
+      <form onFocusCapture={() => trackInitiateCheckoutOnce()} onSubmit={handleSubmit} className="grid gap-4">
         <label className="flex flex-col gap-1.5">
           <span className="font-bold text-white/90">
             {isArabic ? "الاسم الكامل *" : isEnglish ? "Full Name *" : "Nom et prénom *"}

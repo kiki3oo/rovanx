@@ -32,9 +32,10 @@ export function LegalView({
     );
   }
 
-  const title = isArabic ? section.titleAr : section.titleFr;
-  const badge = isArabic ? section.badgeAr : section.badgeFr;
-  const content = isArabic ? section.contentAr : section.contentFr;
+  const isEnglish = locale === "en";
+  const title = isArabic ? section.titleAr : isEnglish ? section.titleEn || section.titleFr : section.titleFr;
+  const badge = isArabic ? section.badgeAr : isEnglish ? section.badgeEn || section.badgeFr : section.badgeFr;
+  const content = isArabic ? section.contentAr : isEnglish ? section.contentEn || section.contentFr : section.contentFr;
 
   const articleBg = isTransparent
     ? "border border-white/15 bg-black/25 backdrop-blur-md shadow-2xl text-white"
