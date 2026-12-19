@@ -3,26 +3,6 @@
 import { usePreferences, type SupportedLocale } from "@/components/store/preferences-provider";
 
 const seedTranslations: Record<string, Record<SupportedLocale, string>> = {
-  "Formule Retardante Naturelle - Control Flow": {
-    ar: "تأخير القذف، تحكم طبيعي واستمرارية لعلاقة زوجية طويلة وممتعة",
-    fr: "Formule Retardante Naturelle - Control Flow",
-    en: "Natural Climax Delay & Intimate Control - Control Flow"
-  },
-  "Formule Énergie, Volume & Vitalité Masculine - Vital Protein": {
-    ar: "طاقة، زيادة فحجم القضيب وصلابة خارقة باش تمتع الزوجة ديالك فالعلاقة الحميمية ديالكم",
-    fr: "Formule Énergie, Volume & Vitalité Masculine - Vital Protein",
-    en: "Male Energy, Size & Intimate Power Formula - Vital Protein"
-  },
-  "Formule Puissance & Endurance Masculine - Vitality Ultra": {
-    ar: "صلابة، زيادة فالحجم واستمرارية فائقة باش تمتع الزوجة ديالك فالعلاقة الحميمية وتعيشو أسعد اللحظات",
-    fr: "Formule Puissance, Volume & Endurance Masculine - Vitality Ultra",
-    en: "Male Power, Volume & Intimate Stamina Formula - Vitality Ultra"
-  },
-  "Formule avancée Vitality Ultra pour la puissance, la fermeté et l'épanouissement intime du couple.": {
-    ar: "تركيبة طبيعية فائقة القوة للصلابة وتمدد الأنسجة وزيادة الحجم والسمك، صُممت خصيصاً باش تمتع الزوجة ديالك فالعلاقة الحميمية ديالكم وتعيشو قمة المتعة والانسجام بدون أي تعب أو إحراج.",
-    fr: "Formule avancée Vitality Ultra pour la puissance, la fermeté, le volume et l'épanouissement intime du couple.",
-    en: "Advanced Vitality Ultra formula for stamina, firmness, volume, and couple's intimate fulfillment."
-  },
   "60 capsules": { ar: "60 كبسولة", fr: "60 capsules", en: "60 capsules" },
   "Complément alimentaire pour hommes": { ar: "مكمل غذائي للرجال", fr: "Complément alimentaire pour hommes", en: "Food supplement for men" },
   "Une formule pour accompagner la vitalité masculine au quotidien. Retrouvez la composition et les conseils d'utilisation indiqués sur l'étiquette.": {
@@ -72,30 +52,10 @@ const seedTranslations: Record<string, Record<SupportedLocale, string>> = {
     fr: "Une formule tonifiante pour accompagner la vitalité et l'endurance masculine au quotidien. Retrouvez la composition et les conseils d'utilisation indiqués sur l'étiquette.",
     en: "A revitalizing formula to support men's daily stamina and vitality. See the ingredients and directions on the label."
   },
-  "Extraits de maca péruvienne, ginseng rouge coréen, tribulus terrestris, gluconate de zinc, vitamines B6 et B12, magnésium marin. Gélule végétale. Vérifiez la composition sur l'emballage reçu.": {
-    ar: "مستخلصات الماكا البيروفية، الجينسنغ الأحمر الكوري، التريبولوس، غلوكونات الزنك، فيتامين ب6 وب12، مغنيسيوم بحري. كبسولة نباتية. يرجى التحقق من التركيبة على العبوة المستلمة.",
-    fr: "Extraits de maca péruvienne, ginseng rouge coréen, tribulus terrestris, gluconate de zinc, vitamines B6 et B12, magnésium marin. Gélule végétale. Vérifiez la composition sur l'emballage reçu.",
-    en: "Peruvian maca extracts, Korean red ginseng, tribulus terrestris, zinc gluconate, vitamins B6 and B12, marine magnesium. Plant-based capsule. Check the ingredients on the delivered package."
-  },
   "Une formule ciblée pour soutenir la santé de la prostate et préserver le confort urinaire masculin. Retrouvez la composition et les conseils d'utilisation indiqués sur l'étiquette.": {
     ar: "تركيبة متخصصة لدعم صحة البروستاتا والحفاظ على راحة المسالك البولية للرجال. تعرّف على المكونات وطريقة الاستعمال الموضحتين على الملصق.",
     fr: "Une formule ciblée pour soutenir la santé de la prostate et préserver le confort urinaire masculin. Retrouvez la composition et les conseils d'utilisation indiqués sur l'étiquette.",
     en: "A targeted formula to support prostate health and maintain urinary comfort for men. See the ingredients and directions on the label."
-  },
-  "Conseils d'utilisation : 5 ml par jour avec le bouchon doseur, de préférence après le repas.": {
-    ar: "طريقة الاستعمال: 5 مل يومياً باستخدام غطاء القياس، ويفضل بعد الوجبة.",
-    fr: "Conseils d'utilisation : 5 ml par jour avec le bouchon doseur, de préférence après le repas.",
-    en: "Directions: 5 ml daily using the measuring cap, preferably after a meal."
-  },
-  "Extraits de baies de Saw Palmetto, écorce de Pygeum Africanum, huile de graines de courge, lycopène, gluconate de zinc. Vérifiez la composition sur l'emballage reçu.": {
-    ar: "مستخلصات توت البلميط المنشاري (Saw Palmetto)، لحاء البيجيوم الأفريقي، زيت بذور القرع، ليكوبين، غلوكونات الزنك. يرجى التحقق من التركيبة على العبوة المستلمة.",
-    fr: "Extraits de baies de Saw Palmetto, écorce de Pygeum Africanum, huile de graines de courge, lycopène, gluconate de zinc. Vérifiez la composition sur l'emballage reçu.",
-    en: "Saw Palmetto berry extracts, Pygeum Africanum bark, pumpkin seed oil, lycopene, zinc gluconate. Check the ingredients on the delivered package."
-  },
-  "Prendre 5 ml par jour à l'aide du bouchon doseur, après un repas. Agiter avant utilisation. Respectez les indications figurant sur l'emballage.": {
-    ar: "تناول 5 مل يومياً باستخدام غطاء القياس، بعد الوجبة. رُجّ العبوة جيداً قبل الاستعمال. يُرجى اتباع التعليمات الموجودة على العبوة.",
-    fr: "Prendre 5 ml par jour à l'aide du bouchon doseur, après un repas. Agiter avant utilisation. Respectez les indications figurant sur l'emballage.",
-    en: "Take 5 ml daily using the measuring cap, after a meal. Shake well before use. Follow the directions on the package."
   },
   "Tenir hors de portée des enfants. Ne pas dépasser la dose journalière recommandée. Ne remplace pas une alimentation variée et équilibrée. En cas de traitement médical ou de troubles urinaires sévères, consultez un médecin.": {
     ar: "يُحفظ بعيداً عن متناول الأطفال. لا تتجاوز الجرعة اليومية الموصى بها. لا يُغني عن نظام غذائي متنوع ومتوازن. في حال الخضوع لعلاج طبي أو وجود اضطرابات بولية حادة، استشر الطبيب.",
@@ -106,11 +66,6 @@ const seedTranslations: Record<string, Record<SupportedLocale, string>> = {
     ar: "تركيبة مركزة لتعزيز القوة والتحمل والطاقة الحيوية للرجال يومياً. تعرّف على المكونات وطريقة الاستعمال الموضحتين على الملصق.",
     fr: "Une formule concentrée pour stimuler la puissance, l'endurance et l'énergie masculine au quotidien. Retrouvez la composition et les conseils d'utilisation indiqués sur l'étiquette.",
     en: "A concentrated formula to enhance male stamina, power, and vitality. See the ingredients and directions on the label."
-  },
-  "Extrait concentré de racine de Maca, extrait de Tribulus Terrestris, extrait de Ginseng rouge, gluconate de zinc, vitamines B6 et B12. Vérifiez la composition sur l'emballage reçu.": {
-    ar: "مستخلص مركز لجذور الماكا، مستخلص التريبولوس، مستخلص الجينسنغ الأحمر، غلوكونات الزنك، فيتامين ب6 وب12. يرجى التحقق من التركيبة على العبوة المستلمة.",
-    fr: "Extrait concentré de racine de Maca, extrait de Tribulus Terrestris, extrait de Ginseng rouge, gluconate de zinc, vitamines B6 et B12. Vérifiez la composition sur l'emballage reçu.",
-    en: "Concentrated Maca root extract, Tribulus Terrestris extract, red Ginseng extract, zinc gluconate, vitamins B6 and B12. Check the ingredients on the delivered package."
   },
   "Une formule puissante associant le ginseng rouge et la rhodiola pour dynamiser la résistance physique et mentale. Retrouvez la composition et les conseils d'utilisation indiqués sur l'étiquette.": {
     ar: "تركيبة قوية تجمع بين الجينسنغ الأحمر والروديولا لتعزيز القدرة البدنية والذهنية. تعرّف على المكونات وطريقة الاستعمال الموضحتين على الملصق.",
@@ -137,26 +92,6 @@ const seedTranslations: Record<string, Record<SupportedLocale, string>> = {
     fr: "Tenir hors de portée des enfants. Ne pas dépasser la dose journalière recommandée. Déconseillé aux personnes sous traitement antidiabétique sans avis médical. Ne remplace pas une alimentation variée et équilibrée.",
     en: "Keep out of reach of children. Do not exceed recommended daily dose. Not advised for people on antidiabetic medication without medical advice. Not a substitute for a varied diet."
   },
-  "Une formule d'huiles naturelles enrichie au clou de girofle et ginseng pour le confort, la maîtrise et l'endurance masculine. Retrouvez la composition et les conseils d'utilisation indiqués sur l'étiquette.": {
-    ar: "تركيبة طبيعية من زيوت القرنفل والجنسنج لتأخير القذف والتحكم الكامل باش متجيبش البليزير ديالك دغيا، وتخلي العلاقة الحميمية مع الزوجة ديالك طويلة وممتعة باش تستمتعو بيها بجوج لأقصى حد.",
-    fr: "Une formule d'huiles naturelles enrichie au clou de girofle et ginseng pour le confort, la maîtrise et l'endurance masculine. Retrouvez la composition et les conseils d'utilisation indiqués sur l'étiquette.",
-    en: "A natural oil formula enriched with clove and ginseng for male comfort, control and stamina. See the ingredients and directions on the label."
-  },
-  "Conseils d'utilisation : 3 à 5 gouttes en massage doux, 15 à 20 minutes avant le rapport.": {
-    ar: "طريقة الاستعمال: 3 إلى 5 قطرات مع تدليك خفيف، قبل 15 إلى 20 دقيقة من العلاقة.",
-    fr: "Conseils d'utilisation : 3 à 5 gouttes en massage doux, 15 à 20 minutes avant le rapport.",
-    en: "Directions: 3 to 5 drops with gentle massage, 15 to 20 minutes beforehand."
-  },
-  "Huile de clou de girofle, extrait de Panax Ginseng, huile d'amande douce, extraits de plantes naturelles, acétate de vitamine E. Sans parfum synthétique. Vérifiez la composition sur l'emballage reçu.": {
-    ar: "زيت القرنفل، مستخلص الجنسنج، زيت اللوز الحلو، مستخلصات نباتية طبيعية، فيتامين هـ (E). خالٍ من العطور الصناعية. يرجى التحقق من التركيبة على العبوة المستلمة.",
-    fr: "Huile de clou de girofle, extrait de Panax Ginseng, huile d'amande douce, extraits de plantes naturelles, acétate de vitamine E. Sans parfum synthétique. Vérifiez la composition sur l'emballage reçu.",
-    en: "Clove oil, Panax Ginseng extract, sweet almond oil, natural herbal extracts, vitamin E. Synthetic fragrance-free. Check the ingredients on the delivered package."
-  },
-  "Appliquer 3 à 5 gouttes sur la zone intime 15 à 20 minutes avant l'acte. Masser délicatement jusqu'à absorption complète. Usage externe uniquement.": {
-    ar: "ضع 3 إلى 5 قطرات على المنطقة المطلوبة قبل 15 إلى 20 دقيقة من العلاقة. دلك بلطف حتى الامتصاص التام. للاستعمال الخارجي فقط.",
-    fr: "Appliquer 3 à 5 gouttes sur la zone intime 15 à 20 minutes avant l'acte. Masser délicatement jusqu'à absorption complète. Usage externe uniquement.",
-    en: "Apply 3 to 5 drops 15 to 20 minutes beforehand. Massage gently until absorbed. For external use only."
-  },
   "Usage externe exclusivement. Faire un test cutané avant la première utilisation. Ne pas appliquer sur une peau irritée ou présentant des lésions. Tenir hors de portée des enfants.": {
     ar: "للاستعمال الخارجي فقط. يُجرى اختبار حساسية على الجلد قبل أول استخدام. لا يُستعمل على جلد متهيج أو مجروح. يُحفظ بعيداً عن متناول الأطفال.",
     fr: "Usage externe exclusivement. Faire un test cutané avant la première utilisation. Ne pas appliquer sur une peau irritée ou présentant des lésions. Tenir hors de portée des enfants.",
@@ -166,11 +101,6 @@ const seedTranslations: Record<string, Record<SupportedLocale, string>> = {
     ar: "منتج عناية طبيعي لرفاهية الرجل. يُرجى اتباع إرشادات الاستخدام الموضحة على العبوة.",
     fr: "Produit cosmétique pour le bien-être masculin. Respectez les conseils d'utilisation figurant sur l'emballage.",
     en: "Natural cosmetic product for men's wellness. Follow the directions on the package."
-  },
-  "Un complexe nutritif haute performance associant protéines de Whey, Maca, Ginseng et L-Arginine pour stimuler le flux sanguin, soutenir la vitalité intime et le volume.": {
-    ar: "مركب غذائي عالي الفعالية يجمع بين بروتين مصل اللبن النقي، الماكا المركزة، الجينسنغ و L-Arginine لتحفيز تدفق الدم بقوة نحو الأنسجة وزيادة حجم وسمك القضيب مع صلابة حديدية، باش تمتع الزوجة ديالك فالعلاقة الحميمية ديالكم وتعيشو لحظات من المتعة والانسجام التام.",
-    fr: "Un complexe nutritif haute performance associant protéines de Whey, Maca, Ginseng et L-Arginine pour stimuler le flux sanguin, soutenir la vitalité intime et le volume.",
-    en: "A high-performance nutrient complex combining Whey protein, Maca, Ginseng, and L-Arginine to stimulate blood flow, support intimate vitality and volume."
   },
   "Conseils d'utilisation : 1 cuillère par jour dans 200 ml d'eau ou de lait, le matin ou avant l'effort.": {
     ar: "طريقة الاستعمال: ملعقة واحدة يومياً في 200 مل من الماء أو الحليب، صباحاً أو قبل المجهود.",
@@ -192,13 +122,13 @@ const seedTranslations: Record<string, Record<SupportedLocale, string>> = {
     fr: "Tenir hors de portée des enfants. Ne pas dépasser la dose journalière recommandée. Ne remplace pas une alimentation variée et équilibrée. Conserver dans un endroit sec et frais.",
     en: "Keep out of reach of children. Do not exceed the recommended daily dose. Not a substitute for a varied, balanced diet. Store in a cool, dry place."
   },
-  "Vitality": { ar: "الصلابة والحيوية", fr: "Vitalité & Érection", en: "Vitality & Erection" },
-  "Men's Wellness": { ar: "تأخير القذف والتحكم", fr: "Retard & Contrôle", en: "Delay & Intimate Control" },
+  "Vitality": { ar: "الطاقة والحيوية", fr: "Énergie & vitalité", en: "Energy & vitality" },
+  "Men's Wellness": { ar: "العناية بالرجل", fr: "Soin masculin", en: "Men's care" },
   "Prostate": { ar: "صحة البروستاتا", fr: "Santé Prostate", en: "Prostate Health" },
-  "Energy": { ar: "الطاقة والتستوستيرون", fr: "Énergie & Testostérone", en: "Energy & Testosterone" },
+  "Energy": { ar: "الطاقة والتركيز", fr: "Énergie & concentration", en: "Energy & focus" },
   "Balance": { ar: "التوازن", fr: "Équilibre", en: "Balance" },
   "Sleep": { ar: "النوم", fr: "Sommeil", en: "Sleep" },
-  "Supplements": { ar: "البروتين وبناء الحجم", fr: "Protéine & Volume", en: "Protein & Volume" },
+  "Supplements": { ar: "البروتين والرياضة", fr: "Protéine & sport", en: "Protein & sport" },
   "Packs & Offres": { ar: "⭐ باقات وعروض التوفير", fr: "⭐ Packs & Offres Avantages", en: "⭐ Value Packs & Bundles" },
   "Packs": { ar: "⭐ باقات وعروض التوفير", fr: "⭐ Packs & Offres Avantages", en: "⭐ Value Packs & Bundles" },
   "Men's Health": { ar: "صحة الرجل", fr: "Santé masculine", en: "Men's health" },
@@ -260,80 +190,6 @@ const seedTranslations: Record<string, Record<SupportedLocale, string>> = {
   "Ajoutez Daily Men": { ar: "أضف Daily Men", fr: "Ajoutez Daily Men", en: "Add Daily Men" },
 
   // Product Taglines
-  "صلابة حديدية، زيادة ملحوظة في الحجم والسمك، واستمرارية فائقة لإسعاد زوجتك": {
-    ar: "صلابة حديدية، زيادة ملحوظة في الحجم والسمك، واستمرارية فائقة لإسعاد زوجتك",
-    fr: "Rigidité maximale, expansion du volume et endurance prolongée.",
-    en: "Steel firmness, volume expansion, and sustained intimate stamina."
-  },
-  "طاقة متدفقة، صفاء ذهني، وقوة تحمل تدوم طوال اليوم بدون إجهاد": {
-    ar: "طاقة متدفقة، صفاء ذهني، وقوة تحمل تدوم طوال اليوم بدون إجهاد",
-    fr: "Énergie propre, clarté mentale et vitalité masculine quotidienne.",
-    en: "Clean energy, mental clarity, and sustained male endurance."
-  },
-  "ودّع الاستيقاظ الليلي وصعوبة التبول واسترجع راحة نومك وحيويتك": {
-    ar: "ودّع الاستيقاظ الليلي وصعوبة التبول واسترجع راحة نومك وحيويتك",
-    fr: "Confort urinaire masculin, nuits paisibles et soutien ciblé de la prostate.",
-    en: "Targeted prostate comfort, restful sleep, and healthy urinary flow."
-  },
-  "صلابة فولاذية مستمرة، طاقة فحولية متجددة، وتحكم مطلق في العلاقة الحميمية": {
-    ar: "صلابة فولاذية مستمرة، طاقة فحولية متجددة، وتحكم مطلق في العلاقة الحميمية",
-    fr: "Maca noire pure et tribulus pour une puissance virile et une fermeté inébranlable.",
-    en: "Pure Peruvian black maca and tribulus for raw virility and rock-solid power."
-  },
-  "تحفيز التستوستيرون الطبيعي، قوة عضلية وذهنية خارقة، ومقاومة تامة للإجهاد": {
-    ar: "تحفيز التستوستيرون الطبيعي، قوة عضلية وذهنية خارقة، ومقاومة تامة للإجهاد",
-    fr: "Stimulation de la testostérone naturelle, force musculaire et résistance au stress.",
-    en: "Natural testosterone support, physical stamina, and stress resilience."
-  },
-
-  // Product Short Descriptions
-  "التركيبة الطبيعية المطورة الأقوى لتعزيز تدفق الدم وتوسيع الأنسجة الكهفية، منحك انتصاباً صخرياً وضخامة تحس بها الزوجة فوراً، مع تحكم كامل في القذف لتمديد وقت العلاقة وعيش أسعد اللحظات الحميمية.": {
-    ar: "التركيبة الطبيعية المطورة الأقوى لتعزيز تدفق الدم وتوسيع الأنسجة الكهفية، منحك انتصاباً صخرياً وضخامة تحس بها الزوجة فوراً، مع تحكم كامل في القذف لتمديد وقت العلاقة وعيش أسعد اللحظات الحميمية.",
-    fr: "Formule naturelle avancée pour stimuler le flux sanguin, maximiser la fermeté érectile et développer le volume tissulaire avec endurance prolongée.",
-    en: "Advanced natural formula to boost penile blood flow, maximize rock-solid firmness, and support tissue expansion with superior endurance."
-  },
-  "تركيبة طبيعية مركزة تجمع بين الماكا البيروفية، الجينسينغ الأحمر الكوري، والتريبولوس لمحاربة التعب والإرهاق اليومي، تعزيز اللياقة البدنية والذهنية، واستعادة الحيوية الذكورية بدون أي منبهات صناعية.": {
-    ar: "تركيبة طبيعية مركزة تجمع بين الماكا البيروفية، الجينسينغ الأحمر الكوري، والتريبولوس لمحاربة التعب والإرهاق اليومي، تعزيز اللياقة البدنية والذهنية، واستعادة الحيوية الذكورية بدون أي منبهات صناعية.",
-    fr: "Complexe tonifiant concentré associant maca péruvienne, ginseng rouge et tribulus pour vaincre la fatigue et stimuler la vitalité globale.",
-    en: "Concentrated herbal complex of Peruvian maca, red ginseng, and tribulus to fight daily fatigue and restore overall vitality and stamina."
-  },
-  "تركيبة طبيعية سائلة متطورة مخصصة لدعم صحة البروستاتا والتخلص من تكرار التبول وضعف التدفق. تمنحك نوماً هادئاً متواصلاً وتدفقاً مريحاً وسلساً بدون أي مواد كيميائية وبدون آثار جانبية.": {
-    ar: "تركيبة طبيعية سائلة متطورة مخصصة لدعم صحة البروستاتا والتخلص من تكرار التبول وضعف التدفق. تمنحك نوماً هادئاً متواصلاً وتدفقاً مريحاً وسلساً بدون أي مواد كيميائية وبدون آثار جانبية.",
-    fr: "Solution liquide hautement biodisponible (Saw Palmetto, Pygeum, zinc) pour soulager les envies nocturnes et restaurer un flux urinaire régulier.",
-    en: "Fast-absorbing liquid formula (Saw Palmetto, Pygeum, zinc) to relieve frequent nighttime urination and maintain healthy prostate function."
-  },
-  "تركيبة ملكية أصلية ونادرة تجمع بين الماكا السوداء البيروفية المركزة، التريبولوس النقي، الجينسينغ الأحمر الكوري، والزنك العضوي. صُممت خصيصاً للرجل الذي يبحث عن صلابة حديدية لا تنكسر، قوة انتصاب تدوم طويلاً، وتحكم كامل يسعد شريكة حياته في كل لقاء.": {
-    ar: "تركيبة ملكية أصلية ونادرة تجمع بين الماكا السوداء البيروفية المركزة، التريبولوس النقي، الجينسينغ الأحمر الكوري، والزنك العضوي. صُممت خصيصاً للرجل الذي يبحث عن صلابة حديدية لا تنكسر، قوة انتصاب تدوم طويلاً، وتحكم كامل يسعد شريكة حياته في كل لقاء.",
-    fr: "Formule royale à haute concentration en maca noire péruvienne pour stimuler la puissance virile, la fermeté et la confiance masculine.",
-    en: "Royal high-potency formula with rare Peruvian black maca and tribulus to enhance male stamina, hardness, and confidence."
-  },
-  "تركيبة نخبوية متطورة تجمع بين الجينسينغ الأحمر الكوري المعتق (6 سنوات) وعشبة الروديولا المتكيفة والزنك العضوي لرفع مستويات التستوستيرون الطبيعي، القضاء على التوتر والإرهاق، واستعادة القوة والدافع الفحولي للرجال.": {
-    ar: "تركيبة نخبوية متطورة تجمع بين الجينسينغ الأحمر الكوري المعتق (6 سنوات) وعشبة الروديولا المتكيفة والزنك العضوي لرفع مستويات التستوستيرون الطبيعي، القضاء على التوتر والإرهاق، واستعادة القوة والدافع الفحولي للرجال.",
-    fr: "Ginseng rouge coréen 6 ans d'âge, rhodiola adaptogène et zinc pour optimiser la testostérone libre et dynamiser la résistance physique.",
-    en: "6-year mature Korean red ginseng, adaptogenic rhodiola, and zinc to boost free testosterone and support physical power."
-  },
-
-  // Bundle Descriptions
-  "الحل المزدوج المتكامل: كبسولات Vitality Ultra للصلابة وتمدد الحجم والسمك + زيت Control Flow لتأخير القذف 30-45 دقيقة وتحكم تام فالعلاقة لإسعاد الزوجة.": {
-    ar: "الحل المزدوج المتكامل: كبسولات Vitality Ultra للصلابة وتمدد الحجم والسمك + زيت Control Flow لتأخير القذف 30-45 دقيقة وتحكم تام فالعلاقة لإسعاد الزوجة.",
-    fr: "La double action complète : Vitality Ultra pour une fermeté maximale et gain de volume + huile Control Flow pour retarder l'éjaculation de 30 à 45 min sans anesthésie.",
-    en: "Complete dual action: Vitality Ultra for maximum firmness and volume expansion + Control Flow oil to delay ejaculation by 30-45 min with full control."
-  },
-  "الثنائي الفحولي: Vitality Ultra + Royal Force لانتصاب حديدي وطاقة مضاعفة طوال اللقاء.": {
-    ar: "الثنائي الفحولي: Vitality Ultra + Royal Force لانتصاب حديدي وطاقة مضاعفة طوال اللقاء.",
-    fr: "Le duo de virilité : Vitality Ultra + Royal Force pour une érection inébranlable et une endurance décuplée.",
-    en: "The virility duo: Vitality Ultra + Royal Force for continuous steel erection and enhanced stamina."
-  },
-  "الباك الملكي 3 في 1: صلابة مستمرة، تحفيز التستوستيرون، ومقاومة تامة للتعب والإجهاد.": {
-    ar: "الباك الملكي 3 في 1: صلابة مستمرة، تحفيز التستوستيرون، ومقاومة تامة للتعب والإجهاد.",
-    fr: "Le pack royal ultime 3-en-1 : fermeté durable, stimulation de la testostérone et endurance sans faille.",
-    en: "The ultimate 3-in-1 royal pack: sustained firmness, natural testosterone optimization, and fatigue resilience."
-  },
-  "باقة البروستاتا والراحة الليلية: Prosta Guard للتخلص من صعوبة التبول + Testo Drive لنشاط متجدد طوال النهار.": {
-    ar: "باقة البروستاتا والراحة الليلية: Prosta Guard للتخلص من صعوبة التبول + Testo Drive لنشاط متجدد طوال النهار.",
-    fr: "Pack confort nocturne et vitalité : Prosta Guard pour le bien-être prostatique et Testo Drive pour l'énergie quotidienne.",
-    en: "Nighttime comfort and energy: Prosta Guard for healthy prostate and Testo Drive for daytime vitality."
-  }
 };
 
 export function localizedSeedText(value: string, locale: SupportedLocale) {

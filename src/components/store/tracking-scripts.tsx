@@ -1,10 +1,15 @@
-"use client";
-
 import Script from "next/script";
 
+// Server component: reads the IDs from the server environment at request time,
+// so META_PIXEL_ID / TIKTOK_PIXEL_ID in .env work without a NEXT_PUBLIC_ prefix.
+function cleanId(value: string | undefined) {
+  const id = value?.trim();
+  return id && /^[A-Za-z0-9_-]+$/.test(id) ? id : undefined;
+}
+
 export function TrackingScripts() {
-  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || process.env.META_PIXEL_ID;
-  const tiktokPixelId = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID || process.env.TIKTOK_PIXEL_ID;
+  const metaPixelId = cleanId(process.env.META_PIXEL_ID || process.env.NEXT_PUBLIC_META_PIXEL_ID);
+  const tiktokPixelId = cleanId(process.env.TIKTOK_PIXEL_ID || process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID);
   const gaId =
     process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID ||
     process.env.GOOGLE_ANALYTICS_ID ||

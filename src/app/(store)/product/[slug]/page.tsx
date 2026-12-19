@@ -15,6 +15,7 @@ import { ProductCroExperience } from "@/components/store/product-cro-experience"
 import { ProductReviews } from "@/components/store/product-reviews";
 import { ProductHeroHeader } from "@/components/store/product-hero-header";
 import { ProductInfoSections } from "@/components/store/product-info-sections";
+import { ViewContentTracker } from "@/components/store/view-content-tracker";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -98,10 +99,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       bumpOffer = {
         productId: bumpProduct.id,
         slug: bumpProduct.slug,
-        titleAr: "أضف سيروم Control Flow لتأخير القذف والتحكم بـ 149 درهم فقط! (عوض 249 درهم)",
-        titleFr: "Ajoutez l'huile Control Flow pour le contrôle et l'endurance à 149 DH seulement (au lieu de 249 DH)",
-        descAr: "🔥 تركيبة أعشاب طبيعية لتأخير القذف 30-45 دقيقة بدون تخدير + تحكم كامل فالعلاقة لإسعاد الزوجة.",
-        descFr: "Formule naturelle retardante pour prolonger le plaisir de 30 à 45 min sans anesthésie ni engourdissement.",
+        titleAr: "زيد زيت التدليك Control Flow بـ 149 درهم فقط! (عوض 249 درهم)",
+        titleFr: "Ajoutez l'huile de massage Control Flow à 149 DH seulement (au lieu de 249 DH)",
+        descAr: "💧 زيت تدليك بزيوت نباتية للعناية وإحساس بالدفء والراحة. للاستعمال الخارجي فقط.",
+        descFr: "Huile de massage aux huiles végétales pour le soin et une sensation de chaleur. Usage externe uniquement.",
         regularPrice: 249,
         bumpPrice: 149
       };
@@ -109,10 +110,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       bumpOffer = {
         productId: bumpProduct.id,
         slug: bumpProduct.slug,
-        titleAr: "أضف كبسولات Vitality Ultra للصلابة وتكبير الحجم بـ 199 درهم فقط! (عوض 299 درهم)",
-        titleFr: "Ajoutez Vitality Ultra pour une fermeté maximale et volume à 199 DH seulement (au lieu de 299 DH)",
-        descAr: "🔥 تركيبة مركزة 60 كبسولة لضخ دموي كثيف، انتصاب حديدي وتمدد الحجم والسمك.",
-        descFr: "Formule concentrée 60 capsules pour afflux sanguin, fermeté maximale et plénitude intime.",
+        titleAr: "زيد كبسولات Vitality Ultra (ماكا + جينسنغ أحمر) بـ 199 درهم فقط! (عوض 299 درهم)",
+        titleFr: "Ajoutez Vitality Ultra (maca + ginseng rouge) à 199 DH seulement (au lieu de 299 DH)",
+        descAr: "⚡ 60 كبسولة بالماكا والجينسنغ الأحمر وفيتامينات B لدعم الطاقة والحيوية.",
+        descFr: "60 gélules à la maca, au ginseng rouge et aux vitamines B pour soutenir énergie et vitalité.",
         regularPrice: 299,
         bumpPrice: 199
       };
@@ -120,10 +121,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       bumpOffer = {
         productId: bumpProduct.id,
         slug: bumpProduct.slug,
-        titleAr: "أضف Testo Drive لتحفيز التستوستيرون والطاقة بـ 149 درهم فقط! (عوض 249 درهم)",
+        titleAr: "زيد Testo Drive (جينسنغ + روديولا) بـ 149 درهم فقط! (عوض 249 درهم)",
         titleFr: "Ajoutez Testo Drive (Ginseng Coréen & Énergie) à 149 DH seulement (au lieu de 249 DH)",
-        descAr: "⚡ جينسينغ كوري معتق 6 سنوات + زنك لرفع التستوستيرون، محاربة التعب والفتور وتنشيط الحوض.",
-        descFr: "Ginseng coréen 6 ans et zinc pour stimuler la testostérone naturelle, réduire le stress et booster la vitalité.",
+        descAr: "⚡ جينسنغ أحمر كوري + جينسنغ سيبيري + روديولا للطاقة والتركيز ومقاومة العيا.",
+        descFr: "Ginseng rouge coréen, ginseng de Sibérie et rhodiola pour l'énergie, la concentration et face à la fatigue.",
         regularPrice: 249,
         bumpPrice: 149
       };
@@ -151,6 +152,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <ViewContentTracker productId={product.id} name={product.name} price={price} />
       <section className="section bg-[#12141a] text-white">
         <div className="container grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
           <div className="flex items-start justify-center">

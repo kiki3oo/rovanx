@@ -14,7 +14,6 @@ import {
   PhoneCall,
   ShieldCheck,
   Sparkles,
-  Star,
   Truck,
   Volume2,
   VolumeX
@@ -135,59 +134,16 @@ const WHEEL_SLICES: WheelSlice[] = [
 ];
 
 const RECENT_WINNERS_AR = [
-  "أمين من الدار البيضاء ربح للتو تخفيض VIP + شحن سري مجاني ✓",
-  "يوسف من الرباط فعّل عرضه الحصري (-40%) منذ دقيقتين ✓",
-  "كريم من مراكش ربح تخفيض الكورس + توصيل مجاني 0 DH ✓",
-  "هشام من طنجة فعّل كود الخصم الحصري منذ 3 دقائق ✓",
-  "سعيد من فاس ربح عرض VIP مع التغليف السري المجاني ✓",
-  "عمر من أكادير فعّل عرضه الحصري منذ دقيقة واحدة ✓"
+  "الدفع نقداً عند الاستلام ✓",
+  "طرد سري بلا اسم المنتج ✓",
+  "مكالمة تأكيد قبل الإرسال ✓",
+  "تقدر ترفض الطرد بلا ما تخلّص ✓"
 ];
-
 const RECENT_WINNERS_FR = [
-  "Amine (Casablanca) vient de gagner la remise VIP + Livraison discrète 0 DH ✓",
-  "Youssef (Rabat) a activé son offre exclusive (-40%) il y a 2 min ✓",
-  "Karim (Marrakech) a débloqué la remise Cure + Livraison gratuite ✓",
-  "Hicham (Tanger) a activé son code privilège il y a 3 min ✓",
-  "Saïd (Fès) a gagné l'offre VIP avec colis neutre gratuit ✓"
-];
-
-const WINNER_CARDS = [
-  {
-    nameAr: "محمد أ.",
-    nameFr: "Mohammed A.",
-    cityAr: "الدار البيضاء",
-    cityFr: "Casablanca",
-    prizeAr: "ربح تخفيض -40% + شحن 0 DH",
-    prizeFr: "Gagnant -40% + Port 0 DH",
-    commentAr: "دوّرت العجلة وتفعّل ليا التخفيض ديريكت فـ الموقع، التوصيل كان سري بزاف فـ 24 ساعة.",
-    commentFr: "Code activé directement sur la boutique, livraison ultra discrète reçue en 24h.",
-    timeAr: "منذ 14 دقيقة",
-    timeFr: "Il y a 14 min"
-  },
-  {
-    nameAr: "ياسين ب.",
-    nameFr: "Yassine B.",
-    cityAr: "مراكش",
-    cityFr: "Marrakech",
-    prizeAr: "ربح تخفيض الباقة -50% VIP",
-    prizeFr: "Gagnant Pack VIP -50%",
-    commentAr: "الصراحة عرض واعر، خديت الباقة بالتخفيض ديال العجلة وتواصلو معايا بكل احترام لتأكيد الطلب.",
-    commentFr: "Superbe offre, j'ai commandé le pack avec la remise VIP et service client très pro.",
-    timeAr: "منذ 28 دقيقة",
-    timeFr: "Il y a 28 min"
-  },
-  {
-    nameAr: "طارق م.",
-    nameFr: "Tarik M.",
-    cityAr: "طنجة",
-    cityFr: "Tanger",
-    prizeAr: "ربح عرض الكورس + هدية سرية",
-    prizeFr: "Gagnant Offre Cure + Bonus",
-    commentAr: "الكونفيمسيون سريعة والكولية وصلاتني مسدودة مزيان ما باين فيها والو. شكراً ROVANX.",
-    commentFr: "Confirmation rapide et colis 100% neutre comme promis. Merci à l'équipe ROVANX.",
-    timeAr: "منذ 45 دقيقة",
-    timeFr: "Il y a 45 min"
-  }
+  "Paiement en espèces à la livraison ✓",
+  "Colis discret sans nom de produit ✓",
+  "Appel de confirmation avant l'envoi ✓",
+  "Colis refusable sans rien payer ✓"
 ];
 
 function polarToCartesian(cx: number, cy: number, r: number, angleInDegrees: number) {
@@ -915,12 +871,12 @@ export function VipWheelFunnel({ funnel }: { funnel: WheelFunnelTarget }) {
                         <Flame size={14} className="text-amber-400" />
                         <span>
                           {isAr
-                            ? "الجوائز الكبرى المتبقية اليوم:"
-                            : "Gros lots VIP restants aujourd'hui :"}
+                            ? "العرض صالح اليوم:"
+                            : "Offre valable aujourd'hui :"}
                         </span>
                       </span>
                       <span className="rounded-full border border-amber-400/40 bg-amber-500/20 px-2.5 py-0.5 font-mono text-[11px] font-black text-amber-300">
-                        {isAr ? "3 فقط من أصل 20" : "Plus que 3 / 20"}
+                        {isAr ? "محاولة وحدة لكل زائر" : "1 essai par visiteur"}
                       </span>
                     </div>
 
@@ -1161,10 +1117,10 @@ export function VipWheelFunnel({ funnel }: { funnel: WheelFunnelTarget }) {
             </div>
             <div className="flex flex-col items-center justify-center p-2 text-center">
               <span className="bg-gradient-to-r from-[#fef08a] to-[#d8a24a] bg-clip-text text-2xl font-black text-transparent sm:text-3xl">
-                4.9/5 ★
+                COD
               </span>
               <span className="mt-1 text-xs font-bold text-white/80">
-                {isAr ? "تقييم الجودة والخدمة الملكية" : "Note d'excellence & service VIP"}
+                {isAr ? "الدفع عند الاستلام" : "Paiement à la livraison"}
               </span>
             </div>
           </div>
@@ -1248,62 +1204,6 @@ export function VipWheelFunnel({ funnel }: { funnel: WheelFunnelTarget }) {
             </div>
           </div>
 
-          {/* SECTION 3: Verified Today's Winners Wall */}
-          <div className="mt-10 sm:mt-12">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-              <div>
-                <h2 className="text-lg font-black text-white sm:text-xl">
-                  {isAr
-                    ? "🇲🇦 آخر الفائزين اليوم في نادي ROVANX الملكي"
-                    : "🇲🇦 Derniers gagnants du Club Royal ROVANX aujourd'hui"}
-                </h2>
-                <p className="text-xs text-white/65">
-                  {isAr
-                    ? "تقييمات حقيقية من زبناء استفادوا من عروض العجلة الملكية"
-                    : "Avis vérifiés de clients ayant profité de la roue privilège"}
-                </p>
-              </div>
-              <div className="flex items-center gap-1 rounded-full border border-bronze-400/30 bg-bronze-500/10 px-3 py-1 text-xs font-black text-bronze-300">
-                <Star size={13} className="fill-bronze-400 text-bronze-400" />
-                <span>4.9 / 5</span>
-              </div>
-            </div>
-
-            <div className="mt-4 grid gap-4 md:grid-cols-3">
-              {WINNER_CARDS.map((card, i) => (
-                <div
-                  key={i}
-                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-md"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-sm font-black text-white">
-                          {isAr ? card.nameAr : card.nameFr}
-                        </p>
-                        <p className="text-[11px] text-white/60">
-                          {isAr ? card.cityAr : card.cityFr} • {isAr ? card.timeAr : card.timeFr}
-                        </p>
-                      </div>
-                      <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-black text-emerald-300">
-                        {isAr ? card.prizeAr : card.prizeFr}
-                      </span>
-                    </div>
-                    <p className="mt-3 text-xs leading-relaxed text-white/80">
-                      &ldquo;{isAr ? card.commentAr : card.commentFr}&rdquo;
-                    </p>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5 text-[11px] text-bronze-300">
-                    <span>★★★★★</span>
-                    <span className="inline-flex items-center gap-1 text-emerald-300">
-                      <CheckCircle2 size={12} />
-                      <span>{isAr ? "طلب مؤكد ومُسلّم" : "Commande vérifiée"}</span>
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </main>
       </div>
 
@@ -1319,7 +1219,7 @@ export function VipWheelFunnel({ funnel }: { funnel: WheelFunnelTarget }) {
             </span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] font-bold text-bronze-300/90">
-            <span>{isAr ? "✓ تركيبات طبيعية مصادق عليها" : "✓ Formules naturelles"}</span>
+            <span>{isAr ? "✓ التركيبة مكتوبة على العبوة" : "✓ Composition sur l'étiquette"}</span>
             <span>•</span>
             <span>{isAr ? "✓ سرية تامة 100%" : "✓ Discrétion 100%"}</span>
             <span>•</span>

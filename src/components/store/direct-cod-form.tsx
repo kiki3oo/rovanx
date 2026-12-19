@@ -1,5 +1,6 @@
 "use client";
 
+import { trackInitiateCheckoutOnce } from "@/lib/tracking";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, Loader2, Lock, PhoneCall, ShieldCheck, Truck } from "lucide-react";
@@ -174,10 +175,10 @@ export function DirectCodForm({
         </h3>
         <p className={`mt-1 text-sm ${darkTheme ? "text-white/70" : "text-black/65"}`}>
           {isArabic
-            ? "سنتصل بك لتأكيد الطلب والعنوان ورسوم وموعد التوصيل قبل الشحن. لا يلزم الدفع الآن."
+            ? "التوصيل مجاني. سنتصل بك لتأكيد الطلب والعنوان وموعد التوصيل قبل الشحن. لا يلزم الدفع الآن."
             : isEnglish
-              ? "We'll call to confirm your order, address, delivery fee and timing before shipping. Nothing to pay now."
-              : "Nous vous appellerons pour confirmer la commande, l'adresse, les frais et le délai de livraison avant l'envoi. Rien à payer maintenant."}
+              ? "Free delivery. We'll call to confirm your order, address and delivery timing before shipping. Nothing to pay now."
+              : "Livraison gratuite. Nous vous appellerons pour confirmer la commande, l'adresse et le délai de livraison avant l'envoi. Rien à payer maintenant."}
         </p>
       </div>
 
@@ -185,7 +186,7 @@ export function DirectCodForm({
         <label className={`mb-2.5 flex items-center justify-between text-xs font-black uppercase tracking-wider ${darkTheme ? "text-white/80" : "text-black/80"}`}>
           <span>{isArabic ? "اختر العرض المناسب لك:" : "Choisissez votre offre :"}</span>
           <span className="text-[11px] font-bold text-amber-400">
-            {isArabic ? "⚡ تخفيض خاص وتوصيل مجاني للكميات" : "⚡ Réduction et livraison gratuite"}
+            {isArabic ? "⚡ توصيل مجاني لجميع المدن" : "⚡ Livraison gratuite partout au Maroc"}
           </span>
         </label>
         <div className="grid gap-3">
@@ -262,7 +263,7 @@ export function DirectCodForm({
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="grid gap-4">
+      <form onFocusCapture={() => trackInitiateCheckoutOnce()} onSubmit={handleSubmit} className="grid gap-4">
         <label className="flex flex-col gap-1.5">
           <span className={`font-bold ${darkTheme ? "text-white/90" : "text-black/85"}`}>
             {isArabic ? "الاسم الكامل *" : isEnglish ? "Full name *" : "Nom et prénom *"}

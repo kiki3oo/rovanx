@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { trackEvent } from "@/lib/tracking";
 
 declare global {
   interface Window {
@@ -13,11 +14,13 @@ declare global {
 export function PurchaseTracker({
   reference,
   total,
-  currency = "MAD"
+  currency = "MAD",
+  items
 }: {
   reference: string;
   total: number;
   currency?: string;
+  items?: Array<{ id: string; name?: string; price?: number; quantity?: number }>;
 }) {
   useEffect(() => {
     // Prevent duplicate fires per session
@@ -29,32 +32,17 @@ export function PurchaseTracker({
       // ignore
     }
 
-    // Meta (Facebook) Purchase Event
-    if (typeof window !== "undefined" && typeof window.fbq === "function") {
-      window.fbq("track", "Purchase", {
-        value: total,
-        currency,
-        content_type: "product"
-      });
-    }
-
-    // TikTok CompletePayment Event
-    if (typeof window !== "undefined" && window.ttq && typeof window.ttq.track === "function") {
-      window.ttq.track("CompletePayment", {
-        content_id: reference,
-        value: total,
-        currency
-      });
-    }
-
-    // Google Analytics Purchase Event
-    if (typeof window !== "undefined" && typeof window.gtag === "function") {
-      window.gtag("event", "purchase", {
-        transaction_id: reference,
-        value: total,
-        currency
-      });
-    }
+    // COD: for Meta the order is a Lead (eventID = reference, the same id Sanadokom uses for
+    // its server Lead). Sanadokom sends the Purchase itself once the parcel is delivered,
+    // so Meta optimizes on delivered orders. TikTok and GA4 keep their purchase event.
+    trackEvent("Purchase", {
+      metaEventName: "Lead",
+      value: total,
+      currency,
+      eventId: reference,
+      items: (items || []).map((item) => ({ ...item }))
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reference, total, currency]);
 
   return null;

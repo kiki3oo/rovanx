@@ -45,11 +45,11 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: null,
         badgeAr: null,
         badgeFr: null,
-        subAr: "120 مل - تجربة شهر",
-        subFr: "120 ml - 1 mois",
+        subAr: "125 مل - تجربة",
+        subFr: "125 ml - Découverte",
         titleAr: "علبة واحدة",
         titleFr: "1 flacon",
-        freeShipping: false
+        freeShipping: true
       },
       {
         qty: 2,
@@ -59,10 +59,10 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 100 DH",
         badgeAr: "⭐ الأكثر طلباً",
         badgeFr: "⭐ Plus populaire",
-        subAr: "240 مل - كورس موصى به (شهرين)",
-        subFr: "240 ml - Cure 2 mois recommandée",
-        titleAr: "علبتان (شهرين)",
-        titleFr: "2 flacons (2 mois)",
+        subAr: "250 مل - الأكثر طلباً",
+        subFr: "250 ml - Le plus choisi",
+        titleAr: "قرعتان",
+        titleFr: "2 flacons",
         freeShipping: true
       },
       {
@@ -73,10 +73,10 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 250 DH",
         badgeAr: "🏆 أفضل توفير",
         badgeFr: "🏆 Meilleure offre",
-        subAr: "360 مل - كورس كامل (3 أشهر)",
-        subFr: "360 ml - Cure complète 3 mois",
-        titleAr: "3 علب (3 أشهر)",
-        titleFr: "3 flacons (3 mois)",
+        subAr: "375 مل - أحسن ثمن",
+        subFr: "375 ml - Meilleur prix",
+        titleAr: "3 قرعات",
+        titleFr: "3 flacons",
         freeShipping: true
       }
     ]
@@ -96,7 +96,7 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         subFr: "60 gélules - 1 mois",
         titleAr: "علبة واحدة",
         titleFr: "1 boîte",
-        freeShipping: false
+        freeShipping: true
       },
       {
         qty: 2,
@@ -106,8 +106,8 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 100 DH",
         badgeAr: "⭐ الأكثر طلباً",
         badgeFr: "⭐ Plus populaire",
-        subAr: "120 كبسولة - كورس شهرين للصلابة وإسعاد الزوجة",
-        subFr: "120 gélules - Cure 2 mois énergie & fermeté",
+        subAr: "120 كبسولة - حتى شهرين",
+        subFr: "120 gélules - jusqu'à 2 mois",
         titleAr: "علبتان (شهرين)",
         titleFr: "2 boîtes (2 mois)",
         freeShipping: true
@@ -120,7 +120,7 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 250 DH",
         badgeAr: "🏆 أفضل توفير",
         badgeFr: "🏆 Meilleure offre",
-        subAr: "180 كبسولة - كورس كامل لأداء حميمي متواصل",
+        subAr: "180 كبسولة - حتى 3 أشهر",
         subFr: "180 gélules - Cure complète 3 mois",
         titleAr: "3 علب (3 أشهر)",
         titleFr: "3 boîtes (3 mois)",
@@ -143,7 +143,7 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         subFr: "30 gélules - Découverte",
         titleAr: "علبة واحدة",
         titleFr: "1 boîte",
-        freeShipping: false
+        freeShipping: true
       },
       {
         qty: 2,
@@ -153,8 +153,8 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 100 DH",
         badgeAr: "⭐ الأكثر طلباً",
         badgeFr: "⭐ Plus populaire",
-        subAr: "60 كبسولة - كورس متكامل لحيوية دائمة",
-        subFr: "60 gélules - Cure vitalité optimale",
+        subAr: "60 كبسولة - الأكثر طلباً",
+        subFr: "60 gélules - Le plus choisi",
         titleAr: "علبتان (شهرين)",
         titleFr: "2 boîtes (2 mois)",
         freeShipping: true
@@ -186,11 +186,11 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: null,
         badgeAr: null,
         badgeFr: null,
-        subAr: "30 كبسولة - ماكا مركزة",
-        subFr: "30 gélules - Maca concentrée",
+        subAr: "30 كبسولة - 400 ملغ تونغكات علي",
+        subFr: "30 gélules - 400 mg de tongkat ali",
         titleAr: "علبة واحدة",
         titleFr: "1 boîte",
-        freeShipping: false
+        freeShipping: true
       },
       {
         qty: 2,
@@ -200,10 +200,10 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 100 DH",
         badgeAr: "⭐ الأكثر طلباً",
         badgeFr: "⭐ Plus populaire",
-        subAr: "60 كبسولة - قوة وتحمل مستمر",
-        subFr: "60 gélules - Endurance & puissance",
-        titleAr: "علبتان (شهرين)",
-        titleFr: "2 boîtes (2 mois)",
+        subAr: "60 كبسولة - 30 يوم",
+        subFr: "60 gélules - 30 jours",
+        titleAr: "علبتان (30 يوم)",
+        titleFr: "2 boîtes (30 jours)",
         freeShipping: true
       },
       {
@@ -214,10 +214,10 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 250 DH",
         badgeAr: "🏆 أفضل توفير",
         badgeFr: "🏆 Meilleure offre",
-        subAr: "90 كبسولة - كورس شامل 3 أشهر",
-        subFr: "90 gélules - Cure complète 3 mois",
-        titleAr: "3 علب (3 أشهر)",
-        titleFr: "3 boîtes (3 mois)",
+        subAr: "90 كبسولة - 45 يوم",
+        subFr: "90 gélules - 45 jours",
+        titleAr: "3 علب (45 يوم)",
+        titleFr: "3 boîtes (45 jours)",
         freeShipping: true
       }
     ]
@@ -233,11 +233,11 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: null,
         badgeAr: null,
         badgeFr: null,
-        subAr: "30 كبسولة - جينسينغ أحمر كوري",
-        subFr: "30 gélules - Ginseng rouge coréen",
+        subAr: "30 كبسولة - 15 يوم",
+        subFr: "30 gélules - 15 jours",
         titleAr: "علبة واحدة",
         titleFr: "1 boîte",
-        freeShipping: false
+        freeShipping: true
       },
       {
         qty: 2,
@@ -247,10 +247,10 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 100 DH",
         badgeAr: "⭐ الأكثر طلباً",
         badgeFr: "⭐ Plus populaire",
-        subAr: "60 كبسولة - طاقة عضلية وذهنية فائقة",
-        subFr: "60 gélules - Énergie physique & mentale",
-        titleAr: "علبتان (شهرين)",
-        titleFr: "2 boîtes (2 mois)",
+        subAr: "60 كبسولة - طاقة وتركيز",
+        subFr: "60 gélules - Énergie & concentration",
+        titleAr: "علبتان (30 يوم)",
+        titleFr: "2 boîtes (30 jours)",
         freeShipping: true
       },
       {
@@ -261,10 +261,10 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 200 DH",
         badgeAr: "🏆 أفضل توفير",
         badgeFr: "🏆 Meilleure offre",
-        subAr: "90 كبسولة - كورس 3 أشهر",
-        subFr: "90 gélules - Cure 3 mois",
-        titleAr: "3 علب (3 أشهر)",
-        titleFr: "3 boîtes (3 mois)",
+        subAr: "90 كبسولة - أحسن ثمن",
+        subFr: "90 gélules - Meilleur prix",
+        titleAr: "3 علب (45 يوم)",
+        titleFr: "3 boîtes (45 jours)",
         freeShipping: true
       }
     ]
@@ -280,11 +280,11 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: null,
         badgeAr: null,
         badgeFr: null,
-        subAr: "60 مل - قارورة دقيقة لتأخير القذف وعلاقة أطول",
+        subAr: "60 مل - زيت تدليك بقطّارة",
         subFr: "60 ml - Flacon compte-gouttes",
         titleAr: "قارورة واحدة",
         titleFr: "1 flacon",
-        freeShipping: false
+        freeShipping: true
       },
       {
         qty: 2,
@@ -294,8 +294,8 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 50 DH",
         badgeAr: "⭐ الأكثر طلباً",
         badgeFr: "⭐ Plus populaire",
-        subAr: "120 مل - كورس لتأخير القذف وعلاقة زوجية طويلة وممتعة",
-        subFr: "120 ml - Contrôle & endurance prolongée",
+        subAr: "120 مل - قارورتان",
+        subFr: "120 ml - 2 flacons",
         titleAr: "قارورتان",
         titleFr: "2 flacons",
         freeShipping: true
@@ -308,7 +308,7 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 120 DH",
         badgeAr: "🏆 أفضل توفير",
         badgeFr: "🏆 Meilleure offre",
-        subAr: "180 مل - تحكم دائم وأقصى استمتاع للزوجين",
+        subAr: "180 مل - أحسن ثمن",
         subFr: "180 ml - Économie maximale",
         titleAr: "3 قارورات",
         titleFr: "3 flacons",
@@ -327,11 +327,11 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: null,
         badgeAr: null,
         badgeFr: null,
-        subAr: "250 غرام - طاقة وزيادة فالحجم وصلابة قوية",
-        subFr: "250 g - Énergie, volume & érection ferme",
+        subAr: "250 غرام - Whey + ماكا + جينسنغ",
+        subFr: "250 g - Whey + maca + ginseng",
         titleAr: "عبوة واحدة",
         titleFr: "1 pot",
-        freeShipping: false
+        freeShipping: true
       },
       {
         qty: 2,
@@ -341,8 +341,8 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 100 DH",
         badgeAr: "⭐ الأكثر طلباً",
         badgeFr: "⭐ Plus populaire",
-        subAr: "500 غرام - كورس شهرين لزيادة حجم القضيب وإسعاد الزوجة",
-        subFr: "500 g - Volume maximal & plaisir du couple",
+        subAr: "500 غرام - الأكثر طلباً",
+        subFr: "500 g - Le plus choisi",
         titleAr: "عبوتان",
         titleFr: "2 pots",
         freeShipping: true
@@ -355,8 +355,8 @@ const PRODUCT_PRICING_CONFIGS: Record<string, PricingConfig> = {
         savingsFr: "Économisez 250 DH",
         badgeAr: "🏆 أفضل توفير",
         badgeFr: "🏆 Meilleure offre",
-        subAr: "750 غرام - كورس شامل لأقصى حجم ومتعة حميمية مستمرة",
-        subFr: "750 g - Programme complet volume & vitalité",
+        subAr: "750 غرام - أحسن ثمن",
+        subFr: "750 g - Meilleur prix",
         titleAr: "3 عبوات",
         titleFr: "3 pots",
         freeShipping: true
@@ -394,7 +394,7 @@ export function getProductTiers(slug: string, unitPrice: number, isArabic = true
       originalPrice: null,
       savings: null,
       badge: null,
-      freeShipping: false
+      freeShipping: true
     },
     {
       qty: 2,

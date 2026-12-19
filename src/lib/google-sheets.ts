@@ -33,9 +33,8 @@ export type OrderSheetPayload = {
  */
 export async function sendOrderToGoogleSheet(payload: OrderSheetPayload): Promise<void> {
   try {
-    let webhookUrl =
-      process.env.GOOGLE_SHEET_WEBHOOK_URL?.trim() ||
-      "https://script.google.com/macros/s/AKfycbyScs3vez41m-vugt65U4qgAEMly2Kfh4o8K4hBoQw4hXqZDnFZvTUZ2Qi3uqNgxshp/exec";
+    // From .env first, then from the admin setting "google_sheet_webhook_url".
+    let webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL?.trim() || "";
 
     if (!webhookUrl) {
       const setting = await prisma.siteSetting

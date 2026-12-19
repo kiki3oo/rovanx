@@ -9,7 +9,7 @@ const links = [
   ["about", "/legal/about"], ["contact", "/legal/contact"], ["faq", "/legal/faq"],
   ["shippingPolicy", "/legal/shipping"], ["returns", "/legal/returns"],
   ["privacy", "/legal/privacy"], ["terms", "/legal/terms"],
-  ["cookies", "/legal/cookies"], ["blog", "/blog"]
+  ["cookies", "/legal/cookies"], ["legalNotice", "/legal/mentions"], ["blog", "/blog"]
 ] as const satisfies ReadonlyArray<readonly [TranslationKey, string]>;
 
 type StoreSettings = {

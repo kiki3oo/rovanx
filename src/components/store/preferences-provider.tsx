@@ -28,6 +28,7 @@ export type TranslationKey =
   | "blog"
   | "about"
   | "faq"
+  | "legalNotice"
   | "cart"
   | "add"
   | "language"
@@ -135,12 +136,12 @@ const translations: Record<SupportedLocale, Record<TranslationKey, string>> = {
     visualPlaceholder: "صورة المنتج ستضاف لاحقًا", orderNow: "اطلب الآن", productInfoPending: "معلومات المنتج قيد الاعتماد.", support: "خدمة العملاء",
     benefits: "الفوائد", ingredients: "المكونات", instructions: "طريقة الاستخدام", warnings: "التحذيرات", regulatory: "معلومات تنظيمية", deliveryCod: "التوصيل والدفع", relatedProducts: "منتجات مشابهة",
     searchBlog: "ابحث في المقالات", articlesTitle: "مقالات ROVANX", searchAction: "بحث", byAuthor: "بقلم", sourcesPending: "المصادر قيد المراجعة قبل نشر المحتوى الصحي.",
-    contact: "اتصل بنا", returns: "الاسترجاع", privacy: "الخصوصية", terms: "الشروط والأحكام", cookies: "ملفات تعريف الارتباط", shippingPolicy: "سياسة الشحن",
+    contact: "اتصل بنا", returns: "الاسترجاع", privacy: "الخصوصية", terms: "الشروط والأحكام", cookies: "ملفات تعريف الارتباط", legalNotice: "المعلومات القانونية", shippingPolicy: "سياسة الشحن",
     legalPending: "سيُنشر المحتوى بعد مراجعته واعتماده.", pagePending: "محتوى قيد الإعداد", thanks: "شكرًا لك", orderReceived: "تم استلام طلبك", reference: "رقم الطلب",
     nextSteps: "سنتصل بك لتأكيد الطلب، ثم نجهزه ونرسله حسب منطقتك.", confirmWhatsapp: "التأكيد عبر واتساب", upsell: "منتج إضافي", viewConfirmation: "عرض تأكيد الطلب",
     extraOffer: "عرض إضافي", oneOffer: "عرض واحد لك", sameParcel: "سيُضاف إلى نفس الطلب والشحنة.", addToOrder: "أضف إلى طلبي", skip: "تخطي",
     orderFailed: "تعذر إتمام الطلب. حاول مرة أخرى.", removeItem: "حذف المنتج", footerTagline: "علامة مغربية تعنى بحيوية الرجل ورفاهيته.", quantity: "الكمية", added: "تمت الإضافة! ✓",
-    verifiedReviews: "· أكثر من 2,400 تقييم موثق لزبنائنا في المغرب",
+    verifiedReviews: "الدفع عند الاستلام · طرد سري · توصيل لجميع المدن",
     packAvantage: "باقة توفير مميزة",
     allPacks: "عرض جميع الباقات",
     exclusivePacks: "باقات وعروض التوفير الحصرية",
@@ -232,12 +233,12 @@ const translations: Record<SupportedLocale, Record<TranslationKey, string>> = {
     visualPlaceholder: "Visuel produit à venir", orderNow: "Commander maintenant", productInfoPending: "Informations produit en cours de validation.", support: "Service client",
     benefits: "Bienfaits", ingredients: "Ingrédients", instructions: "Utilisation", warnings: "Précautions", regulatory: "Informations réglementaires", deliveryCod: "Livraison et paiement", relatedProducts: "Produits associés",
     searchBlog: "Rechercher des articles", articlesTitle: "Articles ROVANX", searchAction: "Chercher", byAuthor: "Par", sourcesPending: "Sources en cours de validation avant publication du contenu santé.",
-    contact: "Contact", returns: "Retours", privacy: "Confidentialité", terms: "Conditions générales", cookies: "Cookies", shippingPolicy: "Livraison",
+    contact: "Contact", returns: "Retours", privacy: "Confidentialité", terms: "Conditions générales", cookies: "Cookies", legalNotice: "Mentions légales", shippingPolicy: "Livraison",
     legalPending: "Ce contenu sera publié après révision et validation.", pagePending: "Contenu à venir", thanks: "Merci", orderReceived: "Commande reçue", reference: "Référence",
     nextSteps: "Nous vous appelons pour confirmer votre commande, puis la préparons et l'expédions selon votre zone.", confirmWhatsapp: "Confirmer sur WhatsApp", upsell: "Produit supplémentaire", viewConfirmation: "Voir la confirmation",
     extraOffer: "Offre supplémentaire", oneOffer: "Une offre pour vous", sameParcel: "Ajouté à la même commande et au même colis.", addToOrder: "Ajouter à ma commande", skip: "Passer",
     orderFailed: "La commande n'a pas abouti. Veuillez réessayer.", removeItem: "Supprimer le produit", footerTagline: "Marque marocaine dédiée à la vitalité et au bien-être masculin.", quantity: "Quantité", added: "Ajouté au panier ! ✓",
-    verifiedReviews: "· +2,400 avis clients vérifiés au Maroc",
+    verifiedReviews: "Paiement à la livraison · Colis discret · Livraison partout au Maroc",
     packAvantage: "Pack Avantage",
     allPacks: "Voir tous les packs",
     exclusivePacks: "Packs et Offres Avantages Exclusifs",
@@ -329,12 +330,12 @@ const translations: Record<SupportedLocale, Record<TranslationKey, string>> = {
     visualPlaceholder: "Product image coming soon", orderNow: "Order now", productInfoPending: "Product information pending approval.", support: "Customer support",
     benefits: "Benefits", ingredients: "Ingredients", instructions: "How to use", warnings: "Warnings", regulatory: "Regulatory information", deliveryCod: "Delivery and payment", relatedProducts: "Related products",
     searchBlog: "Search articles", articlesTitle: "ROVANX articles", searchAction: "Search", byAuthor: "By", sourcesPending: "Sources are being reviewed before health content is published.",
-    contact: "Contact", returns: "Returns", privacy: "Privacy", terms: "Terms", cookies: "Cookies", shippingPolicy: "Shipping",
+    contact: "Contact", returns: "Returns", privacy: "Privacy", terms: "Terms", cookies: "Cookies", legalNotice: "Legal notice", shippingPolicy: "Shipping",
     legalPending: "This content will be published after review and approval.", pagePending: "Content coming soon", thanks: "Thank you", orderReceived: "Order received", reference: "Reference",
     nextSteps: "We will call to confirm your order, then prepare and ship it according to your area.", confirmWhatsapp: "Confirm on WhatsApp", upsell: "Additional item", viewConfirmation: "View confirmation",
     extraOffer: "Additional offer", oneOffer: "An offer for you", sameParcel: "Added to the same order and parcel.", addToOrder: "Add to my order", skip: "Skip",
     orderFailed: "Your order could not be placed. Please try again.", removeItem: "Remove product", footerTagline: "A Moroccan brand for men's vitality and wellness.", quantity: "Quantity", added: "Added to cart! ✓",
-    verifiedReviews: "· +2,400 verified customer reviews in Morocco",
+    verifiedReviews: "Cash on delivery · Discreet parcel · Delivery across Morocco",
     packAvantage: "Value Pack",
     allPacks: "View all packs",
     exclusivePacks: "Exclusive Value Packs & Bundles",

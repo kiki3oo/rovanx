@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { pushOrderState } from "@/lib/order-sync";
 import { prisma } from "@/lib/db";
 import { hasOrderAccess } from "@/lib/order-access";
 
@@ -11,7 +12,7 @@ export async function POST(
     if (!(await hasOrderAccess(orderId))) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
     const action = body?.action as "merge" | "keep_latest";
 
     if (action !== "merge" && action !== "keep_latest") {
@@ -95,6 +96,7 @@ export async function POST(
         });
       });
 
+      after(() => pushOrderState(currentOrder.id, "KEEP_LATEST").catch(() => {}));
       return NextResponse.json({ ok: true, action: "keep_latest" });
     }
 
@@ -192,6 +194,7 @@ export async function POST(
       });
     });
 
+    after(() => pushOrderState(currentOrder.id, "MERGED").catch(() => {}));
     return NextResponse.json({ ok: true, action: "merge" });
   } catch (err) {
     console.error("Multi-order resolution error:", err);

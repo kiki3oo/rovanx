@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { prisma } from "@/lib/db";
 import { checkoutSchema } from "@/lib/validators";
 import { normalizeMoroccanPhone } from "@/lib/phone";
@@ -18,6 +18,17 @@ const ipRateMap = new Map<string, IpRecord>();
 const IP_WINDOW_MS = 60 * 60 * 1000; // 1 hour
 const MAX_DISTINCT_PHONES_PER_IP = 2;
 const MAX_ATTEMPTS_PER_IP = 8;
+
+function readCookie(header: string | null, name: string) {
+  if (!header) return null;
+  const part = header.split(";").map((p) => p.trim()).find((p) => p.startsWith(`${name}=`));
+  if (!part) return null;
+  try {
+    return decodeURIComponent(part.slice(name.length + 1));
+  } catch {
+    return null;
+  }
+}
 
 function getClientIp(request: Request): string {
   const cfConnectingIp = request.headers.get("cf-connecting-ip");
@@ -53,7 +64,10 @@ function checkIpRateLimit(ip: string, phoneNorm: string): boolean {
 }
 
 export async function POST(request: Request) {
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
 
   // Layer 1: Invisible Honeypot Trap against bots
   if (typeof body?.website === "string" && body.website.trim().length > 0) {
@@ -117,7 +131,7 @@ export async function POST(request: Request) {
   if (existingCustomer) {
     // Check if customer has been marked as FAKE / BLACKLIST in any previous order notes
     const isBlacklisted = existingCustomer.orders.some((o) =>
-      /\b(fake|blacklist|spam|faux|bloque|bloqué)\b/i.test(o.notes || "")
+      /(^|[^\p{L}])(fake|blacklist|spam|faux|bloque|bloqué)(?![\p{L}])/iu.test(o.notes || "")
     );
     if (isBlacklisted) {
       return NextResponse.json(
@@ -293,53 +307,76 @@ export async function POST(request: Request) {
     return created;
   });
 
-  // Push order asynchronously to Google Sheet and Sanadokom COD Operating System
-  await Promise.allSettled([
-    sendOrderToGoogleSheet({
-      reference: order.reference,
-      createdAt: order.createdAt,
-      fullName: parsed.data.fullName,
-      phone: parsed.data.phone,
-      city: parsed.data.city || "À confirmer",
-      address: parsed.data.address,
-      addressDetails: parsed.data.addressDetails,
-      items: items.map((it) => ({
-        productName: it.product.name,
-        quantity: it.quantity,
-        unitPrice: it.unitPrice,
-        total: it.total,
-        isBump: it.isBump
-      })),
-      subtotal,
-      discountTotal,
-      total: finalTotal,
-      notes: combinedNotes,
-      utmSource: parsed.data.utmSource,
-      utmMedium: parsed.data.utmMedium,
-      utmCampaign: parsed.data.utmCampaign,
-      utmContent: parsed.data.utmContent,
-      utmTerm: parsed.data.utmTerm,
-      status: multiOrderIndex > 1 ? `MULTI_${multiOrderIndex}` : "NEW"
-    }).catch(() => {}),
-    sendOrderToSanadokom({
-      customerName: parsed.data.fullName,
-      customerPhone: parsed.data.phone,
-      customerCity: parsed.data.city || "À confirmer",
-      customerAddress: [parsed.data.address, parsed.data.addressDetails].filter(Boolean).join(" - "),
-      customerNote: combinedNotes,
-      totalAmount: finalTotal,
-      items: items.map((it) => ({
-        sku: it.product.sku,
-        productName: it.product.name,
-        productId: it.product.id,
-        quantity: it.quantity,
-        unitPrice: it.unitPrice,
-      })),
-      source: "Rovanx Store",
-      utmSource: parsed.data.utmSource,
-      utmCampaign: parsed.data.utmCampaign,
-    }).catch(() => {}),
-  ]);
+  // Push the order to Google Sheet and Sanadokom after the response is sent:
+  // the customer no longer waits for them.
+  const cookieHeader = request.headers.get("cookie");
+  const sanadokomCity = parsed.data.city && parsed.data.city !== "À confirmer" ? parsed.data.city : "";
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
+  const landing = parsed.data.landingPage;
+  const sourceUrl =
+    landing && /^https?:\/\//i.test(landing)
+      ? landing
+      : landing?.startsWith("/") && siteUrl
+        ? `${siteUrl}${landing}`
+        : siteUrl || null;
+
+  after(async () => {
+    await Promise.allSettled([
+      sendOrderToGoogleSheet({
+        reference: order.reference,
+        createdAt: order.createdAt,
+        fullName: parsed.data.fullName,
+        phone: parsed.data.phone,
+        city: parsed.data.city || "À confirmer",
+        address: parsed.data.address,
+        addressDetails: parsed.data.addressDetails,
+        items: items.map((it) => ({
+          productName: it.product.name,
+          quantity: it.quantity,
+          unitPrice: it.unitPrice,
+          total: it.total,
+          isBump: it.isBump
+        })),
+        subtotal,
+        discountTotal,
+        total: finalTotal,
+        notes: combinedNotes,
+        utmSource: parsed.data.utmSource,
+        utmMedium: parsed.data.utmMedium,
+        utmCampaign: parsed.data.utmCampaign,
+        utmContent: parsed.data.utmContent,
+        utmTerm: parsed.data.utmTerm,
+        status: multiOrderIndex > 1 ? `MULTI_${multiOrderIndex}` : "NEW"
+      }),
+      sendOrderToSanadokom({
+        customerName: parsed.data.fullName,
+        customerPhone: parsed.data.phone,
+        customerCity: sanadokomCity,
+        customerAddress: [parsed.data.address, parsed.data.addressDetails].filter(Boolean).join(" - "),
+        customerNote: [`Réf. site: ${order.reference}`, combinedNotes].filter(Boolean).join(" | "),
+        totalAmount: finalTotal,
+        items: items.map((it) => ({
+          sku: it.product.sku,
+          productName: it.product.name,
+          productId: it.product.id,
+          quantity: it.quantity,
+          unitPrice: it.unitPrice
+        })),
+        source: "Rovanx Store",
+        utmSource: parsed.data.utmSource,
+        utmCampaign: parsed.data.utmCampaign,
+        utmContent: parsed.data.utmContent,
+        utmTerm: parsed.data.utmTerm,
+        reference: order.reference,
+        eventId: order.reference,
+        fbp: readCookie(cookieHeader, "_fbp"),
+        fbc: readCookie(cookieHeader, "_fbc"),
+        clientIpAddress: clientIp !== "unknown" ? clientIp : null,
+        clientUserAgent: request.headers.get("user-agent"),
+        sourceUrl
+      })
+    ]);
+  });
 
   const sourceProductIds = order.items.map((item) => item.productId);
   const rule = await prisma.upsellRule.findFirst({

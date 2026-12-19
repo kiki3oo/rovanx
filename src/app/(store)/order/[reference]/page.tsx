@@ -12,39 +12,39 @@ const UPSELL_COPY: Record<
 > = {
   "rovanx-control-oil": {
     defaultUpsellPrice: 149,
-    headlineAr: "عرض VIP أخير: أضف زيت التحكم Control Flow بـ 149 درهم فقط (عوض 249 درهم)",
-    headlineFr: "Offre VIP : Ajoutez le sérum Control Flow pour 149 DH seulement (au lieu de 249 DH)",
+    headlineAr: "عرض VIP أخير: أضف زيت التدليك Control Flow بـ 149 درهم فقط (عوض 249 درهم)",
+    headlineFr: "Offre VIP : Ajoutez l'huile de massage Control Flow pour 149 DH seulement (au lieu de 249 DH)",
     descAr:
-      "يُضاف لنفس الكرتونة السرية مجاناً: تحكم كامل في توقيت القذف وتمديد العلاقة من 30 إلى 45 دقيقة بدون أي تخدير.",
+      "يُضاف لنفس الكرتونة السرية: زيت تدليك بزيوت نباتية للعناية وإحساس بالدفء.",
     descFr:
-      "Ajouté dans le même colis discret sans frais : maîtrise totale (30 à 45 min) sans aucun effet anesthésiant."
+      "Ajouté dans le même colis discret : huile de massage aux huiles végétales, effet chaleur."
   },
   "rovanx-vitality-60": {
     defaultUpsellPrice: 199,
     headlineAr: "عرض VIP أخير: أضف كبسولات Vitality Ultra (60 كبسولة) بـ 199 درهم فقط (عوض 299 درهم)",
     headlineFr: "Offre VIP : Ajoutez Vitality Ultra (60 gélules) pour 199 DH seulement (au lieu de 299 DH)",
     descAr:
-      "يُضاف لنفس الكرتونة السرية مجاناً: تدفق دم قوي وصلابة حديدية مستمرة بتخفيض فوري 100 درهم.",
+      "يُضاف لنفس الكرتونة السرية: ماكا وجينسنغ أحمر وفيتامينات B، بتخفيض 100 درهم.",
     descFr:
-      "Ajouté dans le même colis discret : flux sanguin puissant et rigidité durable avec 100 DH de réduction immédiate."
+      "Ajouté dans le même colis discret : maca, ginseng rouge et vitamines B, avec 100 DH de réduction."
   },
   "rovanx-maca-max": {
     defaultUpsellPrice: 179,
     headlineAr: "عرض VIP أخير: أضف Royal Force بـ 179 درهم فقط (عوض 299 درهم)",
     headlineFr: "Offre VIP : Ajoutez Royal Force pour 179 DH seulement (au lieu de 299 DH)",
     descAr:
-      "يُضاف لنفس الكرتونة السرية مجاناً: طاقة الماكا السوداء الملكية والجينسينغ الكوري لقوة مضاعفة طوال اللقاء.",
+      "يُضاف لنفس الكرتونة السرية: 400 ملغ تونغكات علي و200 ملغ جينسنغ فالجرعة.",
     descFr:
-      "Ajouté dans le même colis discret : Maca Noire royale et Ginseng coréen pour une endurance décuplée."
+      "Ajouté dans le même colis discret : 400 mg de tongkat ali et 200 mg de ginseng par dose."
   },
   "rovanx-ginseng": {
     defaultUpsellPrice: 169,
     headlineAr: "عرض VIP أخير: أضف Testo Drive بـ 169 درهم فقط (عوض 249 درهم)",
     headlineFr: "Offre VIP : Ajoutez Testo Drive pour 169 DH seulement (au lieu de 249 DH)",
     descAr:
-      "يُضاف لنفس الكرتونة السرية مجاناً: تنشيط الدورة الدموية للحوض ورفع هرمون التستوستيرون الطبيعي.",
+      "يُضاف لنفس الكرتونة السرية: جينسنغ أحمر، جينسنغ سيبيري وروديولا للطاقة والتركيز.",
     descFr:
-      "Ajouté dans le même colis discret : stimule la testostérone naturelle et la circulation pelvienne."
+      "Ajouté dans le même colis discret : ginseng rouge, ginseng de Sibérie et rhodiola pour l'énergie et la concentration."
   }
 };
 
@@ -172,6 +172,12 @@ export default async function OrderConfirmationPage({
         reference={order.reference}
         total={order.total}
         currency={order.currency}
+        items={order.items.map((it) => ({
+          id: it.productId,
+          name: it.productName,
+          price: it.unitPrice,
+          quantity: it.quantity
+        }))}
       />
       <div className="container relative z-10">
         <OrderThankYouView

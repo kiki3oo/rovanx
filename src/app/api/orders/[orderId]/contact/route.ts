@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { pushOrderState } from "@/lib/order-sync";
 import { prisma } from "@/lib/db";
 import { isValidMoroccanPhone10Digits, normalizeMoroccanPhone, sanitizePhoneInput } from "@/lib/phone";
 import { hasOrderAccess } from "@/lib/order-access";
@@ -9,7 +10,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ ord
     if (!(await hasOrderAccess(orderId))) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
-    const body = await request.json();
+    const body = await request.json().catch(() => ({}));
     const { fullName, phone, address, confirmOnly } = body as {
       fullName?: string;
       phone?: string;
@@ -98,6 +99,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ ord
         }
       }
     });
+
+    const previousPhone = order.customer.phone;
+    after(() => pushOrderState(order.id, "CONTACT_UPDATED", previousPhone).catch(() => {}));
 
     return NextResponse.json({
       ok: true,

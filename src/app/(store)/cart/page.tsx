@@ -1,5 +1,6 @@
 "use client";
 
+import { trackInitiateCheckoutOnce } from "@/lib/tracking";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -307,7 +308,7 @@ export default function CartPage() {
               </div>
 
               {/* Direct Express COD Form inside Cart Page */}
-              <form onSubmit={handleExpressCheckout} className="mt-5 grid gap-3 border-t border-white/10 pt-5">
+              <form onFocusCapture={() => trackInitiateCheckoutOnce()} onSubmit={handleExpressCheckout} className="mt-5 grid gap-3 border-t border-white/10 pt-5">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-black text-bronze-300">
                     {isAr ? "⚡ إتمام الطلب السريع (الدفع عند الاستلام)" : "⚡ Commande Express (Paiement à la livraison)"}

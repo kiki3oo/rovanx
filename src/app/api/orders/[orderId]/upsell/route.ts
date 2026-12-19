@@ -9,7 +9,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ ord
   if (!(await hasOrderAccess(orderId))) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }
-  const { accept, offeredProductId } = await request.json();
+  const { accept, offeredProductId } = (await request.json().catch(() => ({}))) as {
+    accept?: boolean;
+    offeredProductId?: string;
+  };
+  if (accept && typeof offeredProductId !== "string") {
+    return NextResponse.json({ error: "Invalid product" }, { status: 400 });
+  }
   const order = await prisma.order.findUnique({
     where: { id: orderId },
     include: { items: true, customer: true }
@@ -103,7 +109,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ ord
         isUpsell: true,
         customerName: order.customer.fullName,
         customerPhone: order.customer.phone,
-        customerCity: order.customer.city || "Casablanca",
+        customerCity: order.customer.city && order.customer.city !== "À confirmer" ? order.customer.city : "",
+        reference: order.reference,
         customerAddress: [order.customer.address, order.addressDetails].filter(Boolean).join(" - "),
         customerNote: [order.notes, `+ Upsell: ${product.name} (${unitPrice} DH)`].filter(Boolean).join(" | "),
         totalAmount: order.total + unitPrice,

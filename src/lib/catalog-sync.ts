@@ -218,7 +218,7 @@ export async function ensureCatalogSynced(force = false) {
         items: ["rovanx-vitality-60", "rovanx-control-oil"],
         bundlePrice: 449,
         regularCombinedPrice: 548,
-        description: "الحل المزدوج المتكامل: كبسولات Vitality Ultra للصلابة وتمدد الحجم والسمك + زيت Control Flow لتأخير القذف 30-45 دقيقة وتحكم تام فالعلاقة لإسعاد الزوجة."
+        description: "الباك الكامل: كبسولات Vitality Ultra (ماكا + جينسنغ أحمر) للطاقة والحيوية + زيت التدليك Control Flow للعناية والراحة."
       },
       {
         name: "Men Pack",
@@ -226,7 +226,7 @@ export async function ensureCatalogSynced(force = false) {
         items: ["rovanx-vitality-60", "rovanx-maca-max"],
         bundlePrice: 469,
         regularCombinedPrice: 598,
-        description: "الثنائي الفحولي: Vitality Ultra + Royal Force لانتصاب حديدي وطاقة مضاعفة طوال اللقاء."
+        description: "الثنائي: Vitality Ultra (ماكا + جينسنغ أحمر) + Royal Force (تونغكات علي + جينسنغ) لدعم الطاقة والحيوية."
       },
       {
         name: "Men Plus Pack",
@@ -234,7 +234,7 @@ export async function ensureCatalogSynced(force = false) {
         items: ["rovanx-vitality-60", "rovanx-maca-max", "rovanx-ginseng"],
         bundlePrice: 629,
         regularCombinedPrice: 827,
-        description: "الباك الملكي 3 في 1: صلابة مستمرة، تحفيز التستوستيرون، ومقاومة تامة للتعب والإجهاد."
+        description: "الباك الملكي 3 في 1: الماكا، التونغكات علي والجينسنغ لدعم الطاقة والحيوية والتركيز طول النهار."
       },
       {
         name: "Pack Santé Prostate & Énergie",
@@ -242,7 +242,7 @@ export async function ensureCatalogSynced(force = false) {
         items: ["rovanx-prostate", "rovanx-ginseng"],
         bundlePrice: 469,
         regularCombinedPrice: 548,
-        description: "باك صحة البروستاتا والراحة الليلية: Prosta Guard (120 مل) للراحة البولية والنوم الهادئ + Testo Drive لدعم الحيوية والدورة الدموية للحوض."
+        description: "Prosta Guard (شراب 125 مل) لدعم صحة البروستاتا وراحة المسالك البولية + Testo Drive (جينسنغ + روديولا) للطاقة طول النهار."
       }
     ];
 
@@ -300,8 +300,8 @@ export async function ensureCatalogSynced(force = false) {
         offeredSlug: "rovanx-control-oil",
         upsellPrice: 149,
         priority: 20,
-        headline: "عرض VIP حصري: أضف زيت التحكم Control Flow بـ 149 درهم فقط (عوض 249 درهم)",
-        description: "ضاعف النتيجة 100%: كبسولات Vitality Ultra تمنحك الصلابة من الداخل، وزيت Control Flow يمنحك تحكماً تاماً وتأخيراً من 30 إلى 45 دقيقة بدون أي تخدير."
+        headline: "عرض VIP حصري: أضف زيت التدليك Control Flow بـ 149 درهم فقط (عوض 249 درهم)",
+        description: "كمّل الروتين ديالك بزيت التدليك Control Flow: زيوت نباتية للعناية وإحساس بالدفء، فنفس الطرد السري."
       },
       {
         sourceSlug: "rovanx-vitality-60",
@@ -309,7 +309,7 @@ export async function ensureCatalogSynced(force = false) {
         upsellPrice: 179,
         priority: 10,
         headline: "عرض VIP حصري: أضف Royal Force بـ 179 درهم فقط (عوض 299 درهم)",
-        description: "عزز كورس الصلابة بطاقة الماكا السوداء الملكية والجينسينغ الكوري لقوة مضاعفة وعدم الشعور بأي إرهاق بعد العلاقة."
+        description: "زيد Royal Force: 400 ملغ تونغكات علي و200 ملغ جينسنغ فالجرعة، نبتة الرجال التقليدية فآسيا."
       },
       {
         sourceSlug: "rovanx-control-oil",
@@ -317,7 +317,7 @@ export async function ensureCatalogSynced(force = false) {
         upsellPrice: 199,
         priority: 20,
         headline: "عرض VIP حصري: أضف كبسولات Vitality Ultra (60 كبسولة) بـ 199 درهم فقط (عوض 299 درهم)",
-        description: "للحصول على أفضل نتيجة: اجمع بين التحكم الخارجي (Control Flow) والصلابة الحديدية وتدفق الدم من الداخل مع Vitality Ultra."
+        description: "زيد Vitality Ultra (ماكا + جينسنغ أحمر + فيتامينات B) لدعم الطاقة والحيوية، فنفس الطرد السري."
       },
       {
         sourceSlug: "rovanx-prostate",
@@ -325,15 +325,15 @@ export async function ensureCatalogSynced(force = false) {
         upsellPrice: 169,
         priority: 20,
         headline: "عرض VIP حصري: أضف Testo Drive بـ 169 درهم فقط (عوض 249 درهم)",
-        description: "كورس متكامل لصحة البروستات والحيوية: بينما يريح Prosta Guard المسالك البولية، يعيد Testo Drive تنشيط الدورة الدموية للحوض ورفع التستوستيرون الطبيعي."
+        description: "زيد Testo Drive: جينسنغ أحمر كوري، جينسنغ سيبيري وروديولا، للطاقة والتركيز ومقاومة العيا."
       },
       {
         sourceSlug: "rovanx-maca-max",
         offeredSlug: "rovanx-control-oil",
         upsellPrice: 149,
         priority: 20,
-        headline: "عرض VIP حصري: أضف زيت التحكم Control Flow بـ 149 درهم فقط (عوض 249 درهم)",
-        description: "أكمل قوة Royal Force بتحكم كامل في توقيت القذف (30-45 دقيقة) مع سيروم القرنفل الطبيعي Control Flow في نفس الطرد السري."
+        headline: "عرض VIP حصري: أضف زيت التدليك Control Flow بـ 149 درهم فقط (عوض 249 درهم)",
+        description: "كمّل الروتين ديالك بزيت التدليك Control Flow: زيوت نباتية للعناية وإحساس بالدفء، فنفس الطرد السري."
       },
       {
         sourceSlug: "rovanx-ginseng",
@@ -341,15 +341,15 @@ export async function ensureCatalogSynced(force = false) {
         upsellPrice: 199,
         priority: 20,
         headline: "عرض VIP حصري: أضف كبسولات Vitality Ultra بـ 199 درهم فقط (عوض 299 درهم)",
-        description: "اجمع بين رفع التستوستيرون (Testo Drive) وأقوى تركيبة لتوسيع الأوعية والصلابة الفورية (Vitality Ultra) بتخفيض 100 درهم."
+        description: "زيد Vitality Ultra (ماكا + جينسنغ أحمر + فيتامينات B) لدعم الطاقة والحيوية، بتخفيض 100 درهم."
       },
       {
         sourceSlug: "rovanx-vitality-30",
         offeredSlug: "rovanx-control-oil",
         upsellPrice: 149,
         priority: 20,
-        headline: "عرض VIP حصري: أضف زيت التحكم Control Flow بـ 149 درهم فقط (عوض 249 درهم)",
-        description: "أضف سيروم التحكم الطبيعي Control Flow لطردك واستفد من تأخير القذف 30-45 دقيقة مع شحن مجاني بالكامل."
+        headline: "عرض VIP حصري: أضف زيت التدليك Control Flow بـ 149 درهم فقط (عوض 249 درهم)",
+        description: "زيد زيت التدليك Control Flow لطردك: زيوت نباتية للعناية وإحساس بالدفء."
       },
       {
         sourceSlug: "rovanx-vital-protein",
@@ -357,7 +357,7 @@ export async function ensureCatalogSynced(force = false) {
         upsellPrice: 199,
         priority: 20,
         headline: "عرض VIP حصري: أضف كبسولات Vitality Ultra بـ 199 درهم فقط (عوض 299 درهم)",
-        description: "ضاعف نتائج Vital Protein في الضخامة وتدفق الدم مع كبسولات Vitality Ultra (60 كبسولة) بتخفيض فوري 100 درهم."
+        description: "زيد Vitality Ultra (60 كبسولة ماكا وجينسنغ أحمر) مع Vital Protein، بتخفيض 100 درهم."
       }
     ];
 

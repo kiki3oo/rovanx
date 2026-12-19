@@ -91,13 +91,7 @@ export default async function HomePage() {
               </Link>
             </div>
             <div className="flex items-center gap-2.5 pt-1 text-sm">
-              <div className="flex items-center gap-0.5 text-amber-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={16} className="fill-amber-400 text-amber-400" />
-                ))}
-              </div>
-              <span className="font-bold text-white">4.9/5</span>
-              <span className="text-white/60"><LocalizedText id="verifiedReviews" /></span>
+              <span className="text-white/70"><LocalizedText id="verifiedReviews" /></span>
             </div>
             <div className="grid gap-3 pt-2 text-sm text-white/78 sm:grid-cols-3">
               {["codSecure", "callConfirm", "premiumPick"].map((item) => (
